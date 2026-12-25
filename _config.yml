@@ -1,0 +1,2 @@
+# GitHub Pages: källkoden i _kalla visas inte på sidan
+exclude: [README.md, CLAUDE.md, _kalla]

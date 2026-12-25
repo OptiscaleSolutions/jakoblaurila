@@ -1,0 +1,74 @@
+// Bygger sidan: cd _kalla && npm ci && node bygg.mjs  → dist/artefakt (en sida, #-länkar) och dist/doman (egna adresser, tre språk, klar för jakoblaurila.fi)
+import { build } from 'esbuild'; import { parseHTML } from 'linkedom'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
+const HAR = import.meta.dirname, SRC = HAR + '/sajt', UT = HAR + '/dist', ROT = path.dirname(HAR), LANGS = ['sv', 'fi', 'en'];
+const sha = b => crypto.createHash('sha256').update(b).digest('hex').slice(0, 8), las = f => fs.readFileSync(path.join(SRC, f)), skriv = (d, f, b) => { const p = path.join(UT, d, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, b); };
+fs.rmSync(UT, { recursive: true, force: true });
+
+/* ---- filer som är lika i båda */
+const DATA = {}; const gemensam = {};
+for (const n of ['jakke', 'people', 'drones', 'glyphs']) { const b = las(`data/${n}.json`); DATA[n] = `data/${n}-${sha(b)}.json`; gemensam[DATA[n]] = b; }
+const r = await build({ entryPoints: { app: SRC + '/js/app.js' }, bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2020', outdir: '/js', write: false, metafile: true, legalComments: 'none', entryNames: '[name]-[hash]', chunkNames: 'scen-[hash]', external: ['./texts.js', './formtexts.js', './config.js'], nodePaths: [HAR + '/node_modules'], define: { JAKKE: JSON.stringify(DATA.jakke), PEOPLE: JSON.stringify(DATA.people), DRONES: JSON.stringify(DATA.drones), GLYPHS: JSON.stringify(DATA.glyphs) } });
+let APP, SCEN; for (const f of r.outputFiles) { const n = 'js/' + path.basename(f.path); gemensam[n] = Buffer.from(f.contents); if (n.startsWith('js/app')) APP = n; else if (!SCEN || f.contents.length > gemensam[SCEN].length) SCEN = n; }
+const css = las('css/site.css'), CSS = `css/site-${sha(css)}.css`; gemensam[CSS] = css;
+for (const f of ['texts.js', 'formtexts.js', 'config.js']) gemensam['js/' + f] = las('js/' + f);
+for (const d of ['img', 'fonts']) for (const f of fs.readdirSync(path.join(SRC, d))) gemensam[`${d}/${f}`] = las(`${d}/${f}`);
+gemensam['js/licenser.txt'] = Buffer.from('three.js (https://threejs.org)\n\n' + fs.readFileSync(HAR + '/node_modules/three/LICENSE', 'utf8') + '\n\nfflate (https://github.com/101arrowz/fflate)\n\n' + fs.readFileSync(HAR + '/node_modules/fflate/LICENSE', 'utf8'));
+for (const d of ['artefakt', 'doman']) for (const f in gemensam) skriv(d, f, gemensam[f]);
+
+/* ---- startskriptet: visar allt utan 3D om webbläsaren vill ha det lugnt eller om något går fel, annars hämtas 3D-delen direkt */
+const start = `(function(d){var h=d.documentElement,b=(d.currentScript.getAttribute('data-b')||'');h.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('flat');else [['modulepreload','${SCEN}'],['preload','${DATA.jakke}'],['preload','${DATA.people}']].forEach(function(x){var l=d.createElement('link');l.rel=x[0];if(x[0]=='preload')l.as='fetch';l.crossOrigin='anonymous';l.href=b+x[1];d.head.appendChild(l)});addEventListener('load',function(){setTimeout(function(){if(window.appKlar)return;h.classList.add('flat');[].forEach.call(d.querySelectorAll('article[hidden]'),function(a){a.hidden=false})},1500)})})(document)`;
+const grund = las('index.html').toString().replace('/*start*/', () => start).replace('src="js/app.js"', `src="${APP}"`).replace('href="css/site.css"', `href="${CSS}"`).replace(/<link rel="stylesheet"/, `<link rel="modulepreload" href="${APP}"><link rel="modulepreload" href="js/texts.js"><link rel="modulepreload" href="js/formtexts.js"><link rel="modulepreload" href="js/config.js">\n<link rel="stylesheet"`);
+skriv('artefakt', 'index.html', grund);
+
+/* ---- domänen: en färdig sida per adress och språk */
+const mod = async f => import('data:text/javascript;base64,' + Buffer.from(las(f)).toString('base64'));
+const { TX, UI, WAYS } = await mod('js/texts.js'), { T, K } = await mod('js/formtexts.js'), { CONFIG } = await mod('js/config.js'), { PAGES, SLUG, ALIAS, stig } = await mod('js/vagar.js'); void WAYS;
+const A = CONFIG.adress, LOC = { sv: 'sv_FI', fi: 'fi_FI', en: 'en_GB' }, urls = [];
+const hashes = new Set([`'sha256-${crypto.createHash('sha256').update(start).digest('base64')}'`]);
+function sida(l, raw) {
+  const p = ALIAS[raw] ? ALIAS[raw][0] : raw, { document: d } = parseHTML(grund), q = (s, r = d) => [...r.querySelectorAll(s)], h = d.documentElement, adr = stig(raw, l), up = '../'.repeat(adr.split('/').length - 1);
+  h.setAttribute('lang', l); h.setAttribute('data-vag', '1'); h.setAttribute('data-page', p); const S = TX[l];
+  q('[data-t]').forEach(e => { e.innerHTML = (S[e.dataset.t] ?? TX.sv[e.dataset.t]).replace('{epost}', CONFIG.epost); }); q('[data-ta]').forEach(e => { const k = e.dataset.ta, v = k === 'menu' ? UI[l].menu : S[k] ?? TX.sv[k]; e.setAttribute(e.tagName === 'IMG' ? 'alt' : 'aria-label', v); });
+  q('[data-f]').forEach(e => { if (typeof T[l][e.dataset.f] === 'string') e.textContent = T[l][e.dataset.f]; }); q('[data-k]').forEach(e => { if (typeof K[l][e.dataset.k] === 'string') e.textContent = K[l][e.dataset.k]; }); q('[data-vaalit]').forEach(e => e.setAttribute('href', UI[l].vaalit)); q('[data-daystext]').forEach(e => { e.textContent = UI[l].days(2); }); q('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  q('a[href^="#"]').forEach(a => { const x = a.getAttribute('href').slice(1); if (a.dataset.go) a.setAttribute('href', '#p-' + a.dataset.go); else if (PAGES.includes(x)) { a.setAttribute('data-p', x); a.setAttribute('href', (up + stig(x, l)) || './'); if (x === p && a.closest('nav')) a.setAttribute('aria-current', 'page'); } });
+  // bara den egna sidan ligger synlig i koden, de andra som mallar
+  q('article[data-page]').forEach(a => { if (a.dataset.page === p) { a.removeAttribute('hidden'); const i = a.querySelector('.sec.top img'); if (i) { i.removeAttribute('loading'); i.setAttribute('fetchpriority', 'high'); } return; } });
+  for (const a of q('article[data-page]')) if (a.dataset.page !== p) a.setAttribute('data-mall', '1');
+  // sökmotorer och delning
+  const t = p === 'start' ? UI[l].title[p] : `${UI[l].title[p]} – Jakob Laurila`, ds = UI[l].desc[p], url = A + stig(p, l), m = (s, v) => { const e = d.querySelector(s); if (!e) throw new Error(s); e.setAttribute('content', v); };
+  d.querySelector('title').textContent = t; m('meta[name=description]', ds); d.querySelector('meta[name="claude:search"]').remove(); m('meta[property="og:title"]', p === 'start' ? `${S['hero.h1']} – Jakob Laurila` : t); m('meta[property="og:description"]', ds); m('meta[property="og:url"]', url); m('meta[property="og:image"]', A + 'img/dela.jpg');
+  const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebSite', '@id': A + '#sida', url: A, name: 'Jakob Laurila', inLanguage: LANGS, publisher: { '@id': A + '#jakob' } }, { '@type': 'Person', '@id': A + '#jakob', name: 'Jakob Laurila', url: A, image: A + 'img/kommunalhuset-900.webp', email: CONFIG.epost, jobTitle: S['ft.who'].split('.')[0], affiliation: { '@type': 'PoliticalParty', name: 'Svenska folkpartiet i Finland', alternateName: ['SFP', 'RKP'], url: 'https://sfp.fi' }, sameAs: ['https://www.instagram.com/jakoblaurila', 'https://www.tiktok.com/@jakoblaurila', 'https://val.sfp.fi/kandidater/jakob-laurila/'] }] };
+  const head = `<link rel="canonical" href="${url}">` + LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${A + stig(p, x)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${A + stig(p, 'sv')}">\n<meta property="og:site_name" content="Jakob Laurila"><meta property="og:locale" content="${LOC[l]}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Jakob Laurila">\n<link rel="manifest" href="manifest.webmanifest">\n<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`;
+  let s = d.toString(); s = s.replace('<link rel="icon"', () => head + '<link rel="icon"');
+let nm = 0; s = s.replace(/<article ([^>]*data-mall="1"[^>]*)>([\s\S]*?)<\/article>/g, (_, attr, inn) => { nm++; const n = attr.match(/data-page="([^"]+)"/)[1]; return `<template data-page="${n}"><article${(' ' + attr).replace(' data-mall="1"', '')}>${inn}</article></template>`; }); if (nm !== PAGES.length - 1) throw new Error('mallar ' + nm);
+  s = s.replace(/<script type="module">const h=self\.claude[\s\S]*?<\/script>/, ''); if (/self\.claude|claude:/.test(s)) throw new Error('claude kvar');
+  // filadresser relativt den här sidans läge
+  s = s.replace(/(\s(?:src|href)=")((?:css|js|img|fonts)\/|manifest\.)/g, (_, a, b) => a + up + b).replace(/srcset="([^"]+)"/g, (_, v) => `srcset="${v.split(',').map(x => up + x.trim()).join(', ')}"`).replace(/<script>\(function/, `<script data-b="${up}">(function`);
+  if (!ALIAS[raw]) urls.push([p, l]); skriv('doman', adr + 'index.html', s.startsWith('<!') ? s : '<!DOCTYPE html>\n' + s);
+}
+for (const l of LANGS) for (const p of [...PAGES, ...Object.keys(ALIAS)]) sida(l, p);
+
+const idag = new Date().toISOString().slice(0, 10);
+skriv('doman', 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map(([p, l]) => `<url><loc>${A + stig(p, l)}</loc><lastmod>${idag}</lastmod>${LANGS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${A + stig(p, x)}"/>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
+skriv('doman', 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${A}sitemap.xml\n`);
+skriv('doman', 'manifest.webmanifest', JSON.stringify({ name: 'Jakob Laurila', short_name: 'Jakob Laurila', description: UI.sv.desc.start, lang: 'sv', start_url: './', scope: './', display: 'minimal-ui', background_color: '#0F1A33', theme_color: '#0F1A33', icons: [{ src: 'img/ikon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'img/ikon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
+skriv('doman', 'img/ikon-512.png', fs.readFileSync(HAR + '/ikon-512.png'));
+const csp = `default-src 'self'; script-src 'self' ${[...hashes].join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'`;
+const sak = { 'Content-Security-Policy': csp, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Strict-Transport-Security': 'max-age=31536000' };
+const ar = 'public, max-age=31536000, immutable', dag = 'public, max-age=86400, stale-while-revalidate=604800';
+const evig = [CSS, ...Object.keys(gemensam).filter(f => /^js\/(app|scen)-/.test(f)), ...Object.values(DATA)];
+skriv('doman', '_headers', `# Inställningar för Netlify och Cloudflare Pages\n/*\n${Object.entries(sak).map(([k, v]) => `  ${k}: ${v}`).join('\n')}\n\n${evig.map(f => `/${f}\n  Cache-Control: ${ar}`).join('\n')}\n/fonts/*\n  Cache-Control: ${ar}\n/img/*\n  Cache-Control: ${dag}\n`);
+skriv('doman', '_redirects', ['fi', 'en'].flatMap(l => Object.entries(SLUG[l]).filter(([p, s]) => s && !Object.values(SLUG.sv).includes(s) && p !== 'start').map(([p, s]) => `/${s}  /${stig(p, l)}  301`)).join('\n') + '\n');
+skriv('doman', '.htaccess', `# Inställningar för vanliga webbhotell (Apache)\nErrorDocument 404 /404.html\nAddDefaultCharset utf-8\n<IfModule mod_mime.c>\n  AddType text/javascript .js\n  AddType image/webp .webp\n  AddType font/woff2 .woff2\n  AddType application/manifest+json .webmanifest\n</IfModule>\n<IfModule mod_deflate.c>\n  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/manifest+json\n</IfModule>\n<IfModule mod_headers.c>\n${Object.entries(sak).filter(([k]) => k !== 'Strict-Transport-Security').map(([k, v]) => `  Header set ${k} "${v}"`).join('\n')}\n  <FilesMatch "\\.(html|js)$">\n    Header set Cache-Control "no-cache"\n  </FilesMatch>\n  <FilesMatch "-[0-9A-Za-z]{8}\\.(js|css|json)$|\\.woff2$">\n    Header set Cache-Control "${ar}"\n  </FilesMatch>\n  <FilesMatch "\\.(webp|png|jpg|svg)$">\n    Header set Cache-Control "${dag}"\n  </FilesMatch>\n</IfModule>\n`);
+skriv('doman', '404.html', `<!DOCTYPE html>
+<html lang="sv" data-page="404"><head><meta charset="utf-8"><title>Sidan finns inte – Jakob Laurila</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0F1A33"><link rel="icon" href="/img/ikon-48.png" type="image/png"><link rel="stylesheet" href="/${CSS}"></head>
+<body style="background:var(--blue);color:#fff;min-height:100vh"><header><a class="flag" href="/" aria-label="Jakob Laurila, till startsidan"><img src="/img/logo-vit.svg" width="453" height="180" alt="Jakob Laurila"></a></header>
+<main style="padding:170px max(20px,5.4vw) 60px;max-width:56em"><h1 style="font-size:clamp(42px,6vw,92px)">Här tar vägen slut</h1><p style="margin:1em 0 0;font-size:1.15em">Sidan finns inte, eller så har den flyttat.</p><p class="btns"><a class="btn" href="/">Till startsidan</a><a class="btn ghost" href="/rosta/">Så röstar du</a></p>
+<p style="margin-top:2.6em" lang="fi">Sivua ei löydy. <a href="/fi/">Etusivulle</a></p><p style="margin-top:.5em" lang="en">This page doesn’t exist. <a href="/en/">Go to the home page</a></p></main></body></html>
+`);
+const kb = f => Math.round(gemensam[f].length / 1024); console.log(APP, kb(APP), 'kB |', SCEN, kb(SCEN), 'kB |', DATA.jakke, kb(DATA.jakke), 'kB | filer', fs.readdirSync(UT + '/doman', { recursive: true }).length);
+
+/* ---- lägg den färdiga sidan i projektets rot, där GitHub Pages läser den */
+const BEHALL = new Set(['.git', '.gitignore', '_kalla', '_config.yml', 'CNAME', 'README.md', 'CLAUDE.md']), BARA_ANDRA = new Set(['.htaccess', '_headers', '_redirects']);
+for (const f of fs.readdirSync(ROT)) if (!BEHALL.has(f)) fs.rmSync(path.join(ROT, f), { recursive: true, force: true });
+for (const f of fs.readdirSync(UT + '/doman')) if (!BARA_ANDRA.has(f)) fs.cpSync(path.join(UT, 'doman', f), path.join(ROT, f), { recursive: true });

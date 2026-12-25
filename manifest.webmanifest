@@ -1,0 +1,23 @@
+{
+ "name": "Jakob Laurila",
+ "short_name": "Jakob Laurila",
+ "description": "Jakob Laurila ställer upp för SFP i Vasa valkrets i riksdagsvalet den 18 april 2027. Unga som kan sin ekonomi och vågar starta eget. Ett modernt försvar. AI under mänsklig kontroll.",
+ "lang": "sv",
+ "start_url": "./",
+ "scope": "./",
+ "display": "minimal-ui",
+ "background_color": "#0F1A33",
+ "theme_color": "#0F1A33",
+ "icons": [
+  {
+   "src": "img/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

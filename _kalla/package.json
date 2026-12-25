@@ -1,0 +1,14 @@
+{
+  "name": "jakoblaurila",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bygg": "node bygg.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "linkedom": "0.18.15",
+    "three": "0.180.0"
+  }
+}
