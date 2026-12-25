@@ -3,6 +3,7 @@
 Statisk sida på svenska, finska och engelska. GitHub Pages visar grenen `main`, roten.
 
 - Ändra bara i `_kalla/sajt/`. Roten skrivs över av bygget.
+- Textfilerna får innehållsnamn i roten (`js/texts-….js`) så att ändringar syns direkt.
 - Bygg: `cd _kalla && npm ci && node bygg.mjs`. Lägg sedan in både `_kalla/` och roten i samma commit.
 - All text: `_kalla/sajt/js/texts.js` (sv, fi, en). Formulärets texter: `formtexts.js`. En ändrad text ändras på alla tre språken.
 - Inställningar: `_kalla/sajt/js/config.js`: `formUrl` (länk till Google Apps Script), `kandidatnummer` (fastställs 18.3.2027), `epost`, `adress`.

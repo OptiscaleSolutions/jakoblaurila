@@ -13,7 +13,10 @@ const css = las('css/site.css'), CSS = `css/site-${sha(css)}.css`; gemensam[CSS]
 for (const f of ['texts.js', 'formtexts.js', 'config.js']) gemensam['js/' + f] = las('js/' + f);
 for (const d of ['img', 'fonts']) for (const f of fs.readdirSync(path.join(SRC, d))) gemensam[`${d}/${f}`] = las(`${d}/${f}`);
 gemensam['js/licenser.txt'] = Buffer.from('three.js (https://threejs.org)\n\n' + fs.readFileSync(HAR + '/node_modules/three/LICENSE', 'utf8') + '\n\nfflate (https://github.com/101arrowz/fflate)\n\n' + fs.readFileSync(HAR + '/node_modules/fflate/LICENSE', 'utf8'));
-for (const d of ['artefakt', 'doman']) for (const f in gemensam) skriv(d, f, gemensam[f]);
+// på domänen får textfilerna namn efter innehållet, annars visar webbläsaren sparad gammal text efter en ändring
+const doman = { ...gemensam }, BYT = {}; for (const f of ['texts', 'formtexts', 'config']) { const a = `js/${f}.js`, b = `js/${f}-${sha(doman[a])}.js`; doman[b] = doman[a]; delete doman[a]; BYT[a] = b; }
+let ak = doman[APP].toString(); for (const a in BYT) { const x = `./${a.slice(3)}`; if (!ak.includes(x)) throw new Error('hittar inte ' + x); ak = ak.replaceAll(x, `./${BYT[a].slice(3)}`); } delete doman[APP]; BYT[APP] = `js/app-${sha(ak)}.js`; doman[BYT[APP]] = Buffer.from(ak);
+for (const f in gemensam) skriv('artefakt', f, gemensam[f]); for (const f in doman) skriv('doman', f, doman[f]);
 
 /* ---- startskriptet: visar allt utan 3D om webbläsaren vill ha det lugnt eller om något går fel, annars hämtas 3D-delen direkt */
 const start = `(function(d){var h=d.documentElement,b=(d.currentScript.getAttribute('data-b')||'');h.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('flat');else [['modulepreload','${SCEN}'],['preload','${DATA.jakke}'],['preload','${DATA.people}']].forEach(function(x){var l=d.createElement('link');l.rel=x[0];if(x[0]=='preload')l.as='fetch';l.crossOrigin='anonymous';l.href=b+x[1];d.head.appendChild(l)});addEventListener('load',function(){setTimeout(function(){if(window.appKlar)return;h.classList.add('flat');[].forEach.call(d.querySelectorAll('article[hidden]'),function(a){a.hidden=false})},1500)})})(document)`;
@@ -42,6 +45,7 @@ function sida(l, raw) {
   let s = d.toString(); s = s.replace('<link rel="icon"', () => head + '<link rel="icon"');
 let nm = 0; s = s.replace(/<article ([^>]*data-mall="1"[^>]*)>([\s\S]*?)<\/article>/g, (_, attr, inn) => { nm++; const n = attr.match(/data-page="([^"]+)"/)[1]; return `<template data-page="${n}"><article${(' ' + attr).replace(' data-mall="1"', '')}>${inn}</article></template>`; }); if (nm !== PAGES.length - 1) throw new Error('mallar ' + nm);
   s = s.replace(/<script type="module">const h=self\.claude[\s\S]*?<\/script>/, ''); if (/self\.claude|claude:/.test(s)) throw new Error('claude kvar');
+  for (const a in BYT) s = s.replaceAll(`"${a}"`, `"${BYT[a]}"`);
   // filadresser relativt den här sidans läge
   s = s.replace(/(\s(?:src|href)=")((?:css|js|img|fonts)\/|manifest\.)/g, (_, a, b) => a + up + b).replace(/srcset="([^"]+)"/g, (_, v) => `srcset="${v.split(',').map(x => up + x.trim()).join(', ')}"`).replace(/<script>\(function/, `<script data-b="${up}">(function`);
   if (!ALIAS[raw]) urls.push([p, l]); skriv('doman', adr + 'index.html', s.startsWith('<!') ? s : '<!DOCTYPE html>\n' + s);
