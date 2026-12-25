@@ -49,15 +49,15 @@ vec3 pN(vec3 sp, vec3 sn, vec2 dH){ vec3 sx = dFdx(sp), sy = dFdy(sp); vec3 r1 =
   vec3 b = vB; vec3 c = vec3(1.); float m = vM; vec3 skin = ${lin('#F2C4B0')};
   if (m < .5 || m == 11. || m == 3.) { skin = mix(skin, ${lin('#E99487')}, vC.r * (m < .5 ? .62 : .5)); skin = mix(skin, ${lin('#CF7470')}, vC.g * .62); c = skin; jRough = .56; jSkin = 1.;
     if (m == 3.) c = mix(c, ${lin('#D99F8E')}, .35); }
-  else if (m == 1.) { float dir = n3(vec3(b.x * 260., b.y * 60., b.z * 90.)); vec3 hair = mix(${lin('#7C6149')}, ${lin('#B4956F')}, .25 + .75 * dir); hair = mix(hair, ${lin('#A08263')}, .35);
-    hair = mix(mix(hair, skin, .30), hair, vC.g); c = mix(skin, hair, smoothstep(.0, .62, vC.r)); jRough = .72; jSheen = .5;
+  else if (m == 1.) { float dir = n3(vec3(b.x * 260., b.y * 60., b.z * 90.)); vec3 hair = mix(${lin('#46372F')}, ${lin('#7A6457')}, .25 + .75 * dir); hair = mix(hair, ${lin('#645047')}, .35);
+    hair = mix(mix(hair, skin, .30), hair, vC.g); c = mix(skin, hair, smoothstep(.0, .62, vC.r)); jRough = .8; jSheen = .22;
     ${shells ? `float t = vS; vec3 q = b - vec3(0., .0, .014) * t * vC.g; float a1 = n3(q * vec3(330., 230., 330.)); float a2 = h13(floor(q * 420.)); float str = mix(a1, a2, .35);
       if (str < mix(.18, .80, t) || vC.r < .10 + .5 * t * (1. - a1)) discard; c = mix(hair * .74, hair * 1.22, t * .9 + a2 * .1);` : ''} }
   else if (m == 2.) { vec3 e = normalize(b - vec3(sign(b.x) * EYC.x, EYC.yz)); float r = acos(clamp(e.z, -1., 1.)), an = atan(e.y, e.x); float w = fwidth(r);
     c = mix(${lin('#FBFBFA')}, ${lin('#F0CFC8')}, smoothstep(.65, 1.15, r)); float iris = smoothstep(.545 + w, .545 - w, r); float ray = .5 + .5 * sin(an * 21. + 3. * sin(an * 5.));
     vec3 ic = mix(${lin('#4E7F9E')}, ${lin('#A9CBDD')}, smoothstep(.52, .25, r) * (.45 + .55 * ray)); ic = mix(ic, ${lin('#1F3C52')}, smoothstep(.43, .54, r)); ic = mix(ic, ${lin('#8E8B6A')}, smoothstep(.32, .23, r) * .35);
     c = mix(c, ic, iris); c = mix(c, vec3(.006, .007, .012), smoothstep(.245 + w, .245 - w, r)); jRough = .08; jEye = 1.; }
-  else if (m == 4.) { c = mix(${lin('#85664A')}, ${lin('#A98766')}, n3(vec3(b.x * 420., b.y * 260., 1.))); jRough = .85; }
+  else if (m == 4.) { c = mix(${lin('#66503F')}, ${lin('#876C5A')}, n3(vec3(b.x * 420., b.y * 260., 1.))); jRough = .85; }
   else if (m == 5.) { c = ${lin('#5E1B22')}; jRough = .5; }
   else if (m == 6.) { c = ${lin('#FFFDF8')}; jRough = .22; }
   else if (m == 7.) { c = ${lin('#D86A6E')}; jRough = .38; }
