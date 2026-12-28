@@ -121,3 +121,4 @@ footer{position:relative;background:var(--navy);color:#fff;padding:clamp(48px,6v
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 html:not(.js) .beat{opacity:1;transform:none}html:not(.js) .s{height:auto}html:not(.js) .pin{position:static;height:auto;padding:110px 5.4vw 60px}html:not(.js) .beats{position:static;width:auto}html:not(.js) .beat{grid-area:auto}html:not(.js) .count,html:not(.js) .left{display:none}html:not(.js) article[data-page]{display:block!important}
 .byt{background:none;border:0;padding:12px 0;margin:-6px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}.byt[hidden]{display:none}
+.js:not(.ritad):not(.flat) .s:not(.hero) .pin{visibility:hidden}
