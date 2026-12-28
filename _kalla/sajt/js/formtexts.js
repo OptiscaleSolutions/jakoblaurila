@@ -17,7 +17,7 @@ export const T = {
   "a2": "18 eller äldre",
   "young": "Vad kul att du vill vara med! Du behöver vara 15 år för att anmäla dig här. Be en vuxen höra av sig till Jakob i stället. Vi sparar inget om dig.",
   "guard": "Min vårdnadshavare vet om och är med på att jag anmäler mig",
-  "consent": "Ja, Jakob Laurilas kampanj får spara mina svar och kontakta mig. Jag förstår att svaren kan visa vad jag tycker politiskt.",
+  "consent": "Ja, jag samtycker till att Jakob Laurilas kampanj sparar mina svar och kontaktar mig. Det gäller också det som svaren visar om mina politiska åsikter. Jag kan när som helst ta tillbaka mitt samtycke.",
   "privT": "Så hanterar vi dina uppgifter",
   "priv": [
    "Ansvarig är Jakob Laurila. Kontakt: {k}.",
@@ -26,7 +26,7 @@ export const T = {
    "Bara Jakob och de i kampanjteamet som behöver uppgifterna ser dem. Vi säljer dem inte och ger dem inte vidare.",
    "Svaren sparas hos Google i ett kalkylark. Google kan behandla uppgifter utanför EU enligt EU:s regler.",
    "Vi raderar allt senast 31.5.2027.",
-   "Du har rätt att se, rätta och radera dina uppgifter. Du kan också klaga hos dataombudsmannen, tietosuoja.fi."
+   "Du har rätt att se, rätta och radera dina uppgifter, begränsa hur de används och få dem i en fil. Du kan också klaga hos dataombudsmannen, tietosuoja.fi."
   ],
   "send": "Skicka",
   "sending": "Skickar …",
@@ -42,9 +42,9 @@ export const T = {
   "eCons": "Vi behöver ditt ja för att få spara dina svar.",
   "eMeet": "Välj hur du vill prata med Jakob.",
   "eSend": "Det gick inte att skicka. Dina svar finns kvar här. Försök igen om en stund.",
-  "dela": "Dela Jakobs inlägg",
+  "dela": "Dela inlägg och tipsa vänner",
   "bjud": "Bjuda in Jakob",
-  "bjudS": "till skola, jobb eller förening",
+  "bjudS": "till skola, jobb, förening eller en kaffestund",
   "redS": "för Jakobs kanaler, kan vara betalt",
   "ide": "Göra något annat",
   "ideL": "Vad skulle du vilja göra?",
@@ -83,7 +83,26 @@ export const T = {
   "m1": "Träffas",
   "m2": "Ringa",
   "m3": "Videosamtal",
-  "redI": "Så går det till: Först pratar du med Jakob. Fyra personer får sedan göra en kort provvideo, med en timmes lön. En av dem blir Jakobs redigerare. Vi publicerar provvideon bara om du säger ja."
+  "redI": "Jakob kontaktar dig skilt om det här.",
+  "mark": "Låna ut plats för en skylt",
+  "markS": "vi kollar platsen med dig först",
+  "foto": "Fotografera eller filma",
+  "sprak": "Översätta eller korrekturläsa",
+  "sprakS": "svenska, finska eller engelska",
+  "kor": "Köra folk eller material",
+  "korS": "du behöver körkort och bil",
+  "nar": "När kan du hjälpa till?",
+  "n1": "Vardagar",
+  "n2": "Kvällar",
+  "n3": "Veckoslut",
+  "n4": "Hemifrån",
+  "n5": "Valveckorna i april",
+  "tal": "Vilka språk pratar du?",
+  "s1": "Svenska",
+  "s2": "Finska",
+  "s3": "Engelska",
+  "ovr": "Något annat Jakob borde veta?",
+  "fri": "Allt är frivilligt och utan ersättning, utom redigering som kan vara betald. Vill du hjälpa till genom ditt företag, eller ge varor eller tjänster? Skriv det längst ner, så att vi kan redovisa det rätt."
  },
  "fi": {
   "roles": "Haluan …",
@@ -102,7 +121,7 @@ export const T = {
   "a2": "18 tai yli",
   "young": "Hienoa, että haluat mukaan! Tällä lomakkeella voi ilmoittautua, kun on täyttänyt 15 vuotta. Pyydä aikuista ottamaan yhteyttä Jakobiin. Emme tallenna sinusta mitään.",
   "guard": "Huoltajani tietää ilmoittautumisestani ja hyväksyy sen",
-  "consent": "Kyllä, Jakob Laurilan kampanja saa tallentaa vastaukseni ja ottaa minuun yhteyttä. Ymmärrän, että vastaukset voivat kertoa poliittisista mielipiteistäni.",
+  "consent": "Kyllä, suostun siihen, että Jakob Laurilan kampanja tallentaa vastaukseni ja ottaa minuun yhteyttä. Suostumus koskee myös sitä, mitä vastaukset kertovat poliittisista mielipiteistäni. Voin perua suostumukseni milloin tahansa.",
   "privT": "Näin käsittelemme tietojasi",
   "priv": [
    "Vastuussa on Jakob Laurila. Yhteys: {k}.",
@@ -111,7 +130,7 @@ export const T = {
    "Tiedot näkevät vain Jakob ja ne kampanjatiimin jäsenet, jotka niitä tarvitsevat. Emme myy tietoja emmekä anna niitä eteenpäin.",
    "Vastaukset tallennetaan Googlen laskentataulukkoon. Google voi käsitellä tietoja EU:n ulkopuolella EU:n sääntöjen mukaisesti.",
    "Poistamme kaiken viimeistään 31.5.2027.",
-   "Sinulla on oikeus nähdä, korjata ja poistaa tietosi. Voit myös valittaa tietosuojavaltuutetulle, tietosuoja.fi."
+   "Sinulla on oikeus nähdä, korjata ja poistaa tietosi, rajoittaa niiden käyttöä ja saada ne tiedostona. Voit myös valittaa tietosuojavaltuutetulle, tietosuoja.fi."
   ],
   "send": "Lähetä",
   "sending": "Lähetetään …",
@@ -127,9 +146,9 @@ export const T = {
   "eCons": "Tarvitsemme suostumuksesi, jotta voimme tallentaa vastauksesi.",
   "eMeet": "Valitse, miten haluat jutella Jakobin kanssa.",
   "eSend": "Lähetys ei onnistunut. Vastauksesi ovat yhä tässä. Yritä hetken päästä uudelleen.",
-  "dela": "Jakaa Jakobin julkaisuja",
+  "dela": "Jakaa julkaisuja ja vinkata ystäville",
   "bjud": "Kutsua Jakobin",
-  "bjudS": "kouluun, työpaikalle tai yhdistykseen",
+  "bjudS": "kouluun, työpaikalle, yhdistykseen tai kahville",
   "redS": "Jakobin kanaviin, voidaan maksaa",
   "ide": "Tehdä jotain muuta",
   "ideL": "Mitä haluaisit tehdä?",
@@ -168,7 +187,26 @@ export const T = {
   "m1": "Tavataan",
   "m2": "Puhelu",
   "m3": "Videopuhelu",
-  "redI": "Näin se etenee: Ensin juttelet Jakobin kanssa. Sitten neljä henkilöä pääsee tekemään lyhyen koevideon, josta maksetaan yhden tunnin palkka. Yhdestä heistä tulee Jakobin editoija. Julkaisemme koevideon vain, jos annat luvan."
+  "redI": "Jakob ottaa sinuun erikseen yhteyttä tästä.",
+  "mark": "Antaa paikka vaalikyltille",
+  "markS": "katsomme paikan ensin kanssasi",
+  "foto": "Valokuvata tai kuvata videota",
+  "sprak": "Kääntää tai oikolukea",
+  "sprakS": "suomea, ruotsia tai englantia",
+  "kor": "Kuljettaa ihmisiä tai tavaraa",
+  "korS": "tarvitset ajokortin ja auton",
+  "nar": "Milloin voit auttaa?",
+  "n1": "Arkisin",
+  "n2": "Iltaisin",
+  "n3": "Viikonloppuisin",
+  "n4": "Kotoa käsin",
+  "n5": "Vaaliviikoilla huhtikuussa",
+  "tal": "Mitä kieliä puhut?",
+  "s1": "Ruotsia",
+  "s2": "Suomea",
+  "s3": "Englantia",
+  "ovr": "Onko jotain muuta, mitä Jakobin olisi hyvä tietää?",
+  "fri": "Kaikki on vapaaehtoista ja palkatonta, paitsi editointi, josta voidaan maksaa. Haluatko auttaa yrityksesi kautta tai antaa tavaraa tai palveluja? Kirjoita se loppuun, niin voimme ilmoittaa sen oikein."
  },
  "en": {
   "roles": "I want to …",
@@ -187,7 +225,7 @@ export const T = {
   "a2": "18 or older",
   "young": "Great that you want to join in! You need to be 15 to sign up here. Ask an adult to contact Jakob instead. We save nothing about you.",
   "guard": "My parent or guardian knows about this and agrees to me signing up",
-  "consent": "Yes, Jakob Laurila’s campaign may save my answers and contact me. I understand that my answers may show my political views.",
+  "consent": "Yes, I consent to Jakob Laurila’s campaign saving my answers and contacting me. This includes what my answers show about my political views. I can withdraw my consent at any time.",
   "privT": "How we handle your information",
   "priv": [
    "Jakob Laurila is responsible. Contact: {k}.",
@@ -196,7 +234,7 @@ export const T = {
    "Only Jakob and the campaign team members who need it can see it. We do not sell it or pass it on.",
    "Answers are stored with Google in a spreadsheet. Google may process data outside the EU under EU rules.",
    "We delete everything by 31 May 2027 at the latest.",
-   "You have the right to see, correct and delete your information. You can also complain to the Data Protection Ombudsman, tietosuoja.fi."
+   "You have the right to see, correct and delete your information, limit how it is used and get it as a file. You can also complain to the Data Protection Ombudsman, tietosuoja.fi."
   ],
   "send": "Send",
   "sending": "Sending …",
@@ -212,9 +250,9 @@ export const T = {
   "eCons": "We need your yes before we can save your answers.",
   "eMeet": "Pick how you want to talk to Jakob.",
   "eSend": "Your answers could not be sent. They are still here. Try again in a moment.",
-  "dela": "Share Jakob’s posts",
+  "dela": "Share posts and tell friends",
   "bjud": "Invite Jakob",
-  "bjudS": "to a school, workplace or club",
+  "bjudS": "to a school, workplace, club or a coffee",
   "redS": "for Jakob’s channels, can be paid",
   "ide": "Do something else",
   "ideL": "What would you like to do?",
@@ -253,7 +291,26 @@ export const T = {
   "m1": "Meet up",
   "m2": "Phone call",
   "m3": "Video call",
-  "redI": "How it works: First you talk to Jakob. Four people then get to make a short test video, with one hour’s pay. One of them becomes Jakob’s editor. We only publish the test video if you say yes."
+  "redI": "Jakob will contact you separately about this.",
+  "mark": "Lend a spot for a sign",
+  "markS": "we check the spot with you first",
+  "foto": "Take photos or film",
+  "sprak": "Translate or proofread",
+  "sprakS": "Swedish, Finnish or English",
+  "kor": "Drive people or materials",
+  "korS": "you need a licence and a car",
+  "nar": "When can you help?",
+  "n1": "Weekdays",
+  "n2": "Evenings",
+  "n3": "Weekends",
+  "n4": "From home",
+  "n5": "Election weeks in April",
+  "tal": "Which languages do you speak?",
+  "s1": "Swedish",
+  "s2": "Finnish",
+  "s3": "English",
+  "ovr": "Anything else Jakob should know?",
+  "fri": "Everything is voluntary and unpaid, except editing, which can be paid. Do you want to help through your company, or give goods or services? Write it at the end so that we can report it correctly."
  }
 };
 // Extra texter för clipper-länken (#klipp).
@@ -264,9 +321,9 @@ export const K = {
   "name": "Vara clipper",
   "desc": "Du letar upp roliga och viktiga stunder i streamen, gör korta klipp och lämnar dem i en gemensam mapp.",
   "info": "Bra att veta: Det här är ett frivilligt uppdrag utan ersättning. Klippen görs för Jakobs valkampanj, och tittarna ska kunna se det. Innan du börjar pratar du med Jakob.",
-  "both": "Jag vill gärna bli Jakobs egen redigerare. Efter samtalen får fyra personer göra en kort provvideo, med en timmes lön. Vi publicerar den bara om du säger ja. En av de fyra får jobbet, som kan vara betalt. De andra kan vara med som frivilliga clippers. Den som får betalt lägger inte ut klipp på eget konto.",
+  "both": "Jag vill gärna redigera åt Jakob. Han kontaktar mig skilt om det.",
   "post": "Lägga ut klipp",
-  "postD": "Du sköter kampanjens klippkonto, eller lägger ut klipp på ditt eget konto med din egen redigering. Kontonamnet ska då visa att du stöder Jakob. Frivilligt, utan ersättning."
+  "postD": "Du sköter kampanjens klippkonto, eller lägger ut klipp på ditt eget konto med din egen redigering. Kontonamnet ska då visa att du stöder Jakob. Betala inte för att sprida klippen. Frivilligt, utan ersättning."
  },
  "fi": {
   "title": "Klippaa Jakobin striimiä",
@@ -274,9 +331,9 @@ export const K = {
   "name": "Olla klippaaja",
   "desc": "Etsit striimistä hauskoja ja tärkeitä hetkiä, teet niistä lyhyitä klippejä ja jätät ne yhteiseen kansioon.",
   "info": "Hyvä tietää: Tämä on vapaaehtoistehtävä, josta ei makseta palkkiota. Klipit tehdään Jakobin vaalikampanjalle, ja katsojien pitää nähdä se. Ennen kuin aloitat, juttelet Jakobin kanssa.",
-  "both": "Haluaisin Jakobin omaksi editoijaksi. Juttelujen jälkeen neljä henkilöä pääsee tekemään lyhyen koevideon, josta maksetaan yhden tunnin palkka. Julkaisemme sen vain, jos annat luvan. Yksi neljästä saa tehtävän, josta voidaan maksaa. Muut voivat olla mukana vapaaehtoisina klippaajina. Jos saat palkkaa, et julkaise klippejä omalla tililläsi.",
+  "both": "Haluaisin editoida Jakobille. Hän ottaa minuun erikseen yhteyttä.",
   "post": "Julkaista klippejä",
-  "postD": "Hoidat kampanjan klippitiliä tai julkaiset klippejä omalla tililläsi, kun editoit klipit itse. Tilin nimestä pitää silloin näkyä, että tuet Jakobia. Vapaaehtoista, ei palkkiota."
+  "postD": "Hoidat kampanjan klippitiliä tai julkaiset klippejä omalla tililläsi, kun editoit klipit itse. Tilin nimestä pitää silloin näkyä, että tuet Jakobia. Älä maksa klippien levittämisestä. Vapaaehtoista, ei palkkiota."
  },
  "en": {
   "title": "Clip Jakob’s stream",
@@ -284,8 +341,8 @@ export const K = {
   "name": "Be a clipper",
   "desc": "You find fun and important moments in the stream, make short clips and leave them in a shared folder.",
   "info": "Good to know: This is a volunteer role without any compensation. The clips are made for Jakob’s election campaign, and viewers must be able to see that. Before you start, you talk to Jakob.",
-  "both": "I would like to be Jakob’s own editor. After the talks, four people get to make a short test video, with one hour’s pay. We only publish it if you say yes. One of the four gets the job, which can be paid. The others can join as volunteer clippers. Anyone who gets paid does not post clips on their own account.",
+  "both": "I would like to edit for Jakob. He will contact me separately.",
   "post": "Post clips",
-  "postD": "You run the campaign’s clip account, or post clips on your own account with your own editing. The account name must then show that you support Jakob. Voluntary, without any compensation."
+  "postD": "You run the campaign’s clip account, or post clips on your own account with your own editing. The account name must then show that you support Jakob. Do not pay to spread the clips. Voluntary, without any compensation."
  }
 };
