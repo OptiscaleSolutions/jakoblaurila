@@ -1,5 +1,5 @@
 // ALL TEXT PÅ SIDAN, på svenska, finska och engelska. Ändra här, spara filen och ladda upp den på nytt.
-// Rubrikerna i webbläsarfliken och beskrivningarna för Google står i UI, sätten att hjälpa till i WAYS och resten i TX.
+// Rubrikerna i webbläsarfliken och beskrivningarna för Google står i UI, formulärets texter i formtexts.js och resten i TX.
 export const UI = {
   sv: {
   menu: 'Meny',
@@ -58,46 +58,6 @@ export const UI = {
   signs: [['7–13 April', 'ADVANCE VOTING'], ['18 April', 'ELECTION DAY'], ['Parliament', '1 km']],
   vaalit: 'https://vaalit.fi/en'
  }
-};
-
-// sätten att hjälpa till: [roll i formuläret, rubrik, text]
-export const WAYS = {
-  sv: [['dela', 'Dela mina inlägg', 'En delning tar tio sekunder och når folk som jag inte når själv.'],
-  ['flyer', 'Dela ut flyers', 'På torget, på jobbet eller längs din egen gata.'],
-  ['skylt', 'Sätt upp skyltar', 'Vägskyltarna får komma upp den 18 mars.'],
-  ['mark', 'Låna ut plats för en skylt', 'Har du en gård eller ett fält som syns från vägen? Säg till.'],
-  ['event', 'Hjälp till på evenemang', 'Koka kaffe, bygg upp eller prata med folk.'],
-  ['foto', 'Fotografera eller filma', 'På evenemang och när vi är ute och träffar folk.'],
-  ['bjud', 'Bjud in mig', 'Till skolan, jobbet, föreningen eller på en kopp kaffe.'],
-  ['kor', 'Kör folk eller material', 'Valkretsen är lång. Du behöver körkort och bil.'],
-  ['red', 'Redigera videor', 'För mina kanaler. Kan vara betalt.'],
-  ['sprak', 'Översätt eller korrekturläs', 'Mest mellan svenska och finska.'],
-  ['stod', 'Gå med i stödgruppen', 'Var med och planera kampanjen.'],
-  ['ide', 'Gör något eget', 'Har du en idé som jag inte har tänkt på? Berätta.']],
-  fi: [['dela', 'Jaa julkaisujani', 'Jakaminen vie kymmenen sekuntia ja tavoittaa ihmisiä, joita en itse tavoita.'],
-  ['flyer', 'Jaa flyereita', 'Torilla, töissä tai omalla kotikadullasi.'],
-  ['skylt', 'Pystytä vaalikylttejä', 'Tienvarsikyltit saa pystyttää 18. maaliskuuta alkaen.'],
-  ['mark', 'Anna paikka vaalikyltille', 'Onko sinulla piha tai pelto, joka näkyy tielle? Kerro.'],
-  ['event', 'Auta tapahtumissa', 'Keitä kahvia, rakenna tai juttele ihmisten kanssa.'],
-  ['foto', 'Valokuvaa tai kuvaa videota', 'Tapahtumissa ja kun tapaamme ihmisiä.'],
-  ['bjud', 'Kutsu minut kylään', 'Kouluun, työpaikalle, yhdistykseen tai kahville.'],
-  ['kor', 'Kuljeta ihmisiä tai tavaraa', 'Vaalipiiri on pitkä. Tarvitset ajokortin ja auton.'],
-  ['red', 'Editoi videoita', 'Kanaviini. Tästä voidaan maksaa.'],
-  ['sprak', 'Käännä tai oikolue', 'Eniten suomen ja ruotsin välillä.'],
-  ['stod', 'Liity tukiryhmään', 'Ole mukana suunnittelemassa kampanjaa.'],
-  ['ide', 'Tee jotain omaa', 'Onko sinulla idea, jota en ole keksinyt? Kerro.']],
-  en: [['dela', 'Share my posts', 'It takes ten seconds and reaches people I can’t reach myself.'],
-  ['flyer', 'Hand out flyers', 'In the square, at work or along your own street.'],
-  ['skylt', 'Put up signs', 'Roadside signs can go up from 18 March.'],
-  ['mark', 'Lend a spot for a sign', 'Do you have a yard or field that can be seen from the road? Tell me.'],
-  ['event', 'Help at events', 'Make coffee, set things up or talk to people.'],
-  ['foto', 'Take photos or film', 'At events and when we are out meeting people.'],
-  ['bjud', 'Invite me', 'To your school, workplace, club or for a coffee.'],
-  ['kor', 'Drive people or materials', 'It is a long constituency. You need a licence and a car.'],
-  ['red', 'Edit videos', 'For my channels. Can be paid.'],
-  ['sprak', 'Translate or proofread', 'Mostly between Swedish and Finnish.'],
-  ['stod', 'Join the support group', 'Help plan the campaign.'],
-  ['ide', 'Do something of your own', 'Got an idea I haven’t thought of? Tell me.']]
 };
 
 export const TX = {
@@ -229,10 +189,8 @@ sv: {
   'r.b': 'Mer på vaalit.fi',
   'r.s': 'Påminn en vän',
   'r.src': 'Källa: valmyndigheternas webbplats vaalit.fi.',
-  'h.lead': 'Kampanjen bygger på folk som vill göra något. Välj hur du vill hjälpa till, stort eller litet. Det tar en minut.',
+  'h.lead': 'Kampanjen bygger på folk som vill göra något. Gå med i WhatsApp-gruppen, eller kryssa i vad du vill hjälpa till med, stort eller litet. Det tar en minut.',
   'h.b': 'Till formuläret',
-  'h.wh': 'Så kan du hjälpa till',
-  'h.wp': 'Tryck på det som passar dig, så kryssar vi i det i formuläret.',
   'h.off': 'Formuläret är inte kopplat till min lista än. Knappen öppnar din egen e-post med svaren ifyllda, så att du kan skicka dem till {epost}.',
   'h.ph': 'Stöd med en slant',
   'h.pp': 'Pengarna går till min kampanj i riksdagsvalet. 20 euro räcker till några vägskyltar, 50 euro till klistermärken och 100 euro till ungefär 200 flyers.',
@@ -379,10 +337,8 @@ fi: {
   'r.b': 'Lisää osoitteessa vaalit.fi',
   'r.s': 'Muistuta ystävää',
   'r.src': 'Lähde: vaaliviranomaisten sivusto vaalit.fi.',
-  'h.lead': 'Kampanja rakentuu ihmisistä, jotka haluavat tehdä jotain. Valitse, miten haluat auttaa, paljon tai vähän. Siihen menee minuutti.',
+  'h.lead': 'Kampanja rakentuu ihmisistä, jotka haluavat tehdä jotain. Liity WhatsApp-ryhmään tai rastita, missä haluat auttaa, paljon tai vähän. Siihen menee minuutti.',
   'h.b': 'Lomakkeeseen',
-  'h.wh': 'Näin voit auttaa',
-  'h.wp': 'Paina sitä, mikä sopii sinulle, niin rastitamme sen lomakkeeseen.',
   'h.off': 'Lomaketta ei ole vielä yhdistetty listaani. Painike avaa oman sähköpostisi, jossa vastauksesi ovat valmiina, niin voit lähettää ne osoitteeseen {epost}.',
   'h.ph': 'Tue pienellä summalla',
   'h.pp': 'Rahat menevät vaalikampanjaani. 20 eurolla saa muutaman tienvarsikyltin, 50 eurolla tarroja ja 100 eurolla noin 200 flyeria.',
@@ -526,10 +482,8 @@ en: {
   'r.b': 'More on vaalit.fi',
   'r.s': 'Remind a friend',
   'r.src': 'Source: the election authorities’ website vaalit.fi.',
-  'h.lead': 'The campaign is built by people who want to do something. Pick how you want to help, big or small. It takes a minute.',
+  'h.lead': 'The campaign is built by people who want to do something. Join the WhatsApp group, or tick what you want to help with, big or small. It takes a minute.',
   'h.b': 'Go to the form',
-  'h.wh': 'How you can help',
-  'h.wp': 'Tap what suits you and we’ll tick it in the form.',
   'h.off': 'The form isn’t connected to my list yet. The button opens your own email with your answers filled in, so you can send them to {epost}.',
   'h.ph': 'Chip in',
   'h.pp': 'The money goes to my campaign in the parliamentary election. 20 euros covers a few roadside signs, 50 euros stickers and 100 euros about 200 flyers.',
