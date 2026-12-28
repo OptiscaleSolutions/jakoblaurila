@@ -41,7 +41,7 @@ if (PROV) skriv('artefakt', 'index.html', grund);
 
 /* ---- domänen: en färdig sida per adress och språk */
 const mod = async f => import('data:text/javascript;base64,' + Buffer.from(las(f)).toString('base64'));
-const { TX, UI, WAYS } = await mod('js/texts.js'), { T, K } = await mod('js/formtexts.js'), { CONFIG } = await mod('js/config.js'), { PAGES, SLUG, ALIAS, stig } = await mod('js/vagar.js'); void WAYS;
+const { TX, UI } = await mod('js/texts.js'), { T, K } = await mod('js/formtexts.js'), { CONFIG } = await mod('js/config.js'), { PAGES, SLUG, ALIAS, stig } = await mod('js/vagar.js');
 const A = CONFIG.adress, LOC = { sv: 'sv_FI', fi: 'fi_FI', en: 'en_GB' }, urls = [];
 const hashes = new Set([`'sha256-${crypto.createHash('sha256').update(start).digest('base64')}'`]);
 function sida(l, raw) {
