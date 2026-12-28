@@ -26,11 +26,12 @@ function texts(r) {
 }
 function setLang(l, keep) {
   hjul.stopp();
-  lang = l; root.lang = l; if (keep) save('lang', l); $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l)); texts(document); formLang(l); count(); head();
+  lang = l; root.lang = l; if (keep) save('lang', l); $$('[data-lang]').forEach(b => { if (b.dataset.lang === l) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); texts(document); formLang(l); count(); head();
   if (stage) { stage.texts = UI[l]; if (stage.loaded) stage.setTexts(UI[l]); } if (film) film.satSprak(l); knapp(); if (keep && PATHS) hist('replaceState', BASE + stig(route().raw, l)); measure();
 }
 function head() { // titel, beskrivning och adress följer med när man byter sida eller språk
-  const p = page || 'start', n = UI[lang].title[p], set = (s, a, v) => { const e = $(s); if (e) e.setAttribute(a, v); }; document.title = p === 'start' ? n : `${n} – Jakob Laurila`; set('meta[name=description]', 'content', UI[lang].desc[p]);
+  const p = page || 'start', n = UI[lang].title[p], set = (s, a, v) => { const e = $(s); if (e) e.setAttribute(a, v); }; document.title = n; set('meta[name=description]', 'content', UI[lang].desc[p]);
+  if (PATHS) $$('[data-lang]').forEach(a => { a.href = BASE + stig(p, a.dataset.lang); });
   if (PATHS) { set('link[rel=canonical]', 'href', CONFIG.adress + stig(p, lang)); ['sv', 'fi', 'en'].forEach(l => set(`link[hreflang=${l}]`, 'href', CONFIG.adress + stig(p, l))); set('link[hreflang=x-default]', 'href', CONFIG.adress + stig(p, 'sv')); }
 }
 
@@ -63,7 +64,7 @@ async function go(first) {
   if (PATHS) { const l = tolka(location.pathname.slice(new URL(BASE).pathname.length)).l; if (l !== lang) setLang(l); }
   if (r.p === page) { if (r.to && !y) jump(r.to); else if (!first) scrollTo({ top: y || 0, behavior: flat() || y ? 'auto' : 'smooth' }); return; }
   if (busy) return; const w = $('#wipe'); closeMenu(); if (!first && !flat()) { busy = true; w.className = 'in'; await new Promise(f => setTimeout(f, 330)); }
-  const A = open(r.p); page = r.p; $$('article[data-page]').forEach(e => { e.hidden = e !== A; }); $$('nav a').forEach(e => { if ((e.dataset.p || e.hash.slice(1)) === page) e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); });
+  const A = open(r.p); page = r.p; $$('article[data-page]').forEach(e => { e.hidden = e !== A; }); $$('nav a:not([data-lang])').forEach(e => { if ((e.dataset.p || e.hash.slice(1)) === page) e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); });
   root.dataset.page = page; head(); scrollTo(0, y || 0); collect(); mount(); if (r.to && !y) jump(r.to, true); update();
   if (first) return; const h1 = $('h1', A); h1.tabIndex = -1; h1.focus({ preventScroll: true }); if (!busy) return;
   await frames(2); w.className = 'out'; setTimeout(() => { w.className = ''; busy = false; if (route().p !== page) go(); }, 440); // svepet lyfts först när den nya sidan är ritad
@@ -117,7 +118,9 @@ const toast = s => { const e = $('#toast'); e.textContent = s; e.className = 'on
 async function copy(s) { try { await navigator.clipboard.writeText(s); } catch (e) { const i = document.createElement('textarea'); i.value = s; i.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); } toast(UI[lang].copied); }
 document.addEventListener('click', e => {
   const a = e.target.closest('a,button,label,input,summary'); if (!a) { if (flat()) return; if (lage === 'film') hylla.peta(e.clientX, e.clientY); else if (stage) stage.poke(e.clientX, e.clientY); return; } const d = a.dataset, vanligt = !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
-  if (d.lang) setLang(d.lang, true); if (d.byt !== undefined) { byt(lage === 'film' ? '3d' : 'film', true); return; }
+  // språken är vanliga länkar för sökmotorerna, men byter språk på stället när man trycker
+  if (d.lang) { if (vanligt || !PATHS) { e.preventDefault(); setLang(d.lang, true); } return; }
+  if (d.byt !== undefined) { byt(lage === 'film' ? '3d' : 'film', true); return; }
   if (d.skip !== undefined) { e.preventDefault(); const h = $('h1', article(page)); h.tabIndex = -1; h.focus(); return; }
   if (d.go) { e.preventDefault(); jump(d.go); return; }
   if (d.share) { const s = UI[lang].votemsg + ' ' + CONFIG.adress + stig('rosta', lang); if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: s }).catch(x => { if (x.name !== 'AbortError') copy(s); }); else copy(s); return; }

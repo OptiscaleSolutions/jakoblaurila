@@ -21,7 +21,7 @@
   <a class="flag" href="#start" data-ta="hem" aria-label="Jakob Laurila, till startsidan"><img src="img/logo-vit.svg" width="453" height="180" alt="Jakob Laurila"></a>
   <nav id="meny" data-ta="menu" aria-label="Meny">
     <a href="#hjartefragor" data-t="nav.fragor">Hjärtefrågor</a><a href="#om-mig" data-t="nav.om">Om mig</a><a href="#rosta" data-t="nav.rosta">Rösta</a><a class="cta" href="#hang-med" data-t="nav.hang">Häng med</a>
-    <div class="lang" role="group" aria-label="Språk / Kieli / Language"><button type="button" data-lang="sv" lang="sv" aria-pressed="true" title="Svenska">SV</button><button type="button" data-lang="fi" lang="fi" aria-pressed="false" title="Suomi">FI</button><button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button></div>
+    <div class="lang" role="group" aria-label="Språk / Kieli / Language"><a href="?lang=sv" data-lang="sv" lang="sv" hreflang="sv" aria-current="true" title="Svenska">SV</a><a href="?lang=fi" data-lang="fi" lang="fi" hreflang="fi" title="Suomi">FI</a><a href="?lang=en" data-lang="en" lang="en" hreflang="en" title="English">EN</a></div>
   </nav>
   <button id="menyknapp" type="button" aria-expanded="false" aria-controls="meny" data-ta="menu" aria-label="Meny"><i></i><i></i></button>
 </header>
@@ -30,11 +30,11 @@
 <!-- ============================ START ============================ -->
 <article data-page="start" id="start">
   <section class="s hero" data-scene="affisch" data-side="left" data-tone="dark" style="--n:.6"><div class="pin"><div class="beats"><div class="beat on">
-    <p class="kick" data-t="hero.label">Riksdagsvalet 2027, Vasa valkrets</p>
-    <h1 data-t="hero.h1">Häng med till riksdagen</h1>
+    <h1><span class="kick" data-t="hero.label">Jakob Laurila, riksdagskandidat för SFP i Vasa valkrets 2027</span>
+<span data-t="hero.h1">Häng med till riksdagen</span></h1>
     <p data-t="hero.p">Unga som kan sin ekonomi och vågar starta eget. Ett modernt försvar. AI under mänsklig kontroll.</p>
     <p class="btns"><a class="btn" href="#hang-med" data-t="hero.b1">Häng med i kampanjen</a><a class="btn ghost" href="#rosta" data-t="hero.b2">Så röstar du</a></p>
-    <img class="sfp" src="img/sfp-vit.svg" width="1183" height="263" alt="SFP, Svenska folkpartiet">
+    <img class="sfp" src="img/sfp-vit.svg" width="1183" height="263" data-ta="alt.sfp" alt="SFP, Svenska folkpartiet i Finland">
   </div></div>
 <p class="cue"><span id="laddar" role="status"></span><span data-t="hero.cue">Scrolla, så springer vi</span></p></div></section>
 
@@ -76,7 +76,7 @@
 
   <section class="s" data-scene="folk" data-side="left" data-tone="light" style="--n:1.2"><div class="pin"><div class="beats">
     <div class="beat"><h2 data-t="s6.2h">Jag springer inte dit ensam</h2>
-<p data-t="s6.2p">Dela ut flyers, sätt upp skyltar, filma eller kom med idéer. Du väljer själv hur mycket.</p>
+<p data-t="s6.2p">Dela ut flyers, sätt upp skyltar, redigera, arrangera evenemang eller kom med idéer. Du väljer själv hur mycket.</p>
 <p class="btns"><a class="btn navy" href="#hang-med" data-t="nav.hang">Häng med</a><a class="btn line" href="#hjartefragor" data-t="s6.a">Alla mina förslag</a></p></div>
   </div></div></section>
 
@@ -102,8 +102,9 @@
 <article data-page="hjartefragor" id="hjartefragor" hidden>
   <section class="sec top" style="--bg:var(--blue)" data-tone="dark"><div class="row r"><div class="perch" data-ledge data-color="#FFFFFF" data-prop="signpost"></div>
 <div class="txt">
-    <h1 data-t="f.h1">Det här vill jag ändra</h1>
-<p class="lead" data-t="f.lead">Frågorna hänger ihop. Försvarets miljarder ska ge uppdrag åt finländska småföretag. AI är verktyget som gör en liten firma större. Och unga som kan sin ekonomi är de som startar företagen.</p>
+    <h1><span data-t="f.h1">Det här vill jag ändra</span>
+<span class="under" data-t="f.h1b">Mina hjärtefrågor i riksdagsvalet 2027</span></h1>
+<p class="lead" data-t="f.lead">Försvarets miljarder ska ge uppdrag åt finländska företag. AI är verktyget som gör en liten firma större. Och unga som kan sin ekonomi är de som startar företagen.</p>
     <p class="jump"><a href="#hjartefragor" data-go="ft" data-t="f.t1">Företagande och privatekonomi</a><a href="#hjartefragor" data-go="fo" data-t="f.t2">Ett modernt försvar</a><a href="#hjartefragor" data-go="ai" data-t="f.t3">AI under mänsklig kontroll</a></p>
   </div></div></section>
 
@@ -113,11 +114,11 @@
 <p class="lead" data-t="f.t1p">Varje ung ska ha kunskapen och modet att bygga något eget.</p>
       <h3 data-t="f.ah">I skolan</h3>
 <ul class="pts"><li data-t="f.a1"><b>Mer privatekonomi och företagande.</b> Alla unga ska redan i tidig ålder få förutsättningarna att bygga upp sin ekonomi och starta något eget.</li>
-<li data-t="f.a2"><b>Lättare företagsform för unga.</b> Regeringen utreder en lättare företagsform för 15–25-åringar, byggd på UF-modellen. Jag vill att den förverkligas, med skattefri vinst upp till en gräns och automatisk bokföring via Skatteförvaltningen.</li></ul></div></div>
+<li data-t="f.a2"><b>Lättare företagsform för unga.</b> Regeringen utreder en lättare företagsform för 15–25-åringar. Jag vill att den förverkligas, med skattefri vinst upp till en gräns och automatisk bokföring via Skatteförvaltningen.</li></ul></div></div>
     <div class="row r"><div class="perch" data-ledge data-color="#FFB81C" data-prop="coin"></div>
 <div class="txt"><h3 data-t="f.bh">Från början</h3>
 <ul class="pts"><li data-t="f.b1"><b>1 000 euro till varje barn som föds.</b> Pengarna sätts på barnets eget aktiesparkonto och är låsta till 18 år. Sedan kan de gå till studier, bostad, företag eller sparande.</li>
-<li data-t="f.b2"><b>Ett bättre aktiesparkonto.</b> Kontot ska rymma både aktier och fonder, utan tak. Det ska också kunna rymma onoterade tillväxtföretag, direkt eller via fonder.</li></ul>
+<li data-t="f.b2"><b>Ett bättre aktiesparkonto.</b> Kontot ska rymma både aktier och fonder, utan tak. Det ska också kunna innehålla onoterade tillväxtföretag, direkt eller via fonder.</li></ul>
 <p class="src" data-t="f.b3">Förslaget kostar ungefär 46 miljoner euro per år, räknat på de 45 832 barn som föddes år 2025. Källa: Statistikcentralen.</p></div></div>
     <div class="row"><div class="perch" data-ledge data-color="#94CAED" data-prop="papers"></div>
 <div class="txt"><h3 data-t="f.ch">När du startar</h3>
@@ -153,15 +154,17 @@
   <section class="sec" style="--bg:var(--pale)" data-tone="light"><div class="row r"><div class="perch" data-ledge data-color="#007AC9" data-prop="megaphone"></div>
 <div class="txt"><h2 data-t="f.eh">Vad tycker du?</h2>
 <p class="lead" data-t="f.ep">Jag lovar att läsa på, lyssna och lära mig. Skriv till mig om du har frågor eller tycker att jag har missat något.</p>
+<p data-t="l.fragor">Läs mer <a data-p="om-mig" href="#om-mig">om mig</a> eller se <a data-p="rosta" href="#rosta">hur du röstar i riksdagsvalet 2027</a>.</p>
 <p class="btns"><a class="btn navy" data-mail href="mailto:jakke.laurila@gmail.com" data-t="f.eb">Skriv till mig</a><a class="btn line" href="#hang-med" data-t="hero.b1">Häng med i kampanjen</a></p></div></div></section>
 </article>
 
 <!-- ============================ OM MIG ============================ -->
 <article data-page="om-mig" id="om-mig" hidden>
-  <section class="sec top" style="--bg:var(--navy)" data-tone="dark"><div class="row pic"><figure class="foto"><img loading="lazy" src="img/kommunalhuset-900.webp" srcset="img/kommunalhuset-600.webp 600w,img/kommunalhuset-900.webp 900w,img/kommunalhuset-1400.webp 1400w" sizes="(max-width:900px) 92vw, 38vw" width="900" height="1200" data-ta="o.alt1" alt="Jakob Laurila framför kommunalhuset i Pedersöre, med kommunens vapen på väggen"></figure>
+  <section class="sec top" style="--bg:var(--navy)" data-tone="dark"><div class="row pic"><figure class="foto"><img loading="lazy" src="img/jakob-laurila-pedersore-kommunalhus-900.webp" srcset="img/jakob-laurila-pedersore-kommunalhus-600.webp 600w,img/jakob-laurila-pedersore-kommunalhus-900.webp 900w,img/jakob-laurila-pedersore-kommunalhus-1400.webp 1400w" sizes="(max-width:900px) 92vw, 38vw" width="900" height="1200" data-ta="o.alt1" alt="Jakob Laurila framför kommunalhuset i Pedersöre, med kommunens vapen på väggen"></figure>
 <div class="perch" data-ledge data-color="#007AC9"></div>
 <div class="txt">
-    <h1 data-t="o.h1">Hej, jag är Jakob</h1>
+    <h1><span data-t="o.h1">Hej, jag är Jakob Laurila</span>
+<span class="under" data-t="o.h1b">SFP-kandidat från Pedersöre i riksdagsvalet 2027</span></h1>
     <p class="lead" data-t="o.p1">Jag är en samhällsintresserad ung man från Pedersöre som tog studenten från Jakobstads gymnasium 2026. Just nu gör jag min beväringstjänst vid Reservofficersskolan i Fredrikshamn.</p>
     <p data-t="o.p2">Innan militären jobbade jag i tre år som programledare på Svenska Yle, och vid sidan om driver jag mitt eget företag, Optiscale Solutions, som bygger webbsidor och AI-automationer.</p>
     <p data-t="o.p3">Jag sitter i kommunfullmäktige och i nämnden för utbildning och fostran i Pedersöre, och är vice ordförande för Österbottens välfärdsområdes ungdomsfullmäktige. Tidigare var jag ordförande för Pedersöre ungdomsfullmäktige.</p>
@@ -179,7 +182,7 @@
     <div class="row yr"><div class="perch" data-ledge data-color="#94CAED" data-prop="code"></div>
 <div class="txt"><p class="year">2025</p>
 <h3 data-t="o.t3h">Kommunfullmäktige och eget företag</h3>
-<p data-t="o.t3p">Jag börjar i kommunfullmäktige och i nämnden för utbildning och fostran i Pedersöre. Jag blir också vice ordförande för Österbottens välfärdsområdes ungdomsfullmäktige och startar Optiscale Solutions.</p></div></div>
+<p data-t="o.t3p">Jag blir invald i kommunfullmäktige och i nämnden för utbildning och fostran i Pedersöre. Jag blir också vice ordförande för Österbottens välfärdsområdes ungdomsfullmäktige och startar Optiscale Solutions.</p></div></div>
     <div class="row r yr"><div class="perch" data-ledge data-color="#FFB81C" data-prop="cap"></div>
 <div class="txt"><p class="year">2026</p>
 <h3 data-t="o.t4h">Student och beväring</h3>
@@ -187,10 +190,11 @@
     <div class="row yr"><div class="perch" data-ledge data-color="#007AC9" data-prop="house"></div>
 <div class="txt"><p class="year">2027</p>
 <h3 data-t="o.t5h">Riksdagsvalet</h3>
-<p data-t="o.t5p">Den 18 april avgörs om jag får fortsätta till riksdagen.</p></div></div>
+<p data-t="o.t5p">Den 18 april avgörs om jag får fortsätta till riksdagen.</p>
+<p data-t="l.om">Läs om <a data-p="hjartefragor" href="#hjartefragor">mina hjärtefrågor</a> och se <a data-p="rosta" href="#rosta">hur du röstar</a>.</p></div></div>
   </section>
 
-  <section class="sec quote" style="--bg:var(--blue)" data-tone="dark"><div class="duo"><figure class="foto"><img loading="lazy" src="img/ronnbar-600.webp" srcset="img/ronnbar-600.webp 600w,img/ronnbar-1100.webp 1100w" sizes="(max-width:900px) 92vw, 40vw" width="600" height="675" data-ta="o.alt2" alt="Jakob Laurila framför en rönn med röda bär"></figure>
+  <section class="sec quote" style="--bg:var(--blue)" data-tone="dark"><div class="duo"><figure class="foto"><img loading="lazy" src="img/jakob-laurila-ronnbar-600.webp" srcset="img/jakob-laurila-ronnbar-600.webp 600w,img/jakob-laurila-ronnbar-1100.webp 1100w" sizes="(max-width:900px) 92vw, 40vw" width="600" height="675" data-ta="o.alt2" alt="Jakob Laurila framför en rönn med röda bär"></figure>
 <blockquote><p data-t="o.q">”Jag kommer inte att låtsas ha allt klart från dag ett. Jag lovar att läsa på, lyssna och lära mig.”</p></blockquote></div></section>
 
   <section class="sec" style="--bg:#fff" data-tone="light"><div class="row r"><div class="perch" data-ledge data-color="#FFB81C" data-prop="camera"></div>
@@ -204,7 +208,8 @@
 <!-- ============================ RÖSTA ============================ -->
 <article data-page="rosta" id="rosta" hidden>
   <section class="sec top" style="--bg:var(--light)" data-tone="light"><div class="row r"><div class="perch" data-ledge data-color="#0F1A33" data-prop="ballot"></div>
-<div class="txt"><h1 data-t="r.h1">Så röstar du</h1>
+<div class="txt"><h1><span data-t="r.h1">Så röstar du</span>
+<span class="under" data-t="r.h1b">i riksdagsvalet 2027</span></h1>
 <p class="lead" data-t="r.lead">Riksdagsvalet är den 18 april 2027. Du kan rösta på mig om du har rösträtt i Vasa valkrets, alltså i Österbotten, Södra Österbotten eller Mellersta Österbotten.</p>
     <p class="count"><b data-days>–</b><span data-daystext>dagar kvar till valdagen</span></p></div></div></section>
 
@@ -221,6 +226,12 @@
 <p data-t="r.d3p">Söndag kl. 9–20. Då röstar du i din egen vallokal, den som står på ditt meddelandekort.</p></li></ol></section>
 
   <section class="sec" style="--bg:#fff" data-tone="light">
+    <div class="row r"><div class="perch" data-ledge data-color="#94CAED" data-prop="papers"></div>
+<div class="txt"><h2 data-t="r.gh">Så går det till</h2>
+<ol class="pts"><li data-t="r.g1"><b>1. Visa vem du är.</b> Visa pass, identitetskort eller körkort, så får du en röstsedel.</li>
+<li data-t="r.g2"><b>2. Skriv numret.</b> Skriv din kandidats nummer på röstsedeln.</li>
+<li data-t="r.g3"><b>3. Vik ihop röstsedeln.</b> Sedan får du en stämpel på den.</li>
+<li data-t="r.g4"><b>4. Lägg den i valurnan.</b> Så gör du på valdagen. Om du förhandsröstar lägger du röstsedeln i ett kuvert.</li></ol></div></div>
     <div class="row"><div class="perch" data-ledge data-color="#007AC9" data-prop="signpost"></div>
 <div class="txt"><h2 data-t="r.qh">Bra att veta</h2>
 <dl class="qa"><div><dt data-t="r.q1">Vem får rösta?</dt>
@@ -234,6 +245,7 @@
 <dd data-t="r.a4">Ja, om du har så svårt att röra dig att du inte kan ta dig till ett röstningsställe. Anmäl dig till centralvalnämnden i din hemkommun senast tisdag 6 april före kl. 16.</dd></div>
 <div><dt data-t="r.q5">Vilket nummer har du?</dt>
 <dd data-num="1"><span data-t="r.a5">Kandidatnumren fastställs torsdag 18 mars 2027. Då står mitt nummer här.</span></dd></div></dl>
+<p data-t="l.rosta">Har du inte bestämt dig än? Läs om <a data-p="hjartefragor" href="#hjartefragor">mina hjärtefrågor</a> och <a data-p="om-mig" href="#om-mig">vem jag är</a>.</p>
       <p class="btns"><a class="btn navy" href="https://vaalit.fi/sv" data-vaalit data-t="r.b">Mer på vaalit.fi</a><button class="btn line" type="button" data-share="vote" data-t="r.s">Påminn en vän</button></p>
 <p class="src" data-t="r.src">Källa: valmyndigheternas webbplats vaalit.fi.</p></div></div></section>
 </article>
@@ -241,7 +253,8 @@
 <!-- ============================ HÄNG MED ============================ -->
 <article data-page="hang-med" id="hang-med" hidden>
   <section class="sec top" style="--bg:var(--amber)" data-tone="light"><div class="row r"><div class="perch" data-ledge data-color="#0F1A33" data-prop="megaphone"></div>
-<div class="txt"><h1 data-t="nav.hang">Häng med</h1>
+<div class="txt"><h1><span data-t="nav.hang">Häng med</span>
+<span class="under" data-t="h.h1b">i min kampanj inför riksdagsvalet 2027</span></h1>
 <p class="lead" data-t="h.lead">Kampanjen bygger på folk som vill göra något. Gå med i WhatsApp-gruppen, eller kryssa i vad du vill hjälpa till med, stort eller litet. Det tar en minut.</p>
 <p class="btns"><a class="btn navy" href="#hang-med" data-go="form" data-t="h.b">Till formuläret</a></p></div></div></section>
 
@@ -256,17 +269,17 @@
 <fieldset class="txt"><legend data-f="roles">Jag vill …</legend>
       <p class="hint" data-f="rolesP">Välj så många du vill.</p>
       <p class="e" id="e-role" role="alert"></p>
-      <div id="klippbox" hidden><label class="tile"><input type="checkbox" id="r-klipp"><span><span data-k="name"></span><small data-k="desc"></small></span></label><div class="info"><p data-k="info"></p><label class="chk" id="bothrow"><input type="checkbox" id="r-both"><span data-k="both"></span></label></div><label class="tile"><input type="checkbox" id="r-post"><span><span data-k="post"></span><small data-k="postD"></small></span></label></div>
+      <div id="klippbox" hidden><label class="tile"><input type="checkbox" id="r-klipp"><span><span data-k="name">Vara clipper</span><small data-k="desc">Du letar upp roliga och viktiga stunder i streamen, gör korta klipp och lämnar dem i en gemensam mapp.</small></span></label><div class="info"><p data-k="info">Bra att veta: Det här är ett frivilligt uppdrag utan ersättning. Klippen görs för Jakobs valkampanj, och tittarna ska kunna se det. Innan du börjar pratar du med Jakob.</p><label class="chk" id="bothrow"><input type="checkbox" id="r-both"><span data-k="both">Jag vill gärna redigera åt Jakob. Han kontaktar mig skilt om det.</span></label></div><label class="tile"><input type="checkbox" id="r-post"><span><span data-k="post">Lägga ut klipp</span><small data-k="postD">Du sköter kampanjens klippkonto, eller lägger ut klipp på ditt eget konto med din egen redigering. Kontonamnet ska då visa att du stöder Jakob. Betala inte för att sprida klippen. Frivilligt, utan ersättning.</small></span></label></div>
       <details id="moreb"><summary data-f="more">Jag vill hjälpa till med annat också</summary>
 <div class="tiles" id="tiles"></div></details>
-      <p class="note" id="redinfo" data-f="redI" hidden></p>
+      <p class="note" id="redinfo" data-f="redI" hidden>Jakob kontaktar dig skilt om det här.</p>
       <div class="f" id="iderow" hidden><label for="ide" data-f="ideL">Vad skulle du vilja göra?</label><input type="text" id="ide" maxlength="200" aria-describedby="e-ide"><p class="e" id="e-ide" role="alert"></p></div>
-<p class="note" data-f="fri">Allt är frivilligt och utan ersättning, utom redigering som kan vara betald.</p></fieldset></div></div>
+<p class="note" data-f="fri">Allt är frivilligt och utan ersättning, utom redigering som kan vara betald. Vill du hjälpa till genom ditt företag, eller ge varor eller tjänster? Skriv det längst ner, så att vi kan redovisa det rätt.</p></fieldset></div></div>
     <div class="row r"><div class="perch dsk" data-ledge data-color="#FFB81C"></div>
 <div class="txt">
       <div role="radiogroup" aria-labelledby="agel" aria-describedby="e-age"><span class="lb" id="agel" data-f="age">Hur gammal är du?</span><div class="pick"><label><input type="radio" name="age" id="a-0" value="u15"><span data-f="a0">Under 15</span></label><label><input type="radio" name="age" id="a-1" value="15-17"><span data-f="a1">15–17</span></label><label><input type="radio" name="age" id="a-2" value="18+"><span data-f="a2">18 eller äldre</span></label></div>
 <p class="e" id="e-age" role="alert"></p></div>
-      <p class="note" id="young" data-f="young" role="status" hidden></p>
+      <p class="note" id="young" data-f="young" role="status" hidden>Vad kul att du vill vara med! Du behöver vara 15 år för att anmäla dig här och gå med i WhatsApp-gruppen. Be en vuxen höra av sig till Jakob i stället. Vi sparar inget om dig.</p>
       <div class="rest"><div class="par">
         <div class="f"><label for="namn" data-f="namn">Namn</label><input type="text" id="namn" maxlength="80" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-required="true" aria-describedby="e-namn"><p class="e" id="e-namn" role="alert"></p></div>
         <div class="f"><label for="ort" data-f="ort">Var bor du?</label><input type="text" id="ort" maxlength="80" list="orter" autocomplete="address-level2" enterkeyhint="next" aria-required="true" aria-describedby="e-ort"><datalist id="orter"></datalist><p class="e" id="e-ort" role="alert"></p></div>
@@ -299,9 +312,10 @@
 <p data-t="h.pp">Pengarna går till min kampanj i riksdagsvalet. 20 euro räcker till några vägskyltar, 50 euro till klistermärken och 100 euro till ungefär 200 flyers.</p>
 <p class="btns"><a class="btn" href="https://qr.mobilepay.fi/vp/IK1x3MQtM" data-t="h.po">Öppna MobilePay</a></p>
 <p class="src" data-t="h.pm">Högst 6 000 euro per givare.</p></div></div></section>
-  <section class="sec" style="--bg:var(--blue)" data-tone="dark"><div class="duo"><figure class="foto"><img loading="lazy" src="img/skratt-600.webp" srcset="img/skratt-600.webp 600w,img/skratt-1100.webp 1100w" sizes="(max-width:900px) 92vw, 44vw" width="600" height="499" data-ta="h.alt" alt="Jakob Laurila skrattar"></figure>
+  <section class="sec" style="--bg:var(--blue)" data-tone="dark"><div class="duo"><figure class="foto"><img loading="lazy" src="img/jakob-laurila-skrattar-600.webp" srcset="img/jakob-laurila-skrattar-600.webp 600w,img/jakob-laurila-skrattar-1100.webp 1100w" sizes="(max-width:900px) 92vw, 44vw" width="600" height="499" data-ta="h.alt" alt="Jakob Laurila skrattar"></figure>
 <div><h2 data-t="h.th">Be tre vänner rösta</h2>
 <p class="lead" data-t="h.tp">Det är det enklaste du kan göra. Påminn dem om valdagen, den 18 april.</p>
+<p data-t="l.hang">Datumen och allt annat de behöver veta finns på sidan <a data-p="rosta" href="#rosta">Så röstar du</a>.</p>
 <p class="btns"><button class="btn" type="button" data-share="vote" data-t="r.s">Påminn en vän</button></p></div></div></section>
 </article>
 </main>
@@ -311,8 +325,9 @@
 
 <footer><div class="ft"><img class="lg" src="img/logo-vit.svg" width="453" height="180" alt="Jakob Laurila" loading="lazy"><div class="fc"><p data-t="ft.who">Riksdagskandidat för Svenska folkpartiet i Vasa valkrets. Riksdagsvalet är den 18 april 2027.</p>
 <p><a data-mail href="mailto:jakke.laurila@gmail.com" data-mailtext>jakke.laurila@gmail.com</a><a href="https://www.instagram.com/jakoblaurila">Instagram</a><a href="https://www.tiktok.com/@jakoblaurila">TikTok</a><a href="https://val.sfp.fi/kandidater/jakob-laurila/">val.sfp.fi</a></p>
+<ul class="sidor"><li><a href="#start" data-t="ft.l0">Start</a></li><li><a href="#hjartefragor" data-t="ft.l1">Mina hjärtefrågor</a></li><li><a href="#om-mig" data-t="ft.l2">Om Jakob Laurila</a></li><li><a href="#rosta" data-t="ft.l3">Så röstar du 2027</a></li><li><a href="#hang-med" data-t="ft.l4">Häng med i kampanjen</a></li></ul>
 <p class="src" data-t="ft.priv">Sidan använder inga kakor och ingen spårning. Hur vi hanterar uppgifter från formuläret står bredvid formuläret.</p>
-<p class="src"><button type="button" class="byt" data-byt hidden></button></p></div><img class="sf" src="img/sfp-vit.svg" width="1183" height="263" alt="SFP, Svenska folkpartiet" loading="lazy"></div></footer>
+<p class="src"><button type="button" class="byt" data-byt hidden></button></p></div><img class="sf" src="img/sfp-vit.svg" width="1183" height="263" data-ta="alt.sfp" alt="SFP, Svenska folkpartiet i Finland" loading="lazy"></div></footer>
 <div id="wipe" aria-hidden="true"></div><p id="toast" role="status"></p>
 <script type="module" src="js/app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
