@@ -7,6 +7,7 @@ import { PAGES, ALIAS, stig, tolka } from './vagar.js';
 import { valj, valt, minns } from './lage.js';
 import { Film } from './film.js';
 import { Hylla } from './hylla.js';
+import { Hjul } from './hjul.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement, flat = () => root.classList.contains('flat');
 const BASE = new URL('../', import.meta.url).href, HERE = location.href, PATHS = root.dataset.vag === '1'; // PATHS: egna adresser (domänen), annars #-länkar
@@ -24,6 +25,7 @@ function texts(r) {
   if (PATHS) $$('[data-p]', r).forEach(a => { a.href = BASE + stig(a.dataset.p, lang); });
 }
 function setLang(l, keep) {
+  hjul.stopp();
   lang = l; root.lang = l; if (keep) save('lang', l); $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l)); texts(document); formLang(l); count(); head();
   if (stage) { stage.texts = UI[l]; if (stage.loaded) stage.setTexts(UI[l]); } if (film) film.satSprak(l); knapp(); if (keep && PATHS) hist('replaceState', BASE + stig(route().raw, l)); measure();
 }
@@ -47,7 +49,7 @@ function route() {
 const hist = (m, url) => { try { history[m]({ y: m === 'pushState' ? undefined : scrollY }, '', url); } catch (e) { /* inbäddad sida */ } };
 let sy; const keepY = () => { clearTimeout(sy); hist('replaceState'); }; // minns var på sidan man var, så att Bakåt leder tillbaka dit
 function visit(p) { closeMenu(); if (p === page) { top(); return; } keepY(); hist('pushState', BASE + stig(p, lang)); go(); }
-const top = () => scrollTo({ top: 0, behavior: flat() ? 'auto' : 'smooth' }), frames = n => new Promise(f => { const k = () => n-- > 0 ? requestAnimationFrame(k) : f(); k(); setTimeout(f, 400); });
+const top = () => { hjul.stopp(); scrollTo({ top: 0, behavior: flat() ? 'auto' : 'smooth' }); }, frames = n => new Promise(f => { const k = () => n-- > 0 ? requestAnimationFrame(k) : f(); k(); setTimeout(f, 400); });
 
 function open(p) { // undersidorna ligger som mallar på domänen och tas fram först när de behövs
   let A = article(p); const t = !A && $(`template[data-page="${p}"]`); if (t) { A = t.content.firstElementChild; rebase(A); t.replaceWith(A); texts(A); }
@@ -56,6 +58,7 @@ function open(p) { // undersidorna ligger som mallar på domänen och tas fram f
 function rebase(r) { $$('img', r).forEach(i => { for (const a of ['srcset', 'src']) { const v = i.getAttribute(a); if (v) i.setAttribute(a, v.split(',').map(s => { const [u, w] = s.trim().split(/\s+/); return new URL(u, HERE).href + (w ? ' ' + w : ''); }).join(',')); } }); }
 
 async function go(first) {
+  hjul.stopp();
   const r = route(), y = history.state && history.state.y; clearTimeout(sy); if (r.p === 'hang-med') open(r.p); if (r.klipp) setClip(true);
   if (PATHS) { const l = tolka(location.pathname.slice(new URL(BASE).pathname.length)).l; if (l !== lang) setLang(l); }
   if (r.p === page) { if (r.to && !y) jump(r.to); else if (!first) scrollTo({ top: y || 0, behavior: flat() || y ? 'auto' : 'smooth' }); return; }
@@ -65,7 +68,7 @@ async function go(first) {
   if (first) return; const h1 = $('h1', A); h1.tabIndex = -1; h1.focus({ preventScroll: true }); if (!busy) return;
   await frames(2); w.className = 'out'; setTimeout(() => { w.className = ''; busy = false; if (route().p !== page) go(); }, 440); // svepet lyfts först när den nya sidan är ritad
 }
-function jump(id, now) { const e = $('#p-' + id); if (e) scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: now || flat() ? 'auto' : 'smooth' }); }
+function jump(id, now) { const e = $('#p-' + id); if (e) { hjul.stopp(); scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: now || flat() ? 'auto' : 'smooth' }); } }
 const liten = () => innerWidth < 900;
 function mount(visa = true) {
   if (flat()) return; if (lage === 'film') { if (!film) return; if (page === 'start') { hylla.stopp(); film.start($$('.beat', article(page))); measure(); } else { film.stopp(); hylla.start(article(page)); } root.classList.add('live'); return; }
@@ -95,8 +98,15 @@ function vid(q) { // hur långt på vägen: kilometerskylten och nyckelpigan
 const alla = () => $$('.beat', article('start')), nuText = () => Math.max(0, lage === 'film' && film ? Math.round(film.g) : alla().findIndex(b => { const s = secs.find(s => s.beats.includes(b)); return s && scrollY < s.a + s.h - innerHeight * .5 && b.classList.contains('on'); }));
 const textY = i => { if (lage === 'film') return film.y(i); const b = alla()[i], s = secs.find(s => s.beats.includes(b)); return s ? s.a + (s.h - innerHeight) * (i ? (s.beats.indexOf(b) + .5) / s.beats.length : 0) : 0; };
 let moved = false; const flush = () => { if (moved) { moved = false; update(); } };
+const hjul = new Hjul({ // mushjulet: ett hack för varje text på startsidan, långa steg på de andra sidorna
+  ledig: () => !busy && !flat() && !root.classList.contains('menu') && (page !== 'start' || (secs.length > 0 && (lage !== 'film' || !!film))),
+  texter: () => page === 'start' ? alla().map((b, i) => textY(i)) : null,
+  framme: i => lage === 'film' ? film.framme(i) : !stage || stage.framme(),
+  resa: (r, takt) => { if (lage === 'film' && film) film.resa(r, takt); else if (stage) stage.resa(r, r && page === 'start' ? alla().map((b, i) => textY(i)) : null); },
+  flyttat: () => { moved = true; flush(); },
+});
 addEventListener('scroll', () => { clearTimeout(sy); if (!busy) sy = setTimeout(keepY, 180); if (!moved) { moved = true; requestAnimationFrame(flush); } }, { passive: true });
-document.addEventListener('focusin', e => { const b = e.target.matches?.('a,button') && e.target.closest('.beat'); if (!b || b.classList.contains('on') || flat() || !(film || stage)) return; scrollTo(0, textY(alla().indexOf(b))); });
+document.addEventListener('focusin', e => { const b = e.target.matches?.('a,button') && e.target.closest('.beat'); if (!b || b.classList.contains('on') || flat() || !(film || stage)) return; hjul.stopp(); scrollTo(0, textY(alla().indexOf(b))); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!liten()) closeMenu(); if (stage && stage.loaded && !flat()) { const c = $('#scen'); if (c.clientWidth !== stage.W || Math.abs(c.clientHeight - stage.H) > 2) { if (page !== 'start') shelves(); else stage.size(); } } if (lage === 'film' && film && !flat()) { if (page === 'start') film.matt(); else hylla.matt(); } measure(); update(); }, 120); });
 new ResizeObserver(() => { measure(); if (stage && stage.loaded) stage.measure(); if (hylla && lage === 'film' && page !== 'start') hylla.matt(); }).observe($('main'));
 
@@ -131,7 +141,7 @@ function knapp() { const b = $('[data-byt]'); if (b) { b.hidden = VERSION === '3
 function satLage(m) { lage = m; root.classList.toggle('film', m === 'film'); knapp(); }
 function filmen() {
   if (VERSION === '3d') return;
-  if (!film) { const fil = n => FILMER[n] && BASE + FILMER[n]; film = new Film($('#film'), { fil, ton: t => { filmTon = t; update(); }, vid: g => vid(Math.min(1, Math.max(0, g / (film.beats.length - 1)))) }); hylla = new Hylla($('#jakke'), n => BASE + (n.startsWith('h-') ? HYLLOR : FIGUR)[n]); film.satSprak(lang); if (window.stilla) window.film = film; }
+  if (!film) { const fil = n => FILMER[n] && BASE + FILMER[n]; film = new Film($('#film'), { fil, ton: t => { filmTon = t; update(); }, vid: g => vid(Math.min(1, Math.max(0, g / (film.beats.length - 1)))), fore: nu => hjul.ram(nu) }); hylla = new Hylla($('#jakke'), n => BASE + (n.startsWith('h-') ? HYLLOR : FIGUR)[n]); film.satSprak(lang); if (window.stilla) window.film = film; }
 }
 async function tredje() {
   let shown = false; const tm = setTimeout(() => { shown = true; }, 500), sag = s => { const L = $('#laddar'); if (L && L.textContent !== s) L.textContent = s; }, visa = p => { if (shown) sag(UI[lang].load(Math.round(p * 100))); };
@@ -140,12 +150,12 @@ async function tredje() {
   } finally { clearTimeout(tm); sag(''); }
 }
 async function visa3d(st, nu) { // den som själv har valt 3D får behålla den, även om det hackar
-  stage = st; window.scen = st; mount(false); if (nu) st.step(1 / 60); else await st.redo(); root.classList.add('live'); update(); st.fore = flush; if (VERSION !== '3d') st.segt = () => { if (lage === '3d' && !valt()) byt('film'); }; if (!window.stilla) st.start(); window.klar = true;
+  stage = st; window.scen = st; mount(false); if (nu) st.step(1 / 60); else await st.redo(); root.classList.add('live'); update(); st.fore = nu => { hjul.ram(nu); flush(); }; if (VERSION !== '3d') st.segt = () => { if (lage === '3d' && !valt()) byt('film'); }; if (!window.stilla) st.start(); window.klar = true;
   if (!st.varm) (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => st.forbered(UI[lang])); // står man på en undersida förbereds startsidan i bakgrunden
 }
 let byter = false;
 async function byt(m, val) { if (VERSION === '3d') return; // byter version där man är; val: besökaren tryckte på knappen, annars hackade 3D:n
-  if (byter || m === lage) return; byter = true; const i = page === 'start' ? nuText() : -1, y = scrollY, ny = () => { collect(); mount(false); if (i >= 0) { scrollTo(0, textY(i)); if (m === 'film') film.start(alla()); } else scrollTo(0, y); update(); };
+  if (byter || m === lage) return; byter = true; hjul.stopp(); const i = page === 'start' ? nuText() : -1, y = scrollY, ny = () => { collect(); mount(false); if (i >= 0) { scrollTo(0, textY(i)); if (m === 'film') film.start(alla()); } else scrollTo(0, y); update(); };
   try {
     if (m === 'film') { filmen(); const g = stage; stage = null; if (g) g.stop(); satLage('film'); ny(); const stad = () => { if (g) slackt(g); }; if (i >= 0) { film.el.addEventListener('klipp', stad, { once: true }); setTimeout(stad, 4000); } else stad(); } else {
       const L = $('#toast'), t = setInterval(() => { L.textContent = $('#laddar').textContent || UI[lang].load(0); L.className = 'on'; }, 150); let st; try { st = await tredje(); } finally { clearInterval(t); L.className = ''; }
