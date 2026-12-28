@@ -4,7 +4,7 @@ import { TX, UI } from './texts.js';
 import { CONFIG } from './config.js';
 import { initForm, formLang, setClip } from './form.js';
 import { PAGES, ALIAS, stig, tolka } from './vagar.js';
-import { valj, valt, minns, kan3d } from './lage.js';
+import { valj, valt, minns } from './lage.js';
 import { Film } from './film.js';
 import { Hylla } from './hylla.js';
 
@@ -62,7 +62,7 @@ async function go(first) {
   if (r.p === page) { if (r.to && !y) jump(r.to); else if (!first) scrollTo({ top: y || 0, behavior: flat() || y ? 'auto' : 'smooth' }); return; }
   if (busy) return; const w = $('#wipe'); closeMenu(); if (!first && !flat()) { busy = true; w.className = 'in'; await new Promise(f => setTimeout(f, 330)); }
   const A = open(r.p); page = r.p; $$('article[data-page]').forEach(e => { e.hidden = e !== A; }); $$('nav a:not([data-lang])').forEach(e => { if ((e.dataset.p || e.hash.slice(1)) === page) e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); });
-  root.dataset.page = page; head(); if (flat()) stills(A); scrollTo(0, y || 0); collect(); mount(); if (r.to && !y) jump(r.to, true); update();
+  root.dataset.page = page; head(); scrollTo(0, y || 0); collect(); mount(); if (r.to && !y) jump(r.to, true); update();
   if (first) return; const h1 = $('h1', A); h1.tabIndex = -1; h1.focus({ preventScroll: true }); if (!busy) return;
   await frames(2); w.className = 'out'; setTimeout(() => { w.className = ''; busy = false; if (route().p !== page) go(); }, 440); // svepet lyfts först när den nya sidan är ritad
 }
@@ -121,8 +121,7 @@ addEventListener('pointermove', e => { if (stage) Object.assign(stage.pointer, {
 if (PATHS) addEventListener('popstate', () => go()); else addEventListener('hashchange', () => go()); addEventListener('pagehide', () => { if (!busy) keepY(); });
 
 /* ---------- start */
-const stills = A => { $$('.s', A).forEach(s => { if (!s.querySelector('.still')) { const i = new Image(); i.className = 'still'; i.width = 1200; i.height = 900; i.alt = ''; i.loading = 'lazy'; i.src = `${BASE}img/scen-${s.dataset.scene}.webp`; s.querySelector('.pin').prepend(i); } }); };
-const still = () => { root.classList.add('flat'); root.classList.remove('live'); stills(document); measure(); };
+const still = () => { root.classList.add('flat'); root.classList.remove('live'); measure(); };
 try { history.scrollRestoration = 'manual'; } catch (e) { /* gammal webbläsare */ }
 if (PATHS) { rebase(document); $$('link[rel*=icon],link[rel=manifest]').forEach(l => { l.href = l.href; }); // adresserna ska hålla också när man har bytt sida
   let gammal = ''; try { gammal = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* trasig länk */ } const q = new URLSearchParams(location.search), w = tolka(location.pathname.slice(new URL(BASE).pathname.length)), l = UI[q.get('lang')] ? q.get('lang') : w.p === 'start' && w.l === 'sv' && !gammal && UI[load('lang')] ? load('lang') : w.l, p = PAGES.includes(gammal) || ALIAS[gammal] ? gammal : w.p;
@@ -158,6 +157,6 @@ async function byt(m, val) { if (VERSION === '3d') return; // byter version där
   } catch (e) { console.error(e); if (m === '3d') { satLage('film'); minns('film', false); } } byter = false;
 }
 function slackt(g) { if (g.slackt) return; g.slackt = true; try { g.r.dispose(); g.r.forceContextLoss(); } catch (e) { /* redan borta */ } const c = $('#scen'), n = c.cloneNode(false); n.removeAttribute('style'); n.className = ''; c.replaceWith(n); } // lämnar tillbaka grafikminnet
-if (VERSION === '3d' && !flat() && !kan3d()) root.classList.add('flat');
+requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ritad'))); // först nu syns texterna längre ner, så att inget hoppar när sidan öppnas
 satLage(flat() ? '' : VERSION === '3d' ? '3d' : valj()); if (lage === 'film') filmen(); go(true); window.appKlar = true; setInterval(count, 6e4); document.fonts && document.fonts.ready.then(() => { if (lage === 'film' && page === 'start') film.matt(); measure(); update(); });
 if (flat()) still(); else if (lage === 'film') window.klar = true; else tredje().then(visa3d).catch(e => { console.error(e); if (stage) stage.stop(); stage = null; if (VERSION === '3d') { lage = ''; still(); window.klar = true; return; } filmen(); satLage('film'); minns('film', false); collect(); mount(); update(); window.klar = true; });

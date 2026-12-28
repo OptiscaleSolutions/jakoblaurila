@@ -9,11 +9,6 @@ export function valj() {
   const lage = prova(); minns(lage); return lage;
 }
 const fraga = () => new URLSearchParams(location.search).get('version'), mjukvara = gl => { const d = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|software|basic render/i.test(String(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER))); };
-// den vanliga sidan: 3D om det finns ett grafikkort. Annars skulle processorn få rita allt, så då visas samma sida med stillbilder
-export function kan3d() {
-  if (fraga() === '3d') return true;
-  let gl; try { gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); return !!gl && !mjukvara(gl); } catch (e) { return false; } finally { if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext(); }
-}
 function prova() { // en bråkdels sekund: kan webbläsaren 3D, ritar grafikkortet (inte processorn), och är det snabbt nog?
   const n = navigator, mobil = matchMedia('(pointer: coarse)').matches; if ((n.hardwareConcurrency || 8) < (mobil ? 4 : 6) || (n.deviceMemory || 8) < (mobil ? 4 : 8)) return 'film'; // filmen är alltid lättast, så 3D är bara för enheter med gott om kraft
   let gl; try { const c = document.createElement('canvas'); c.width = c.height = 512; gl = c.getContext('webgl2', { antialias: false, depth: false, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' }); if (!gl) return 'film';
