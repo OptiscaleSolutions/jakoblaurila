@@ -11,12 +11,12 @@ def tid(tau,g):
 r=lambda x:round(max(0,x),2)
 for i,m in enumerate(Lm):
     T=m['T']; s=m['scen']; same=i and Lm[i-1]['scen']==s; d=dict(s=s,sida=SIDA[s],ton=TON[s],T=T,A=m['A'],N=round(m['N']/30,3))
-    for F,mm,a,b in(('L',Lm,.18,.70),('P',Pm,.02,.50)):
+    for F,mm,a,b in(('L',Lm,.12,.72),('P',Pm,.015,.52)):
         tau=mm[i]['tau']
         if not i: d[F]=dict(ut=[0,0],ton=0); d[F]['in']=[0,0]; continue
         if same: d[F]=dict(ut=[r(.08*T),r(.38*T)],ton=0); d[F]['in']=[r(.5*T),r(.88*T)]
         else:
-            e=tid(tau,a); n=tid(tau,b); d[F]=dict(ut=[r(e-.42),r(e)],ton=r(tid(tau,.95))); d[F]['in']=[r(n),r(min(T,n+.5))]
+            e=max(.38,tid(tau,a)); n=tid(tau,b); d[F]=dict(ut=[r(e-.45),r(e)],ton=r(tid(tau,.95))); d[F]['in']=[r(n),r(min(T,n+.6))]
     im=cv2.imread(f'film/L-{i:02d}.webp'); d['f']=[hexa(im[:6].mean((0,1))),hexa(im[-6:].mean((0,1)))]
     if s=='riksdag': d['f'][1]='#F3E7DD' # trappan i underkanten är blå, marken beige
     if i in FI: d['sprak']=dict(fi='fi',en='en' if i in EN else 'fi')

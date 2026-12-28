@@ -3,9 +3,9 @@ import sys,json,os,base64,io,threading,http.server,functools
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from pw import B
 from PIL import Image; import numpy as np
 os.makedirs('sprajt',exist_ok=True); FPS=12
-H0=functools.partial(http.server.SimpleHTTPRequestHandler,directory=os.path.dirname(os.path.abspath(__file__))+'/3d/dist/artefakt'); http.server.SimpleHTTPRequestHandler.log_message=lambda *a:None
+H0=functools.partial(http.server.SimpleHTTPRequestHandler,directory=os.path.dirname(os.path.abspath(__file__))+'/../dist/artefakt'); http.server.SimpleHTTPRequestHandler.log_message=lambda *a:None
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H0); threading.Thread(target=srv.serve_forever,daemon=True).start()
-W,H=1277,700; b=B(W,H,dpr=2); P=b.p; P.add_init_script("window.stilla=true;Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>8})"); P.goto(f'http://127.0.0.1:{srv.server_port}/?lang=sv#rosta'); P.wait_for_function('window.klar===true',timeout=120000)
+W,H=1277,700; b=B(W,H,dpr=2); P=b.p; P.add_init_script("window.stilla=true;Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>8})"); P.goto(f'http://127.0.0.1:{srv.server_port}/?version=3d&lang=sv#rosta'); P.wait_for_function('window.klar===true',timeout=120000)
 P.evaluate("""()=>{const st=scen,sz=st.size.bind(st); st.size=()=>{sz(); st.pr=2; st.r.setPixelRatio(2); st.r.setSize(st.W,st.H,false); if(st.bild)st.bild.storlek(st.r);}; scrollTo(0,0);
  const mk=(css)=>{const e=document.createElement('div'); e.style.cssText='position:absolute;pointer-events:none;'+css; document.body.append(e); return e};
  window.HY=mk('left:468px;top:20px;width:340px;height:430px'); window.TS=mk('left:900px;top:150px;width:420px;height:120px'); window.TSv=mk('left:-40px;top:150px;width:420px;height:120px'); window.TNv=mk('left:130px;top:520px;width:420px;height:60px'); window.TN=mk('left:720px;top:520px;width:420px;height:60px');

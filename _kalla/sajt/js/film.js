@@ -93,7 +93,7 @@ export class Film {
   }
 
   /* ---------- hämta: det klipp man ser först, sedan grannarna */
-  namn(k) { const K = KLIPP[k], s = this.sprak, l = K.sprak && K.sprak[s]; const b = `${this.form}-${String(k).padStart(2, '0')}`; return l && this.fil(`${b}-${l}.mp4`) ? `${b}-${l}` : b; }
+  namn(k) { const K = KLIPP[k], s = this.sprak, l = K.sprak && K.sprak[s]; const b = `${this.form}-${String(k).padStart(2, '0')}`; return l && (this.fil(`${b}-${l}.mp4`) || this.fil(`${b}-${l}-m.mp4`)) ? `${b}-${l}` : b; }
   hamta(k) {
     let l = this.lager.get(k); if (l) return l; const el = document.createElement('div'), ram = document.createElement('div'), b = new Image(), v = document.createElement('video'), namn = this.namn(k); el.className = 'lager'; ram.className = 'ram'; b.alt = ''; b.decoding = 'async'; Object.assign(v, { muted: true, defaultMuted: true, playsInline: true, preload: 'auto', disableRemotePlayback: true }); v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.tabIndex = -1;
     l = { el, ram, v, b, namn, x: null, spelar: false, redo: false, film: false, bildklar: false }; this.lager.set(k, l); this.plats(k, l); ram.append(b, v); el.append(ram); this.kam.append(el);
@@ -102,12 +102,12 @@ export class Film {
     // hinner datorn inte med att hoppa i filmen får den mindre filmer härnäst
     v.addEventListener('seeking', () => { l.st = performance.now(); }); v.addEventListener('seeked', () => { if (!l.spelar && l.st) { const S = this.sok; S.push(performance.now() - l.st); if (S.length > 16) { S.shift(); if (this.tak && S.reduce((a, b) => a + b) / 16 > 60) { this.tak--; this.niva = Math.min(this.niva, this.tak); S.length = 0; } } } this.kor(); });
     v.addEventListener('loadeddata', () => { l.redo = true; this.kor(); });
-    v.addEventListener('error', () => { if (v.src.startsWith('blob:') && !l.rak) { l.rak = true; v.src = this.fil(namn + '.mp4'); } else { l.redo = false; l.film = false; el.classList.remove('film'); } });
+    v.addEventListener('error', () => { if (v.src.startsWith('blob:') && !l.rak) { l.rak = true; v.src = this.adress(namn); } else { l.redo = false; l.film = false; el.classList.remove('film'); } });
     if (!this.snal) this.ladda(namn).then(u => { if (this.lager.get(k) !== l) return; v.src = u; v.load(); setTimeout(() => { if (!l.redo && this.lager.get(k) === l && v.readyState < 2) { const p = v.play(); if (p) p.then(() => { if (!l.spelar) v.pause(); }).catch(() => {}); } }, 700); }).catch(() => {});
     return l;
   }
   // går det långsammare än 450 kB/s hämtas de små filmerna härnäst
-  adress(namn) { return (this.niva === 0 && this.fil(namn + '-s.mp4')) || (this.niva < 2 && this.fil(namn + '-m.mp4')) || this.fil(namn + '.mp4'); }
+  adress(namn) { return (this.niva === 0 && this.fil(namn + '-s.mp4')) || (this.niva < 2 && this.fil(namn + '-m.mp4')) || this.fil(namn + '.mp4') || this.fil(namn + '-m.mp4'); }
   ladda(namn) { let p = this.blobbar.get(namn); if (!p) { const t = performance.now(); p = fetch(this.adress(namn)).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { const s = performance.now() - t; if (b.byteLength > 2e5 && s > 60) this.niva = b.byteLength / s < 450 ? 0 : this.tak; return URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); }); p.catch(() => this.blobbar.delete(namn)); this.blobbar.set(namn, p); } return p; }
   async forhand(k) { const n = KLIPP.length, s = this.sprak, ok = () => this.pa && s === this.sprak && this.nu === this.lager.get(k); for (const j of [k + 1, k - 1]) { if (!ok()) return; if (j < 0 || j >= n) continue; const l = this.hamta(j); if (!this.snal) try { await this.ladda(l.namn); } catch (e) { return; } } if (ok() && k + 2 < n && !this.snal && scrollY > 20) this.ladda(this.namn(k + 2)).catch(() => {}); }
   slapp(k) { const l = this.lager.get(k); if (!l) return; this.lager.delete(k); if (this.nu === l) this.nu = null; l.v.pause(); l.v.removeAttribute('src'); l.v.load(); l.el.remove(); }
