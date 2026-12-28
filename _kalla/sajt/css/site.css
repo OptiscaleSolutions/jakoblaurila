@@ -158,3 +158,5 @@ html:not(.js) .beat{opacity:1;transform:none}html:not(.js) .s{height:auto}html:n
 .byt{background:none;border:0;padding:12px 0;margin:-6px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}.byt[hidden]{display:none}
 .js:not(.ritad):not(.flat) .s:not(.hero) .pin{visibility:hidden}
 article[data-page]{overflow-x:clip}
+/* små telefoner: raden ovanför rubriken ligger över affischens ben i filmen */
+@media(max-aspect-ratio:102/100) and (max-height:700px){.hero .kick{text-shadow:0 0 3px var(--navy),0 0 9px var(--navy),0 0 14px var(--navy)}}
