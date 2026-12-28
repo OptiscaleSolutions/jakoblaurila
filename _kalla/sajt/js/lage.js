@@ -9,10 +9,10 @@ export function valj() {
   const lage = prova(); minns(lage); return lage;
 }
 function prova() { // en bråkdels sekund: kan webbläsaren 3D, ritar grafikkortet (inte processorn), och är det snabbt nog?
-  const n = navigator; if ((n.hardwareConcurrency || 4) <= 2 || (n.deviceMemory || 8) <= 2) return 'film';
+  const n = navigator, mobil = matchMedia('(pointer: coarse)').matches; if ((n.hardwareConcurrency || 8) < (mobil ? 4 : 6) || (n.deviceMemory || 8) < (mobil ? 4 : 8)) return 'film'; // filmen är alltid lättast, så 3D är bara för enheter med gott om kraft
   let gl; try { const c = document.createElement('canvas'); c.width = c.height = 512; gl = c.getContext('webgl2', { antialias: false, depth: false, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' }); if (!gl) return 'film';
     const d = gl.getExtension('WEBGL_debug_renderer_info'), namn = String(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); if (/swiftshader|llvmpipe|software|basic render/i.test(namn)) return 'film';
-    const ms = tid(gl); return ms > 0 && ms < (matchMedia('(pointer: coarse)').matches ? 24 : 16) ? '3d' : 'film';
+    const ms = tid(gl); return ms > 0 && ms < (mobil ? 14 : 8) ? '3d' : 'film';
   } catch (e) { return 'film'; } finally { if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext(); }
 }
 export function tid(gl) { // hur många millisekunder ett bestämt räknearbete tar för grafikkortet

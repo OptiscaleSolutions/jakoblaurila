@@ -82,6 +82,7 @@ function update() {
   if (f1 || page !== 'start' || flat() || !secs.length) return; const port = innerWidth / vh < 1.02; let cur = null;
   for (const s of secs) {
     const pin = Math.max(1, s.h - vh), p = Math.min(1, Math.max(0, (y - s.a) / pin)), n = s.beats.length, k = Math.min(n - 1, Math.floor(p * n * .999)); if (k !== s.on) { s.beats.forEach((b, i) => { b.classList.toggle('on', i === k); b.classList.toggle('up', i < k); }); s.on = k; }
+    const gl = (1 - 2 * Math.min(1, p * n - k)) * vh * (port ? .03 : .05), b = s.beats[k]; if (b.gl !== gl) { b.gl = gl; b.style.translate = `0 ${gl.toFixed(1)}px`; } // varje liten scroll syns, också medan texten står på plats
     if (y >= s.a - vh * .62 && y < s.a + s.h - vh * .55) cur = s; const f = port ? Math.min(1, Math.max(0, 1 - ((y - s.a - s.h + vh) / vh - .05) / .27)) : 1; if (f !== (s.f ?? 1)) { s.f = f; s.beats[0].parentElement.style.opacity = f === 1 ? '' : f; }
   }
   if (stage && cur) stage.setBeat(cur.beats[cur.on].querySelector('h1,h2')); const l = secs[secs.length - 1], q = Math.min(1, Math.max(0, y / Math.max(1, l.a + l.h - vh))); vid(q);
@@ -146,7 +147,7 @@ async function byt(m, val) { // byter version där man är; val: besökaren tryc
   try {
     if (m === 'film') { filmen(); const g = stage; stage = null; if (g) g.stop(); satLage('film'); ny(); const stad = () => { if (g) slackt(g); }; if (i >= 0) { film.el.addEventListener('klipp', stad, { once: true }); setTimeout(stad, 4000); } else stad(); } else {
       const L = $('#toast'), t = setInterval(() => { L.textContent = $('#laddar').textContent || UI[lang].load(0); L.className = 'on'; }, 150); let st; try { st = await tredje(); } finally { clearInterval(t); L.className = ''; }
-      film.stopp(); hylla.stopp(); $$('.beat').forEach(b => { b.style.cssText = ''; }); root.classList.remove('live'); satLage('3d'); stage = st; collect(); if (i >= 0) scrollTo(0, textY(i)); await visa3d(st, true);
+      film.stopp(); hylla.stopp(); $$('.beat').forEach(b => { b.style.cssText = ''; b.gl = null; }); root.classList.remove('live'); satLage('3d'); stage = st; collect(); if (i >= 0) scrollTo(0, textY(i)); await visa3d(st, true);
     }
     minns(m, val);
   } catch (e) { console.error(e); if (m === '3d') { satLage('film'); minns('film', false); } } byter = false;
