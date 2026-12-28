@@ -4,7 +4,7 @@ import { TX, UI } from './texts.js';
 import { CONFIG } from './config.js';
 import { initForm, formLang, setClip } from './form.js';
 import { PAGES, ALIAS, stig, tolka } from './vagar.js';
-import { valj, valt, minns } from './lage.js';
+import { valj, valt, minns, kan3d } from './lage.js';
 import { Film } from './film.js';
 import { Hylla } from './hylla.js';
 
@@ -143,7 +143,7 @@ async function tredje() {
   } finally { clearTimeout(tm); sag(''); }
 }
 async function visa3d(st, nu) { // den som själv har valt 3D får behålla den, även om det hackar
-  stage = st; window.scen = st; mount(false); if (nu) st.step(1 / 60); else await st.redo(); root.classList.add('live'); update(); st.fore = flush; if (VERSION !== '3d') st.segt = () => { if (lage === '3d' && !valt()) byt('film'); }; if (!window.stilla) st.start(); window.klar = true;
+  stage = st; window.scen = st; mount(false); if (nu) st.step(1 / 60); else await st.redo(); root.classList.add('live'); update(); st.fore = flush; if (VERSION !== '3d') st.segt = () => { if (lage === '3d' && !valt()) byt('film'); }; if (!window.stilla) st.start(); window.klar = true; if (VERSION === '3d') save('grafik', '1');
   if (!st.varm) (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => st.forbered(UI[lang])); // står man på en undersida förbereds startsidan i bakgrunden
 }
 let byter = false;
@@ -158,5 +158,6 @@ async function byt(m, val) { if (VERSION === '3d') return; // byter version där
   } catch (e) { console.error(e); if (m === '3d') { satLage('film'); minns('film', false); } } byter = false;
 }
 function slackt(g) { if (g.slackt) return; g.slackt = true; try { g.r.dispose(); g.r.forceContextLoss(); } catch (e) { /* redan borta */ } const c = $('#scen'), n = c.cloneNode(false); n.removeAttribute('style'); n.className = ''; c.replaceWith(n); } // lämnar tillbaka grafikminnet
+if (VERSION === '3d' && !flat() && !kan3d()) root.classList.add('flat');
 satLage(flat() ? '' : VERSION === '3d' ? '3d' : valj()); if (lage === 'film') filmen(); go(true); window.appKlar = true; setInterval(count, 6e4); document.fonts && document.fonts.ready.then(() => { if (lage === 'film' && page === 'start') film.matt(); measure(); update(); });
 if (flat()) still(); else if (lage === 'film') window.klar = true; else tredje().then(visa3d).catch(e => { console.error(e); if (stage) stage.stop(); stage = null; if (VERSION === '3d') { lage = ''; still(); window.klar = true; return; } filmen(); satLage('film'); minns('film', false); collect(); mount(); update(); window.klar = true; });
