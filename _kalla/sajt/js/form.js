@@ -12,18 +12,21 @@ export function initForm(h) {
   hooks = h; $('tiles').innerHTML = ROLES.map(r => `<label class="tile"${r === 'red' || r === 'kor' ? ` id="${r}row"` : ''}><input type="checkbox" id="r-${r}">${svg(r)}<span><span data-f="${r}"></span>${LITEN[r] ? `<small data-f="${LITEN[r]}"></small>` : ''}</span></label>`).join('');
   $('form').addEventListener('submit', submit); $('again').addEventListener('click', () => { last = null; show('done', false); show('form', true); $('r-klipp').checked = clip; state(); hooks.changed(); $('p-form').scrollIntoView(); });
   $('copy').addEventListener('click', async () => { hooks.copy(link()); $('copy').textContent = t().copied; setTimeout(() => { $('copy').textContent = t().copy; }, 2000); });
-  $('hang-med').addEventListener('change', e => { const i = e.target; if (i.id === 'r-both') $('r-red').checked = on('r-both'); if (i.id === 'r-red') $('r-both').checked = on('r-red');
+  $('hang-med').addEventListener('change', e => { const i = e.target; if (i.id === 'r-both') $('r-red').checked = on('r-both'); if (i.id === 'r-red') $('r-both').checked = on('r-red'); if (i.id === 'r-klipp' && !i.checked) $('r-red').checked = $('r-both').checked = false;
     // "Allt går" ersätter de andra tiderna, och en annan tid ersätter "Allt går"
     if (i.name === 'nar' && i.checked) alla('nar').forEach(e => { if (e !== i && (i.value === 'allt' || e.value === 'allt')) e.checked = false; });
     clear(i); state(); });
+  // Bakåt i webbläsaren ger svaren tillbaka: visa då också det som hör till dem
+  addEventListener('pageshow', () => setTimeout(state, 60));
   // felet försvinner medan man skriver, så att sidan inte flyttar sig just när man trycker på Skicka
   $('form').addEventListener('input', e => { if (e.target.matches('textarea,input:not([type=checkbox]):not([type=radio])')) clear(e.target); });
 }
 const clear = i => { i.removeAttribute('aria-invalid'); (i.closest('.f,#guardrow,[role=radiogroup],#vill') || (i.id === 'cons' ? { querySelectorAll: () => [$('e-cons')] } : null))?.querySelectorAll('.e').forEach(p => { p.textContent = ''; }); };
 const link = () => hooks.url('hang-med', lang);
 export function formLang(l) {
+  if (l !== lang) document.querySelectorAll('#form .e').forEach(e => { e.textContent = ''; });
   lang = l; if (!hooks.url) return; document.querySelectorAll('[data-f]').forEach(e => { if (e.id !== 'send' || !$('send').disabled) e.textContent = t()[e.dataset.f]; }); document.querySelectorAll('[data-k]').forEach(e => { e.textContent = k()[e.dataset.k]; });
-  $('priv').replaceChildren(...t().priv.map(s => { const e = document.createElement('li'); e.textContent = s.replace('{k}', () => CONFIG.epost); return e; })); $('orter').replaceChildren(...t().orter.map(s => { const o = document.createElement('option'); o.value = s; return o; }));
+  $('priv').replaceChildren(...t().priv.map(s => !CONFIG.formUrl && /Google/.test(s) ? t().privM : s).map(s => { const e = document.createElement('li'); e.textContent = s.replace('{k}', () => CONFIG.epost); return e; })); $('orter').replaceChildren(...t().orter.map(s => { const o = document.createElement('option'); o.value = s; return o; }));
   $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(t().wa + ' ' + link()); if (last) fin(); state();
 }
 export function setClip(v) { if (!hooks.url) return; clip = v; $('r-klipp').checked = v; $('moreb').open = !v; state(); }
@@ -33,8 +36,10 @@ function state() {
 }
 function fin() { $('okT').textContent = t().okT.replace('{n}', () => last.namn.split(/\s+/)[0]); $('okP').textContent = [t().okB, last.roller.length > 0 && (video(last) ? t().okK : t().ok), last.whatsapp && t().okW].filter(Boolean).join(' '); }
 const okMail = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s), alla = n => [...document.querySelectorAll(`[name=${n}]:checked`)], okTel = s => /^\+?[\d\s()-]+$/.test(s) && /^\d{7,15}$/.test(s.replace(/\D/g, ''));
+// inklistrade nummer: punkter, snedstreck, långa streck och osynliga tecken städas bort
+const ren = s => s.normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[./\s]+/g, ' ').trim();
 const video = d => d.roller.some(x => x === 'klipp' || x === 'red');
-function collect() { const v = i => $(i).value.trim(), r = ROLES.filter(x => on('r-' + x)), kl = clip && on('r-klipp'); if (clip && on('r-post')) r.unshift('post'); if (kl) r.unshift('klipp'); return { roller: r, ide: on('r-ide') ? v('ide') : '', namn: v('namn'), telefon: v('tel'), epost: v('mail'), whatsapp: on('r-wa'), ort: v('ort'), nar: alla('nar').map(e => e.value), tal: alla('tal').map(e => e.value), ovrigt: v('ovr'), alder: val('age'), lank: kl || on('r-red') ? v('link') : '', mote: kl || on('r-red') ? val('meet') : '', vardnad: val('age') === '15-17' && on('guard'), samtycke: on('cons'), sprak: lang, hp: $('hp').value }; }
+function collect() { const v = i => $(i).value.trim(), r = ROLES.filter(x => on('r-' + x)), kl = clip && on('r-klipp'); if (clip && on('r-post')) r.unshift('post'); if (kl) r.unshift('klipp'); return { roller: r, ide: on('r-ide') ? v('ide') : '', namn: v('namn'), telefon: ren(v('tel')), epost: v('mail'), whatsapp: on('r-wa'), ort: v('ort'), nar: alla('nar').map(e => e.value), tal: alla('tal').map(e => e.value), ovrigt: v('ovr'), alder: val('age'), lank: kl || on('r-red') ? v('link') : '', mote: kl || on('r-red') ? val('meet') : '', vardnad: val('age') === '15-17' && on('guard'), samtycke: on('cons'), sprak: lang, hp: $('hp').value }; }
 // felen i samma ordning som fälten på sidan: [felrad, text, fältet som får fokus]
 export function check(d) {
   const E = t(), b = [];
@@ -60,15 +65,20 @@ function brev(d) { // tomma stycken och obesvarade frågor lämnas bort
     d.roller.length > 0 && [E.roles.replace(/\s*…/, '') + ':', ...d.roller.map(r => '- ' + roll(r) + (r === 'ide' ? ': ' + d.ide : ''))],
     [`${E.namn}: ${d.namn}`, `${E.tel}: ${d.telefon}`, `${E.epost}: ${d.epost}`, `${E.ort} ${d.ort}`, `${E.age} ${d.alder === '18+' ? E.a2 : E.a1}`],
     [d.nar.length > 0 && `${E.nar} ${valda('nar')}`, d.tal.length > 0 && `${E.tal} ${valda('tal')}`, d.lank && `${E.link}: ${d.lank}`, d.mote && `${E.meet} ${valda('meet')}`, d.ovrigt && `${E.ovr} ${d.ovrigt}`],
-    [d.vardnad && E.guard, E.consent]
+    [d.vardnad && E.guard, E.consentM]
   ];
   return del.filter(Boolean).map(r => r.filter(Boolean).join('\n')).filter(Boolean).join('\n\n');
 }
 async function submit(e) {
-  e.preventDefault(); document.querySelectorAll('#form .e').forEach(x => { x.textContent = ''; }); document.querySelectorAll('#form [aria-invalid]').forEach(x => x.removeAttribute('aria-invalid')); if (val('age') === 'u15' || $('send').disabled) return; const d = collect(), b = check(d); b.forEach(([i, m, f]) => { $('e-' + i).textContent = m; if ($(f).matches('#ide,[aria-required]')) $(f).setAttribute('aria-invalid', 'true'); }); hooks.changed(); if (b.length) { const el = $(b[0][2]); el.focus({ preventScroll: true }); (el.closest('.wa') || el).scrollIntoView({ block: 'center' }); return; }
-  if (!CONFIG.formUrl) { location.href = 'mailto:' + CONFIG.epost + '?subject=' + encodeURIComponent(t().subj + ' – ' + d.namn) + '&body=' + encodeURIComponent(brev(d)); return; }
+  e.preventDefault(); state(); document.querySelectorAll('#form .e').forEach(x => { x.textContent = ''; }); document.querySelectorAll('#form [aria-invalid]').forEach(x => x.removeAttribute('aria-invalid')); if (val('age') === 'u15' || $('send').disabled) return; const d = collect(), b = check(d); b.forEach(([i, m, f]) => { $('e-' + i).textContent = m; if ($(f).matches('#ide,[aria-required]')) $(f).setAttribute('aria-invalid', 'true'); }); hooks.changed(); if (b.length) { const el = $(b[0][2]); el.focus({ preventScroll: true }); (el.closest('.wa') || el).scrollIntoView({ block: 'center' }); return; }
+  if (!CONFIG.formUrl) { // Windows öppnar inte mejllänkar över ungefär 2 000 tecken: då kopieras svaren i stället
+    const adr = x => 'mailto:' + CONFIG.epost + '?subject=' + encodeURIComponent(t().subj + ' – ' + d.namn) + '&body=' + encodeURIComponent(x);
+    let l = adr(brev(d)); if (l.length > 1900) { hooks.copy(brev(d)); $('e-send').textContent = t().eLang; l = adr(t().klistra); hooks.changed(); }
+    $('send').disabled = true; setTimeout(() => { $('send').disabled = false; }, 1500); location.href = l; return;
+  }
   $('send').disabled = true; $('send').textContent = t().sending; const reset = () => { $('send').disabled = false; $('send').textContent = t().send; };
   try { // text/plain gör att webbläsaren skickar direkt utan förfrågan i förväg, vilket Apps Script kräver
-    const r = await fetch(CONFIG.formUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }), j = await r.json(); if (!j.ok) throw new Error(j.fel || 'nej'); reset(); last = d; $('form').reset(); show('form', false); show('done', true); fin(); state(); hooks.changed(); $('p-form').scrollIntoView(); $('done').focus({ preventScroll: true }); hooks.sent();
+    const av = new AbortController(); setTimeout(() => av.abort(), 30000);
+    const r = await fetch(CONFIG.formUrl, { method: 'POST', signal: av.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }), j = await r.json(); if (!j.ok) throw new Error(j.fel || 'nej'); reset(); last = d; $('form').reset(); show('form', false); show('done', true); fin(); state(); hooks.changed(); $('p-form').scrollIntoView(); $('done').focus({ preventScroll: true }); hooks.sent();
   } catch (err) { reset(); $('e-send').textContent = t().eSend; }
 }
