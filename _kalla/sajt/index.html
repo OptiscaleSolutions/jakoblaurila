@@ -15,7 +15,7 @@
 </head>
 <body>
 <a class="skip" href="#innehall" data-skip data-t="skip">Hoppa till innehållet</a>
-<div id="duk" aria-hidden="true"><div id="film" hidden></div></div>
+<div id="duk"><canvas id="scen" aria-hidden="true"></canvas></div>
 
 <header>
   <a class="flag" href="#start" data-ta="hem" aria-label="Jakob Laurila, till startsidan"><img src="img/logo-vit.svg" width="453" height="180" alt="Jakob Laurila"></a>
@@ -29,13 +29,13 @@
 <main id="innehall">
 <!-- ============================ START ============================ -->
 <article data-page="start" id="start">
-  <section class="s hero" data-scene="affisch" data-side="left" data-tone="dark" style="--n:1"><div class="pin"><div class="beats"><div class="beat on">
+  <section class="s hero" data-scene="affisch" data-side="left" data-tone="dark" style="--n:.6"><div class="pin"><div class="beats"><div class="beat on">
     <p class="kick" data-t="hero.label">Riksdagsvalet 2027, Vasa valkrets</p>
     <h1 data-t="hero.h1">Häng med till riksdagen</h1>
     <p data-t="hero.p">Unga som kan sin ekonomi och vågar starta eget. Ett modernt försvar. AI under mänsklig kontroll.</p>
     <p class="btns"><a class="btn" href="#hang-med" data-t="hero.b1">Häng med i kampanjen</a><a class="btn ghost" href="#rosta" data-t="hero.b2">Så röstar du</a></p>
     <img class="sfp" src="img/sfp-vit.svg" width="1183" height="263" alt="SFP, Svenska folkpartiet">
-  </div></div><p class="cue"><span data-t="hero.cue">Scrolla, så springer vi</span></p></div></section>
+  </div></div><p class="cue"><span id="laddar" role="status"></span><span data-t="hero.cue">Scrolla, så springer vi</span></p></div></section>
 
   <section class="s" data-scene="pedersore" data-side="right" data-tone="light" style="--n:1"><div class="pin"><div class="beats"><div class="beat">
     <h2 class="q" data-t="s1.h">”Jag ställer upp för att unga ska ha möjligheterna att bygga sin egen framtid.”</h2>
@@ -64,17 +64,17 @@
     <div class="beat"><h2 data-t="s5.2h">Stopp för AI som bygger nästa AI</h2><p data-t="s5.2p">Finland och EU ska driva på för internationella regler, bland annat ett förbud mot AI som på egen hand utvecklar nästa, ännu smartare version av sig själv.</p></div>
   </div></div></section>
 
-  <section class="s" data-scene="folk" data-side="left" data-tone="light" style="--n:1"><div class="pin"><div class="beats">
+  <section class="s" data-scene="folk" data-side="left" data-tone="light" style="--n:1.2"><div class="pin"><div class="beats">
     <div class="beat"><h2 data-t="s6.2h">Jag springer inte dit ensam</h2><p data-t="s6.2p">Dela ut flyers, sätt upp skyltar, filma eller kom med idéer. Du väljer själv hur mycket.</p><p class="btns"><a class="btn navy" href="#hang-med" data-t="nav.hang">Häng med</a><a class="btn line" href="#hjartefragor" data-t="s6.a">Alla mina förslag</a></p></div>
   </div></div></section>
 
-  <section class="s" data-scene="rosta" data-side="right" data-tone="light" style="--n:1"><div class="pin"><div class="beats"><div class="beat">
+  <section class="s" data-scene="rosta" data-side="right" data-tone="light" style="--n:1.1"><div class="pin"><div class="beats"><div class="beat">
     <h2 data-t="s7.h">Den 18 april avgörs det</h2>
     <dl class="signs"><div><dt data-t="d.fin">Förhandsröstning</dt><dd data-t="d.finv">onsdag 7 – tisdag 13 april</dd></div><div><dt data-t="d.abr">Förhandsröstning utomlands</dt><dd data-t="d.abrv">onsdag 7 – lördag 10 april</dd></div><div class="big"><dt data-t="d.day">Valdag</dt><dd data-t="d.dayv">söndag 18 april kl. 9–20</dd></div></dl>
     <p class="btns"><a class="btn navy" href="#rosta" data-t="s7.b">Allt om hur du röstar</a><span class="left" data-left></span></p>
   </div></div></div></section>
 
-  <section class="s last" data-scene="riksdag" data-side="left" data-tone="light" style="--n:1"><div class="pin"><div class="beats"><div class="beat">
+  <section class="s last" data-scene="riksdag" data-side="left" data-tone="light" style="--n:1.45"><div class="pin"><div class="beats"><div class="beat">
     <h2 data-t="s8.h">Hela vägen in</h2>
     <p data-num="0"><span data-t="s8.p">Rösta på mig i Vasa valkrets. Mitt kandidatnummer blir klart den 18 mars.</span></p>
     <p class="btns"><a class="btn navy" href="#hang-med" data-t="hero.b1">Häng med i kampanjen</a><a class="btn line" href="#rosta" data-t="hero.b2">Så röstar du</a></p>
@@ -178,7 +178,6 @@
   <section class="sec" style="--bg:var(--blue)" data-tone="dark"><div class="duo"><figure class="foto"><img loading="lazy" src="img/skratt-600.webp" srcset="img/skratt-600.webp 600w,img/skratt-1100.webp 1100w" sizes="(max-width:900px) 92vw, 44vw" width="600" height="499" data-ta="h.alt" alt="Jakob Laurila skrattar"></figure><div><h2 data-t="h.th">Be tre vänner rösta</h2><p class="lead" data-t="h.tp">Det är det enklaste du kan göra. Påminn dem om valdagen, den 18 april.</p><p class="btns"><button class="btn" type="button" data-share="vote" data-t="r.s">Påminn en vän</button></p></div></div></section>
 </article>
 </main>
-<div id="jakke" aria-hidden="true"><div class="kropp"></div></div>
 
 <div id="vag" aria-hidden="true"><i class="dash"></i><span class="a">Pedersöre</span><span class="b" data-t="road.b">Riksdagen</span><span class="bug"><svg viewBox="0 0 40 34"><path d="M31 10.5q4-1.5 5-5M31 23.5q4 1.5 5 5" fill="none" stroke="#0F1A33" stroke-width="2" stroke-linecap="round"/><ellipse cx="29.5" cy="17" rx="7.5" ry="8" fill="#0F1A33"/><path d="M3 17C3 7 11 3 18 3c8 0 11 6 11 14s-3 14-11 14C11 31 3 27 3 17Z" fill="#E4322B"/><path d="M3 17h26" stroke="#0F1A33" stroke-width="2"/><g fill="#0F1A33"><circle cx="12" cy="10" r="2.6"/><circle cx="21" cy="9" r="2.6"/><circle cx="12" cy="24" r="2.6"/><circle cx="21" cy="25" r="2.6"/></g></svg><b id="km"></b></span></div>
 
