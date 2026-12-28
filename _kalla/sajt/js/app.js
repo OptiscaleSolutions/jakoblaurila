@@ -1,3 +1,4 @@
+/* global VERSION */ // '3d' = den vanliga sidan (alltid 3D), 'hybrid' = provversionen (3D eller film efter enhet). Sätts av bygget.
 // Sidans motor: språk, sidor, avsnitt som byter text när man scrollar, nedräkning och kopplingen till scenerna: 3D på enheter som orkar, annars färdig film.
 import { TX, UI } from './texts.js';
 import { CONFIG } from './config.js';
@@ -126,9 +127,10 @@ if (PATHS) { rebase(document); $$('link[rel*=icon],link[rel=manifest]').forEach(
 if (article('hang-med')) open('hang-med');
 
 /* de två versionerna: 3D ritas av besökarens dator, filmen är samma springtur färdigritad */
-function knapp() { const b = $('[data-byt]'); if (b) { b.hidden = flat() || !lage; b.textContent = lage ? UI[lang].byt[lage] : ''; } }
+function knapp() { const b = $('[data-byt]'); if (b) { b.hidden = VERSION === '3d' || flat() || !lage; if (b.hidden) return; b.textContent = lage ? UI[lang].byt[lage] : ''; } }
 function satLage(m) { lage = m; root.classList.toggle('film', m === 'film'); knapp(); }
 function filmen() {
+  if (VERSION === '3d') return;
   if (!film) { const fil = n => FILMER[n] && BASE + FILMER[n]; film = new Film($('#film'), { fil, ton: t => { filmTon = t; update(); }, vid: g => vid(Math.min(1, Math.max(0, g / (film.beats.length - 1)))) }); hylla = new Hylla($('#jakke'), n => BASE + (n.startsWith('h-') ? HYLLOR : FIGUR)[n]); film.satSprak(lang); if (window.stilla) window.film = film; }
 }
 async function tredje() {
@@ -138,11 +140,11 @@ async function tredje() {
   } finally { clearTimeout(tm); sag(''); }
 }
 async function visa3d(st, nu) { // den som själv har valt 3D får behålla den, även om det hackar
-  stage = st; window.scen = st; mount(false); if (nu) st.step(1 / 60); else await st.redo(); root.classList.add('live'); update(); st.fore = flush; st.segt = () => { if (lage === '3d' && !valt()) byt('film'); }; if (!window.stilla) st.start(); window.klar = true;
+  stage = st; window.scen = st; mount(false); if (nu) st.step(1 / 60); else await st.redo(); root.classList.add('live'); update(); st.fore = flush; if (VERSION !== '3d') st.segt = () => { if (lage === '3d' && !valt()) byt('film'); }; if (!window.stilla) st.start(); window.klar = true;
   if (!st.varm) (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => st.forbered(UI[lang])); // står man på en undersida förbereds startsidan i bakgrunden
 }
 let byter = false;
-async function byt(m, val) { // byter version där man är; val: besökaren tryckte på knappen, annars hackade 3D:n
+async function byt(m, val) { if (VERSION === '3d') return; // byter version där man är; val: besökaren tryckte på knappen, annars hackade 3D:n
   if (byter || m === lage) return; byter = true; const i = page === 'start' ? nuText() : -1, y = scrollY, ny = () => { collect(); mount(false); if (i >= 0) { scrollTo(0, textY(i)); if (m === 'film') film.start(alla()); } else scrollTo(0, y); update(); };
   try {
     if (m === 'film') { filmen(); const g = stage; stage = null; if (g) g.stop(); satLage('film'); ny(); const stad = () => { if (g) slackt(g); }; if (i >= 0) { film.el.addEventListener('klipp', stad, { once: true }); setTimeout(stad, 4000); } else stad(); } else {
@@ -153,5 +155,5 @@ async function byt(m, val) { // byter version där man är; val: besökaren tryc
   } catch (e) { console.error(e); if (m === '3d') { satLage('film'); minns('film', false); } } byter = false;
 }
 function slackt(g) { if (g.slackt) return; g.slackt = true; try { g.r.dispose(); g.r.forceContextLoss(); } catch (e) { /* redan borta */ } const c = $('#scen'), n = c.cloneNode(false); n.removeAttribute('style'); n.className = ''; c.replaceWith(n); } // lämnar tillbaka grafikminnet
-satLage(flat() ? '' : valj()); if (lage === 'film') filmen(); go(true); window.appKlar = true; setInterval(count, 6e4); document.fonts && document.fonts.ready.then(() => { if (lage === 'film' && page === 'start') film.matt(); measure(); update(); });
-if (flat()) still(); else if (lage === 'film') window.klar = true; else tredje().then(visa3d).catch(e => { console.error(e); if (stage) stage.stop(); stage = null; filmen(); satLage('film'); minns('film', false); collect(); mount(); update(); window.klar = true; });
+satLage(flat() ? '' : VERSION === '3d' ? '3d' : valj()); if (lage === 'film') filmen(); go(true); window.appKlar = true; setInterval(count, 6e4); document.fonts && document.fonts.ready.then(() => { if (lage === 'film' && page === 'start') film.matt(); measure(); update(); });
+if (flat()) still(); else if (lage === 'film') window.klar = true; else tredje().then(visa3d).catch(e => { console.error(e); if (stage) stage.stop(); stage = null; if (VERSION === '3d') { lage = ''; still(); window.klar = true; return; } filmen(); satLage('film'); minns('film', false); collect(); mount(); update(); window.klar = true; });
