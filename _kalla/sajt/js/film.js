@@ -22,7 +22,7 @@ export class Film {
   satSprak(l) { if (l === this.sprak) return; this.sprak = l; for (const [k, a] of this.lager) if (this.namn(k) !== a.namn) this.slapp(k); if (this.pa) this.kor(); }
   matt() { // vilken film som passar skärmen och var den ska ligga
     const W = this.W = this.el.clientWidth || innerWidth, H = this.H = this.el.clientHeight || innerHeight, a = W / H, form = a < .64 ? 'P' : 'L', lage = a < .64 ? 'smal' : a < 1.02 ? 'topp' : a < 1.72 ? 'mitt' : 'full';
-    if (lage !== this.lage) { this.lage = lage; this.el.dataset.lage = lage; } if (form !== this.form) { this.form = form; for (const k of [...this.lager.keys()]) this.slapp(k); } for (const [k, l] of this.lager) this.plats(k, l);
+    if (form !== this.form || lage !== this.lage) { this.form = form; this.lage = lage; this.el.dataset.lage = lage; for (const k of [...this.lager.keys()]) this.slapp(k); } for (const [k, l] of this.lager) this.plats(k, l);
     const s = this.beats[0] && this.beats[0].closest('.s'); this.S = s ? Math.max(1, s.offsetHeight) : 1; if (this.pa) this.kor();
   }
   plats(k, l) {
