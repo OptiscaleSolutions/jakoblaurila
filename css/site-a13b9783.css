@@ -96,7 +96,7 @@ nav .cta{background:var(--amber);color:var(--navy);font-weight:800;margin:0 6px;
 .duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;max-width:1180px;margin:0 auto}.duo>div>*+*{margin-top:.8em}blockquote p{font:400 clamp(30px,3.7vw,56px)/1.14 "Abril Fatface",Georgia,serif;text-wrap:balance}
 .soc{display:grid;gap:10px}.soc a{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:baseline;padding:16px 20px;background:var(--pale);border-radius:8px;text-decoration:none;font-weight:600}.soc b{font-weight:800;font-stretch:75%;font-size:1.2em;overflow-wrap:anywhere}.soc a:hover{background:var(--amber)}
 .count{display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap;font-weight:800;font-stretch:75%;font-size:clamp(22px,2.2vw,32px);line-height:1}.count b{font:400 clamp(92px,13vw,190px)/.8 "Abril Fatface",Georgia,serif;color:var(--navy)}
-.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1180px;margin:0 auto}.dates li{background:#fff;color:var(--navy);border-radius:12px;padding:24px 26px 28px;display:grid;align-content:start;gap:8px}.dates .day{background:var(--navy);color:#fff}.when{font:400 clamp(34px,3.4vw,52px)/1.02 "Abril Fatface",Georgia,serif;color:var(--blue)}.day .when{color:var(--amber)}
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1180px;margin:0 auto}.dates li{background:#fff;color:var(--navy);border-radius:12px;padding:24px 26px 28px;display:grid;align-content:start;gap:8px}.dates .day{background:var(--navy);color:#fff}.when{font:400 clamp(34px,3.4vw,52px)/1.02 "Abril Fatface",Georgia,serif;color:var(--blue);white-space:nowrap}.day .when{color:var(--amber)}
 .qa{display:grid;gap:1.5em}.qa dt{font-weight:800;font-stretch:75%;font-size:1.32em;line-height:1.2;margin-bottom:.2em}
 
 .pay{grid-template-columns:minmax(200px,320px) minmax(0,1fr)}.qr{background:#fff;border-radius:14px;padding:16px}.mp{font-weight:700;font-size:clamp(22px,2vw,28px)}.mp b{font:400 clamp(50px,6.4vw,96px)/1 "Abril Fatface",Georgia,serif;color:var(--amber);display:block}
@@ -160,3 +160,17 @@ html:not(.js) .beat{opacity:1;transform:none}html:not(.js) .s{height:auto}html:n
 article[data-page]{overflow-x:clip}
 /* små telefoner: raden ovanför rubriken ligger över affischens ben i filmen */
 @media(max-aspect-ratio:102/100) and (max-height:700px){.hero .kick{text-shadow:0 0 3px var(--navy),0 0 9px var(--navy),0 0 14px var(--navy)}}
+/* finskans datum är längre: de ska rymmas på en rad i korten */
+.when:lang(fi){font-size:clamp(24px,2.75vw,40px)}@media(max-width:899px){.when:lang(fi){font-size:clamp(27px,8.4vw,44px)}}
+/* sidhuvudet och sidfoten är alltid mörka, så där syns en gul ram bäst */
+header :focus-visible,footer :focus-visible{outline-color:var(--amber)!important}header .cta:focus-visible{outline-color:#fff!important}
+/* menyn på en telefon som ligger ner */
+@media(max-width:899px) and (max-height:500px){nav{flex-flow:row wrap;justify-content:flex-start;align-content:center;align-items:center;gap:6px 30px;padding:74px max(24px,env(safe-area-inset-left)) 16px;overflow-y:auto}nav a,nav .cta{font-size:32px}nav .cta{margin:0;padding:6px 16px 9px}nav .lang{flex-basis:100%;margin-top:10px}}
+/* mycket små skärmar: knapparna ska inte hamna bakom vägen längst ner */
+@media(min-aspect-ratio:102/100) and (max-height:380px){.beats{padding:28px 0 58px}}
+@media(max-aspect-ratio:102/100) and (max-height:600px){.beats,.s[data-side=right] .beats{bottom:calc(70px + env(safe-area-inset-bottom))}.hero .beats{bottom:calc(92px + env(safe-area-inset-bottom))}}
+/* på telefoner ligger rubriken delvis över figurens mörka byxor i filmen */
+@media(max-aspect-ratio:102/100){.film .s[data-tone=light] .beat h2{text-shadow:0 0 3px #fff,0 0 7px #fff,0 0 13px #ffffffd9}}
+/* sidfotens länkar är lättare att träffa med fingret */
+@media(pointer:coarse){.fc p:nth-child(2) a,.sidor a{display:inline-block;padding:8px 0}.fc p:nth-child(2),.sidor{gap:0 24px}}
+@media(max-width:340px) and (max-height:600px){.beats,.s[data-side=right] .beats{bottom:86px}.hero .beats{bottom:104px}}

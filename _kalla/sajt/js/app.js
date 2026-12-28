@@ -108,7 +108,11 @@ const hjul = new Hjul({ // mushjulet: ett hack för varje text på startsidan, l
 });
 addEventListener('scroll', () => { clearTimeout(sy); if (!busy) sy = setTimeout(keepY, 180); if (!moved) { moved = true; requestAnimationFrame(flush); } }, { passive: true });
 document.addEventListener('focusin', e => { const b = e.target.matches?.('a,button') && e.target.closest('.beat'); if (!b || b.classList.contains('on') || flat() || !(film || stage)) return; hjul.stopp(); scrollTo(0, textY(alla().indexOf(b))); });
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!liten()) closeMenu(); if (stage && stage.loaded && !flat()) { const c = $('#scen'); if (c.clientWidth !== stage.W || Math.abs(c.clientHeight - stage.H) > 2) { if (page !== 'start') shelves(); else stage.size(); } } if (lage === 'film' && film && !flat()) { if (page === 'start') film.matt(); else hylla.matt(); } measure(); update(); }, 120); });
+// platsen på startsidan sparas när fönstret börjar ändra storlek, så att man är kvar vid samma text efteråt. Små höjdändringar är telefonens adressfält och räknas inte
+let rz, plats = null, rw = innerWidth, rh = innerHeight;
+addEventListener('resize', () => { if (plats === null && page === 'start' && !flat() && secs.length) plats = lage === 'film' ? (film ? film.g : 0) : nuText(); clearTimeout(rz); rz = setTimeout(() => { if (!liten()) closeMenu(); if (stage && stage.loaded && !flat()) { const c = $('#scen'); if (c.clientWidth !== stage.W || Math.abs(c.clientHeight - stage.H) > 2) { if (page !== 'start') shelves(); else stage.size(); } } if (lage === 'film' && film && !flat()) { if (page === 'start') film.matt(); else hylla.matt(); } measure();
+  if (plats !== null && page === 'start' && !flat() && (innerWidth !== rw || Math.abs(innerHeight - rh) > 140)) scrollTo(0, lage === 'film' ? film.y(plats) : textY(plats));
+  plats = null; rw = innerWidth; rh = innerHeight; update(); }, 120); });
 new ResizeObserver(() => { measure(); if (stage && stage.loaded) stage.measure(); if (hylla && lage === 'film' && page !== 'start') hylla.matt(); }).observe($('main'));
 
 /* ---------- meny, delning och klick */
