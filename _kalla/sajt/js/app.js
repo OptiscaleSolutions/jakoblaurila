@@ -1,13 +1,15 @@
-// Sidans motor: språk, sidor, avsnitt som byter text när man scrollar, nedräkning och kopplingen till 3D-scenen.
+// Sidans motor: språk, sidor, nedräkning och kopplingen till filmen (startsidan) och Jakke på hyllorna (undersidorna).
 import { TX, UI } from './texts.js';
 import { CONFIG } from './config.js';
 import { initForm, formLang, setClip } from './form.js';
 import { PAGES, ALIAS, stig, tolka } from './vagar.js';
+import { Film } from './film.js';
+import { Hylla } from './hylla.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement, flat = () => root.classList.contains('flat');
 const BASE = new URL('../', import.meta.url).href, HERE = location.href, PATHS = root.dataset.vag === '1'; // PATHS: egna adresser (domänen), annars #-länkar
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* privat läge */ } }, load = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-let lang = 'sv', page = null, stage = null, secs = [], busy = false;
+let lang = 'sv', page = null, film = null, hylla = null, secs = [], busy = false;
 const article = p => $(`article[data-page="${p}"]`);
 
 /* ---------- språk: all text kommer från texts.js, sidan har den svenska inbakad från början */
@@ -21,7 +23,7 @@ function texts(r) {
 }
 function setLang(l, keep) {
   lang = l; root.lang = l; if (keep) save('lang', l); $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l)); texts(document); formLang(l); count(); head();
-  if (stage) { stage.texts = UI[l]; if (stage.loaded) stage.setTexts(UI[l]); } if (keep && PATHS) hist('replaceState', BASE + stig(route().raw, l)); measure();
+  if (film) film.satSprak(l); if (keep && PATHS) hist('replaceState', BASE + stig(route().raw, l)); measure();
 }
 function head() { // titel, beskrivning och adress följer med när man byter sida eller språk
   const p = page || 'start', n = UI[lang].title[p], set = (s, a, v) => { const e = $(s); if (e) e.setAttribute(a, v); }; document.title = p === 'start' ? n : `${n} – Jakob Laurila`; set('meta[name=description]', 'content', UI[lang].desc[p]);
@@ -47,7 +49,7 @@ const top = () => scrollTo({ top: 0, behavior: flat() ? 'auto' : 'smooth' }), fr
 
 function open(p) { // undersidorna ligger som mallar på domänen och tas fram först när de behövs
   let A = article(p); const t = !A && $(`template[data-page="${p}"]`); if (t) { A = t.content.firstElementChild; rebase(A); t.replaceWith(A); texts(A); }
-  if (p === 'hang-med' && !open.form) { open.form = true; initForm({ url: (p2, l) => CONFIG.adress + stig(p2, l), changed() { requestAnimationFrame(() => { measure(); if (stage && stage.loaded) stage.measure(); }); }, sent() { if (stage && !flat()) stage.celebrate(3.4); }, copy }); formLang(lang); } if (t) count(); return A;
+  if (p === 'hang-med' && !open.form) { open.form = true; initForm({ url: (p2, l) => CONFIG.adress + stig(p2, l), changed() { requestAnimationFrame(() => { measure(); if (hylla) hylla.matt(); }); }, sent() { if (hylla && !flat()) hylla.fira(); }, copy }); formLang(lang); } if (t) count(); return A;
 }
 function rebase(r) { $$('img', r).forEach(i => { for (const a of ['srcset', 'src']) { const v = i.getAttribute(a); if (v) i.setAttribute(a, v.split(',').map(s => { const [u, w] = s.trim().split(/\s+/); return new URL(u, HERE).href + (w ? ' ' + w : ''); }).join(',')); } }); }
 
@@ -63,28 +65,25 @@ async function go(first) {
 }
 function jump(id, now) { const e = $('#p-' + id); if (e) scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: now || flat() ? 'auto' : 'smooth' }); }
 const liten = () => innerWidth < 900;
-function mount(visa = true) { if (!stage || !stage.loaded || flat()) return; if (page === 'start') stage.road($$('.s', article(page)), UI[lang]); else shelves(); if (visa) root.classList.add('live'); }
-function shelves() { stage.shelf($$('[data-ledge]', article(page)).filter(e => e.offsetWidth > 0).map(e => { const row = e.closest('.row') || e.parentElement, right = !liten() && (row.classList.contains('r') || row.classList.contains('pic')); return { el: e, target: row.querySelector('h1,h2,h3,legend,.lb,dt,.pts li,.chk') || row, color: e.dataset.color, prop: e.dataset.prop, side: right ? -1 : 1 }; })); }
+function mount() { if (!film || flat()) return; if (page === 'start') { hylla.stopp(); film.start($$('.beat', article(page))); } else { film.stopp(); hylla.start(article(page)); } root.classList.add('live'); }
 
 /* ---------- avsnitten på startsidan */
-const road = $('#vag'), km = $('#km'), bug = $('.bug'); let roadW = 0, lastKm = null, lastBug = null, lastTone = null;
-function collect() { secs = $$(page === 'start' ? '.s' : '.sec', article(page)).map(e => ({ e, beats: $$('.beat', e), on: -1 })); measure(); }
-function measure() { secs.forEach(s => { s.a = s.e.getBoundingClientRect().top + scrollY; s.h = s.e.offsetHeight; }); roadW = road.clientWidth; }
+const road = $('#vag'), km = $('#km'), bug = $('.bug'); let roadW = 0, lastKm = null, lastBug = null, lastTone = null, filmTon = 'dark', fot = 1e9, lastLyft = 0;
+function collect() { secs = $$(page === 'start' ? '.s' : '.sec', article(page)).map(e => ({ e })); measure(); }
+function measure() { secs.forEach(s => { s.a = s.e.getBoundingClientRect().top + scrollY; }); fot = $('footer').getBoundingClientRect().top + scrollY; roadW = road.clientWidth; }
 function update() {
-  const y = scrollY, vh = innerHeight; let tone = 'dark'; for (const s of secs) if (y + 34 >= s.a) tone = s.e.dataset.tone; if (tone !== lastTone) root.dataset.tone = lastTone = tone; root.classList.toggle('moved', y > 60);
-  if (page !== 'start' || flat() || !secs.length) return; const port = innerWidth / vh < 1.02; let cur = null;
-  for (const s of secs) {
-    const pin = Math.max(1, s.h - vh), p = Math.min(1, Math.max(0, (y - s.a) / pin)), n = s.beats.length, k = Math.min(n - 1, Math.floor(p * n * .999)); if (k !== s.on) { s.beats.forEach((b, i) => { b.classList.toggle('on', i === k); b.classList.toggle('up', i < k); }); s.on = k; }
-    if (y >= s.a - vh * .62 && y < s.a + s.h - vh * .55) cur = s; const f = port ? Math.min(1, Math.max(0, 1 - ((y - s.a - s.h + vh) / vh - .05) / .27)) : 1; if (f !== (s.f ?? 1)) { s.f = f; s.beats[0].parentElement.style.opacity = f === 1 ? '' : f; }
-  }
-  if (stage && cur) stage.setBeat(cur.beats[cur.on].querySelector('h1,h2')); const l = secs[secs.length - 1], q = Math.min(1, Math.max(0, y / Math.max(1, l.a + l.h - vh))), x = Math.round((roadW - 184) * q * 2) / 2, kq = Math.round(470 * (1 - q));
-  if (x !== lastBug) bug.style.transform = `translate3d(${lastBug = x}px,0,0)`; if (kq + lang !== lastKm) { lastKm = kq + lang; km.textContent = UI[lang].km(kq); }
+  const y = scrollY, pa = page === 'start' && !flat(); let tone = 'dark'; if (pa) tone = y + 34 >= fot ? 'dark' : filmTon; else for (const s of secs) if (y + 34 >= s.a) tone = s.e.dataset.tone; if (tone !== lastTone) root.dataset.tone = lastTone = tone; root.classList.toggle('moved', y > 60);
+  const lyft = pa ? Math.max(0, Math.round(y + innerHeight - fot)) : 0; if (lyft !== lastLyft) { lastLyft = lyft; root.style.setProperty('--lyft', -lyft + 'px'); } // sidfoten skjuter upp den sista texten och filmen, i stället för att täcka knapparna
+}
+function vid(g) { // hur långt på vägen: kilometerskylten och nyckelpigan
+  const q = Math.min(1, Math.max(0, g / (film.beats.length - 1))), x = Math.round((roadW - 184) * q * 2) / 2, kq = Math.round(470 * (1 - q)); if (x !== lastBug) bug.style.transform = `translate3d(${lastBug = x}px,0,0)`; if (kq + lang !== lastKm) { lastKm = kq + lang; km.textContent = UI[lang].km(kq); }
 }
 let moved = false; const flush = () => { if (moved) { moved = false; update(); } };
 addEventListener('scroll', () => { clearTimeout(sy); if (!busy) sy = setTimeout(keepY, 180); if (!moved) { moved = true; requestAnimationFrame(flush); } }, { passive: true });
-document.addEventListener('focusin', e => { const b = e.target.closest?.('.beat'); if (!b || b.classList.contains('on') || flat()) return; const s = secs.find(s => s.beats.includes(b)); if (s) scrollTo(0, s.a + (s.h - innerHeight) * (s.beats.indexOf(b) + .5) / s.beats.length); });
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!liten()) closeMenu(); if (stage && stage.loaded && !flat()) { const c = $('#scen'); if (c.clientWidth !== stage.W || Math.abs(c.clientHeight - stage.H) > 2) { if (page !== 'start') shelves(); else stage.size(); } } measure(); update(); }, 120); });
-new ResizeObserver(() => { measure(); if (stage && stage.loaded) stage.measure(); }).observe($('main'));
+document.addEventListener('focusin', e => { const b = e.target.matches?.('a,button') && e.target.closest('.beat'); if (!b || b.classList.contains('on') || flat() || !film) return; const i = film.beats.indexOf(b); if (i >= 0) scrollTo(0, i * film.S); });
+const mattOm = () => { measure(); if (film && !flat()) { if (page === 'start') film.matt(); else hylla.matt(); } update(); };
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!liten()) closeMenu(); mattOm(); }, 120); });
+new ResizeObserver(() => { measure(); if (hylla && page !== 'start') hylla.matt(); }).observe($('main'));
 
 /* ---------- meny, delning och klick */
 const menu = $('#menyknapp'); function closeMenu() { if (!root.classList.contains('menu')) return; menu.setAttribute('aria-expanded', 'false'); root.classList.remove('menu'); }
@@ -92,7 +91,7 @@ menu.addEventListener('click', () => { const o = menu.getAttribute('aria-expande
 const toast = s => { const e = $('#toast'); e.textContent = s; e.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => { e.className = ''; }, 2200); };
 async function copy(s) { try { await navigator.clipboard.writeText(s); } catch (e) { const i = document.createElement('textarea'); i.value = s; i.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); } toast(UI[lang].copied); }
 document.addEventListener('click', e => {
-  const a = e.target.closest('a,button,label,input,summary'); if (!a) { if (stage && !flat()) stage.poke(e.clientX, e.clientY); return; } const d = a.dataset, vanligt = !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+  const a = e.target.closest('a,button,label,input,summary'); if (!a) { if (hylla && !flat()) hylla.peta(e.clientX, e.clientY); return; } const d = a.dataset, vanligt = !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
   if (d.lang) setLang(d.lang, true);
   if (d.skip !== undefined) { e.preventDefault(); const h = $('h1', article(page)); h.tabIndex = -1; h.focus(); return; }
   if (d.go) { e.preventDefault(); jump(d.go); return; }
@@ -100,7 +99,6 @@ document.addEventListener('click', e => {
   if (d.p && PATHS && vanligt) { e.preventDefault(); visit(d.p); return; }
   if (!PATHS && vanligt && (a.getAttribute('href') || '')[0] === '#') { closeMenu(); keepY(); if (a.hash === location.hash && route().p === page) { e.preventDefault(); top(); } }
 });
-addEventListener('pointermove', e => { if (stage) Object.assign(stage.pointer, { x: e.clientX / innerWidth * 2 - 1, y: e.clientY / innerHeight * 2 - 1, t: stage.t, fine: e.pointerType === 'mouse' }); }, { passive: true });
 if (PATHS) addEventListener('popstate', () => go()); else addEventListener('hashchange', () => go()); addEventListener('pagehide', () => { if (!busy) keepY(); });
 
 /* ---------- start */
@@ -110,14 +108,6 @@ try { history.scrollRestoration = 'manual'; } catch (e) { /* gammal webbläsare 
 if (PATHS) { rebase(document); $$('link[rel*=icon],link[rel=manifest]').forEach(l => { l.href = l.href; }); // adresserna ska hålla också när man har bytt sida
   let gammal = ''; try { gammal = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* trasig länk */ } const q = new URLSearchParams(location.search), w = tolka(location.pathname.slice(new URL(BASE).pathname.length)), l = UI[q.get('lang')] ? q.get('lang') : w.p === 'start' && w.l === 'sv' && !gammal && UI[load('lang')] ? load('lang') : w.l, p = PAGES.includes(gammal) || ALIAS[gammal] ? gammal : w.p;
   if (l !== w.l || p !== w.p) hist('replaceState', BASE + stig(p, l)); setLang(l); } else { const l = new URLSearchParams(location.search).get('lang') || load('lang'); setLang(UI[l] ? l : 'sv'); }
-if (article('hang-med')) open('hang-med'); go(true); window.appKlar = true; setInterval(count, 6e4); document.fonts && document.fonts.ready.then(() => { measure(); update(); });
-
-const gl = (() => { try { const c = document.createElement('canvas').getContext('webgl2'); if (!c) return false; c.getExtension('WEBGL_lose_context')?.loseContext(); return true; } catch (e) { return false; } })();
-if (flat() || !gl) still(); else (async () => {
-  let shown = false; const tm = setTimeout(() => { shown = true; }, 500), sag = s => { const L = $('#laddar'); if (L && L.textContent !== s) L.textContent = s; }, visa = p => { if (shown) sag(UI[lang].load(Math.round(p * 100))); };
-  try {
-    const { Stage } = await import('./stage.js'); stage = new Stage($('#scen')); window.scen = stage; stage.texts = UI[lang]; await stage.load(p => visa(p * .7));
-    if (page === 'start') await stage.forbered(UI[lang], p => visa(.7 + p * .3)); mount(false); await stage.redo(); clearTimeout(tm); shown = false; sag(''); root.classList.add('live'); update(); stage.fore = flush; if (!window.stilla) stage.start(); window.klar = true;
-    if (!stage.varm) (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => stage.forbered(UI[lang])); // står man på en undersida förbereds startsidan i bakgrunden
-  } catch (e) { console.error(e); clearTimeout(tm); sag(''); if (stage) stage.stop(); stage = null; still(); }
-})();
+if (article('hang-med')) open('hang-med');
+if (flat()) still(); else { const fil = n => BASE + FILMER[n]; film = new Film($('#film'), { fil, ton: t => { filmTon = t; update(); }, vid }); hylla = new Hylla($('#jakke'), n => BASE + (n.startsWith('h-') ? HYLLOR : FIGUR)[n]); film.satSprak(lang); if (window.stilla) window.film = film; }
+go(true); window.appKlar = window.klar = true; setInterval(count, 6e4); document.fonts && document.fonts.ready.then(() => mattOm());
