@@ -64,7 +64,7 @@ async function go(first) {
   if (r.p === page) { if (r.to && !y) jump(r.to); else if (!first) scrollTo({ top: y || 0, behavior: flat() || y ? 'auto' : 'smooth' }); return; }
   if (busy) return; const w = $('#wipe'); closeMenu(); if (!first && !flat()) { busy = true; w.className = 'in'; await new Promise(f => setTimeout(f, 330)); }
   const A = open(r.p); page = r.p; $$('article[data-page]').forEach(e => { e.hidden = e !== A; }); $$('nav a').forEach(e => { if ((e.dataset.p || e.hash.slice(1)) === page) e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); });
-  root.dataset.page = page; head(); if (flat()) stills(A); scrollTo(0, y || 0); collect(); mount(); if (r.to && !y) jump(r.to, true); update();
+  root.dataset.page = page; head(); scrollTo(0, y || 0); collect(); mount(); if (r.to && !y) jump(r.to, true); update();
   if (first) return; const h1 = $('h1', A); h1.tabIndex = -1; h1.focus({ preventScroll: true }); if (!busy) return;
   await frames(2); w.className = 'out'; setTimeout(() => { w.className = ''; busy = false; if (route().p !== page) go(); }, 440); // svepet lyfts först när den nya sidan är ritad
 }
@@ -128,8 +128,7 @@ addEventListener('pointermove', e => { if (stage) Object.assign(stage.pointer, {
 if (PATHS) addEventListener('popstate', () => go()); else addEventListener('hashchange', () => go()); addEventListener('pagehide', () => { if (!busy) keepY(); });
 
 /* ---------- start */
-const stills = A => { $$('.s', A).forEach(s => { if (!s.querySelector('.still')) { const i = new Image(); i.className = 'still'; i.width = 1200; i.height = 900; i.alt = ''; i.loading = 'lazy'; i.src = `${BASE}img/scen-${s.dataset.scene}.webp`; s.querySelector('.pin').prepend(i); } }); };
-const still = () => { root.classList.add('flat'); root.classList.remove('live'); stills(document); measure(); };
+const still = () => { root.classList.add('flat'); root.classList.remove('live'); measure(); };
 try { history.scrollRestoration = 'manual'; } catch (e) { /* gammal webbläsare */ }
 if (PATHS) { rebase(document); $$('link[rel*=icon],link[rel=manifest]').forEach(l => { l.href = l.href; }); // adresserna ska hålla också när man har bytt sida
   let gammal = ''; try { gammal = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* trasig länk */ } const q = new URLSearchParams(location.search), w = tolka(location.pathname.slice(new URL(BASE).pathname.length)), l = UI[q.get('lang')] ? q.get('lang') : w.p === 'start' && w.l === 'sv' && !gammal && UI[load('lang')] ? load('lang') : w.l, p = PAGES.includes(gammal) || ALIAS[gammal] ? gammal : w.p;
@@ -150,7 +149,7 @@ async function tredje() {
   } finally { clearTimeout(tm); sag(''); }
 }
 async function visa3d(st, nu) { // den som själv har valt 3D får behålla den, även om det hackar
-  stage = st; window.scen = st; mount(false); if (nu) st.step(1 / 60); else await st.redo(); root.classList.add('live'); update(); st.fore = nu => { hjul.ram(nu); flush(); }; if (VERSION !== '3d') st.segt = () => { if (lage === '3d' && !valt()) byt('film'); }; if (!window.stilla) st.start(); window.klar = true;
+  stage = st; window.scen = st; mount(false); if (nu) st.step(1 / 60); else await st.redo(); root.classList.add('live'); update(); st.fore = nu => { hjul.ram(nu); flush(); }; if (VERSION !== '3d') st.segt = () => { if (lage === '3d' && !valt()) byt('film'); }; if (!window.stilla) st.start(); window.klar = true; if (VERSION === '3d') save('grafik', '1');
   if (!st.varm) (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => st.forbered(UI[lang])); // står man på en undersida förbereds startsidan i bakgrunden
 }
 let byter = false;
@@ -165,5 +164,6 @@ async function byt(m, val) { if (VERSION === '3d') return; // byter version där
   } catch (e) { console.error(e); if (m === '3d') { satLage('film'); minns('film', false); } } byter = false;
 }
 function slackt(g) { if (g.slackt) return; g.slackt = true; try { g.r.dispose(); g.r.forceContextLoss(); } catch (e) { /* redan borta */ } const c = $('#scen'), n = c.cloneNode(false); n.removeAttribute('style'); n.className = ''; c.replaceWith(n); } // lämnar tillbaka grafikminnet
+requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ritad'))); // först nu syns texterna längre ner, så att inget hoppar när sidan öppnas
 satLage(flat() ? '' : VERSION === '3d' ? '3d' : valj()); if (lage === 'film') filmen(); go(true); window.appKlar = true; setInterval(count, 6e4); document.fonts && document.fonts.ready.then(() => { if (lage === 'film' && page === 'start') film.matt(); measure(); update(); });
 if (flat()) still(); else if (lage === 'film') window.klar = true; else tredje().then(visa3d).catch(e => { console.error(e); if (stage) stage.stop(); stage = null; if (VERSION === '3d') { lage = ''; still(); window.klar = true; return; } filmen(); satLage('film'); minns('film', false); collect(); mount(); update(); window.klar = true; });

@@ -6,7 +6,7 @@ const VID = .24, // så nära en text (i skärmhöjder) räknas man som framme v
   TID = [.4, .7, .5, 2.1], // en springtur tar .4 + .7 sekunder per skärmhöjd, minst .5 och högst 2.1
   GAS = .2, BROMS = .36, // så stor del av tiden går åt till att få upp farten och till att bromsa in
   STEG = .36, MINST = 220, MJUK = 15, // långa steg på undersidorna: del av skärmhöjden, minst så många bildpunkter, och hur snabbt de går
-  PAUS = .5; // den som fortsätter rulla saktar in så här länge vid varje text, så att den hinner läsas
+  PAUS = .6; // den som fortsätter rulla saktar in så här länge vid varje text, så att den hinner läsas
 
 /* ---------- mushjul eller styrplatta? Osäkert räknas som styrplatta */
 const MAC = /mac/i.test(navigator.userAgentData?.platform || navigator.platform || ''), WIN = /win/i.test(navigator.userAgentData?.platform || navigator.platform || '');

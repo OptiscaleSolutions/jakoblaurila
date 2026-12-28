@@ -4,14 +4,15 @@ const save = v => { try { localStorage.setItem('version', v); } catch (e) { /* p
 export const minns = (lage, val) => save(val ? lage + '!' : `${lage}:${Date.now()}`); // val: besökaren har valt själv
 export const valt = () => load().endsWith('!');
 export function valj() {
-  const q = new URLSearchParams(location.search).get('version'); if (q === '3d' || q === 'film') { minns(q, true); return q; }
+  const q = fraga(); if (q === '3d' || q === 'film') { minns(q, true); return q; }
   const s = load(), m = s.match(/^(3d|film)(!|:(\d+))$/); if (m && (m[2] === '!' || Date.now() - m[3] < 30 * DYGN)) return m[1];
   const lage = prova(); minns(lage); return lage;
 }
+const fraga = () => new URLSearchParams(location.search).get('version'), mjukvara = gl => { const d = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|software|basic render/i.test(String(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER))); };
 function prova() { // en bråkdels sekund: kan webbläsaren 3D, ritar grafikkortet (inte processorn), och är det snabbt nog?
   const n = navigator, mobil = matchMedia('(pointer: coarse)').matches; if ((n.hardwareConcurrency || 8) < (mobil ? 4 : 6) || (n.deviceMemory || 8) < (mobil ? 4 : 8)) return 'film'; // filmen är alltid lättast, så 3D är bara för enheter med gott om kraft
   let gl; try { const c = document.createElement('canvas'); c.width = c.height = 512; gl = c.getContext('webgl2', { antialias: false, depth: false, failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' }); if (!gl) return 'film';
-    const d = gl.getExtension('WEBGL_debug_renderer_info'), namn = String(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); if (/swiftshader|llvmpipe|software|basic render/i.test(namn)) return 'film';
+    if (mjukvara(gl)) return 'film';
     const ms = tid(gl); return ms > 0 && ms < (mobil ? 14 : 8) ? '3d' : 'film';
   } catch (e) { return 'film'; } finally { if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext(); }
 }
