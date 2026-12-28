@@ -10,7 +10,8 @@ export class Film {
   // el: behållaren; fil(namn): adress till en film eller bild; beats: textrutorna; ton(t): mörk eller ljus text i sidhuvudet; vid(g): hur långt man har kommit
   constructor(el, { fil, ton, vid }) {
     const kam = document.createElement('div'); kam.className = 'kam'; el.append(kam); Object.assign(this, { el, kam, fil, ton, vid, lager: new Map(), blobbar: new Map(), g: 0, nu: null, z: 1, pa: false, beats: [], sprak: 'sv', forst: true, lugn: false });
-    const c = navigator.connection; this.snal = !!(c && c.saveData); this.liten = !!(c && ((c.effectiveType && c.effectiveType !== '4g') || c.downlink < 4)) || innerWidth * (devicePixelRatio || 1) < 700; this.sok = []; // spardata: bara bilder; långsamt nät, liten skärm eller trög dator: små filmer
+    const c = navigator.connection; this.snal = !!(c && c.saveData); const px = innerWidth * (devicePixelRatio || 1); this.tak = px < 700 ? 0 : px <= 1440 ? 1 : 2; this.niva = c && ((c.effectiveType && c.effectiveType !== '4g') || c.downlink < 4) ? 0 : this.tak; this.sok = [];
+    // spardata: bara bilder. Annars tre storlekar: 0 små filmer (långsamt nät, liten skärm), 1 mellan (vanlig bärbar dator), 2 stora. Är datorn trög går den ner ett steg
     addEventListener('scroll', () => this.scroll(), { passive: true }); for (const h of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(h, () => { this.auto = null; }, { passive: true });
     addEventListener('touchstart', () => { this.finger = true; }, { passive: true }); for (const h of ['touchend', 'touchcancel']) addEventListener(h, e => { this.finger = e.touches.length > 0; this.vila(); }, { passive: true });
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.paus(); else this.kor(); });
@@ -99,14 +100,15 @@ export class Film {
     b.onload = () => { l.bildklar = true; this.kor(); }; b.src = this.fil(namn + (k === 0 && this.forst ? '-f' : '') + '.webp'); if (b.complete && b.naturalWidth) l.bildklar = true;
     v.addEventListener('ended', () => { if (l.spelar) { v.currentTime = KLIPP[k].A + .01; const p = v.play(); if (p) p.catch(() => { l.spelar = false; }); } });
     // hinner datorn inte med att hoppa i filmen får den mindre filmer härnäst
-    v.addEventListener('seeking', () => { l.st = performance.now(); }); v.addEventListener('seeked', () => { if (!l.spelar && l.st) { const S = this.sok; S.push(performance.now() - l.st); if (S.length > 16) { S.shift(); if (!this.liten && S.reduce((a, b) => a + b) / 16 > 55) this.liten = true; } } this.kor(); });
+    v.addEventListener('seeking', () => { l.st = performance.now(); }); v.addEventListener('seeked', () => { if (!l.spelar && l.st) { const S = this.sok; S.push(performance.now() - l.st); if (S.length > 16) { S.shift(); if (this.tak && S.reduce((a, b) => a + b) / 16 > 60) { this.tak--; this.niva = Math.min(this.niva, this.tak); S.length = 0; } } } this.kor(); });
     v.addEventListener('loadeddata', () => { l.redo = true; this.kor(); });
     v.addEventListener('error', () => { if (v.src.startsWith('blob:') && !l.rak) { l.rak = true; v.src = this.fil(namn + '.mp4'); } else { l.redo = false; l.film = false; el.classList.remove('film'); } });
     if (!this.snal) this.ladda(namn).then(u => { if (this.lager.get(k) !== l) return; v.src = u; v.load(); setTimeout(() => { if (!l.redo && this.lager.get(k) === l && v.readyState < 2) { const p = v.play(); if (p) p.then(() => { if (!l.spelar) v.pause(); }).catch(() => {}); } }, 700); }).catch(() => {});
     return l;
   }
   // går det långsammare än 450 kB/s hämtas de små filmerna härnäst
-  ladda(namn) { let p = this.blobbar.get(namn); if (!p) { const t = performance.now(), adr = (this.liten && this.fil(namn + '-s.mp4')) || this.fil(namn + '.mp4'); p = fetch(adr).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { const s = performance.now() - t; if (b.byteLength > 2e5 && s > 60) this.liten = b.byteLength / s < 450; return URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); }); p.catch(() => this.blobbar.delete(namn)); this.blobbar.set(namn, p); } return p; }
+  adress(namn) { return (this.niva === 0 && this.fil(namn + '-s.mp4')) || (this.niva < 2 && this.fil(namn + '-m.mp4')) || this.fil(namn + '.mp4'); }
+  ladda(namn) { let p = this.blobbar.get(namn); if (!p) { const t = performance.now(); p = fetch(this.adress(namn)).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => { const s = performance.now() - t; if (b.byteLength > 2e5 && s > 60) this.niva = b.byteLength / s < 450 ? 0 : this.tak; return URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); }); p.catch(() => this.blobbar.delete(namn)); this.blobbar.set(namn, p); } return p; }
   async forhand(k) { const n = KLIPP.length, s = this.sprak, ok = () => this.pa && s === this.sprak && this.nu === this.lager.get(k); for (const j of [k + 1, k - 1]) { if (!ok()) return; if (j < 0 || j >= n) continue; const l = this.hamta(j); if (!this.snal) try { await this.ladda(l.namn); } catch (e) { return; } } if (ok() && k + 2 < n && !this.snal && scrollY > 20) this.ladda(this.namn(k + 2)).catch(() => {}); }
   slapp(k) { const l = this.lager.get(k); if (!l) return; this.lager.delete(k); if (this.nu === l) this.nu = null; l.v.pause(); l.v.removeAttribute('src'); l.v.load(); l.el.remove(); }
 }
