@@ -8,8 +8,9 @@
 
 const RADERA_EFTER = '2027-05-31';
 const FLIK = 'Svar';
-const RUBRIKER = ['Skickat', 'Status', 'Roller', 'Egen idé', 'Namn', 'Kontakt', 'Ort', 'Ålder', 'Vårdnadshavare OK', 'Vill prata via', 'Länk', 'Språk', 'Samtycke'];
-const ROLLER = { klipp: 'Clipper', post: 'Lägga ut klipp', red: 'Redigerare', stod: 'Stödgrupp', dela: 'Dela inlägg', flyer: 'Flyers', skylt: 'Skyltar', event: 'Evenemang', bjud: 'Bjuda in Jakob', ide: 'Egen idé' };
+const RUBRIKER = ['Skickat', 'Status', 'Roller', 'Egen idé', 'Namn', 'Kontakt', 'Ort', 'Ålder', 'Vårdnadshavare OK', 'Vill prata via', 'Länk', 'Kan hjälpa', 'Pratar', 'Övrigt', 'Formulärets språk', 'Samtycke'];
+const SAMTYCKE = 'Ja, text 28.12.2026'; // byt datum när samtyckestexten på sidan ändras, så att du kan visa vad folk har sagt ja till
+const ROLLER = { klipp: 'Clipper', post: 'Lägga ut klipp', red: 'Redigerare', stod: 'Stödgrupp', dela: 'Dela inlägg', flyer: 'Flyers', skylt: 'Skyltar', mark: 'Plats för skylt', foto: 'Foto och film', sprak: 'Översättning', kor: 'Körning', event: 'Evenemang', bjud: 'Bjuda in Jakob', ide: 'Egen idé' };
 
 // Skapar kalkylarket där svaren sparas, första gången någon öppnar länken.
 function ark_() {
@@ -41,11 +42,12 @@ function skicka(d) {
   const kontaktOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(kontakt) || (/^\+?[\d\s()-]+$/.test(kontakt) && siffror >= 7 && siffror <= 15);
   const alderOk = d.alder === '18+' || (d.alder === '15-17' && d.vardnad === true);
   if (!roller.length || !namn || !kontaktOk || !ort || !alderOk || d.samtycke !== true) throw new Error('Ofullständigt svar');
+  const val = (v, ok) => [].concat(v || []).filter(x => ok.includes(x)).join(', ');
   const klipp = roller.includes('klipp'), video = klipp || roller.includes('red');
   const rad = [
     new Date(), video ? 'Boka samtal' : 'Ny', roller.map(r => ROLLER[r]).join(', '), roller.includes('ide') ? text(d.ide, 200) : '', namn, kontakt, ort, d.alder,
     d.alder === '15-17' ? 'Ja' : '', video && ['träffas', 'ringa', 'video'].includes(d.mote) ? d.mote : '',
-    video ? text(d.lank, 300) : '', ['sv', 'fi', 'en'].includes(d.sprak) ? d.sprak : 'sv', 'Ja'
+    video ? text(d.lank, 300) : '', val(d.nar, ['vardagar', 'kvällar', 'veckoslut', 'hemifrån', 'valveckorna']), val(d.tal, ['svenska', 'finska', 'engelska']), text(d.ovrigt, 300), ['sv', 'fi', 'en'].includes(d.sprak) ? d.sprak : 'sv', SAMTYCKE
   ].map(v => typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v); // inget svar får bli en formel
 
   const flik = ark_().getSheetByName(FLIK);
