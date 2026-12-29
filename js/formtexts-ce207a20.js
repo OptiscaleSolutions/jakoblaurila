@@ -26,12 +26,12 @@ export const T = {
   "privT": "Så hanterar vi dina uppgifter",
   "priv": [
    "Ansvarig är Jakob Laurila. Kontakt: {k}.",
-   "Vi sparar bara det du fyller i här, språket du använde och när du skickade. Vi använder det bara för att kontakta dig om att hjälpa till i kampanjen, och för att lägga till dig i WhatsApp-gruppen om du har kryssat i den.",
+   "Vi sparar det du fyller i här, språket du använde, när du skickade och korta anteckningar om det vi kommer överens om. Vi använder det bara för att kontakta dig om att hjälpa till i kampanjen, och för att lägga till dig i WhatsApp-gruppen om du har kryssat i den.",
    "Grunden är ditt samtycke. Du kan när som helst ta tillbaka det. Hör av dig, så raderar vi dina uppgifter.",
-   "Kryssar du i WhatsApp-gruppen lägger vi till dig där med ditt nummer. Då ser andra i gruppen ditt namn och nummer, och WhatsApp (Meta) behandlar uppgifterna enligt sina egna villkor. Du kan lämna gruppen när du vill.",
+   "Kryssar du i WhatsApp-gruppen lägger vi till dig där med ditt nummer eller skickar en inbjudan. Då ser andra i gruppen ditt namn och nummer, och WhatsApp (Meta) behandlar uppgifterna enligt sina egna villkor. Du kan lämna gruppen när du vill.",
    "I övrigt är det bara Jakob och de i kampanjteamet som behöver dina uppgifter som ser dem. Vi säljer dem inte och ger dem inte vidare.",
    "Svaren sparas hos Google i ett kalkylark. Google kan behandla uppgifter utanför EU enligt EU:s regler.",
-   "Vi raderar alla svar från formuläret senast 31.5.2027.",
+   "Vi raderar allt senast 31.5.2027.",
    "Du har rätt att se, rätta och radera dina uppgifter, begränsa hur de används och få dem i en fil. Du kan också klaga hos dataombudsmannen, tietosuoja.fi."
   ],
   "send": "Skicka",
@@ -140,12 +140,12 @@ export const T = {
   "privT": "Näin käsittelemme tietojasi",
   "priv": [
    "Tiedoista vastaa rekisterinpitäjänä Jakob Laurila. Yhteydenotot: {k}.",
-   "Tallennamme vain sen, mitä täytät tähän, sekä käyttämäsi kielen ja lähetysajan. Käytämme tietoja vain, kun otamme sinuun yhteyttä kampanjan vapaaehtoistyöstä ja kun lisäämme sinut WhatsApp-ryhmään, jos olet valinnut sen.",
+   "Tallennamme sen, mitä täytät tähän, käyttämäsi kielen, lähetysajan ja lyhyitä muistiinpanoja siitä, mitä sovimme. Käytämme tietoja vain, kun otamme sinuun yhteyttä kampanjan vapaaehtoistyöstä ja kun lisäämme sinut WhatsApp-ryhmään, jos olet valinnut sen.",
    "Käsittely perustuu suostumukseesi. Voit perua sen milloin tahansa. Ota yhteyttä, niin poistamme tietosi.",
-   "Jos valitset WhatsApp-ryhmän, lisäämme sinut siihen numerollasi. Silloin muut ryhmässä näkevät nimesi ja numerosi, ja WhatsApp (Meta) käsittelee tietoja omien ehtojensa mukaan. Voit poistua ryhmästä milloin tahansa.",
+   "Jos valitset WhatsApp-ryhmän, lisäämme sinut siihen numerollasi tai lähetämme kutsun. Silloin muut ryhmässä näkevät nimesi ja numerosi, ja WhatsApp (Meta) käsittelee tietoja omien ehtojensa mukaan. Voit poistua ryhmästä milloin tahansa.",
    "Muuten tietosi näkevät vain Jakob ja ne kampanjatiimin jäsenet, jotka niitä tarvitsevat. Emme myy tietoja emmekä anna niitä eteenpäin.",
    "Vastaukset tallennetaan Googlen laskentataulukkoon. Google voi käsitellä tietoja EU:n ulkopuolella EU:n sääntöjen mukaisesti.",
-   "Poistamme kaikki lomakkeen vastaukset viimeistään 31.5.2027.",
+   "Poistamme kaiken viimeistään 31.5.2027.",
    "Sinulla on oikeus nähdä, korjata ja poistaa tietosi, rajoittaa niiden käyttöä ja saada ne tiedostona. Voit myös valittaa tietosuojavaltuutetulle, tietosuoja.fi."
   ],
   "send": "Lähetä",
@@ -254,12 +254,12 @@ export const T = {
   "privT": "How we handle your information",
   "priv": [
    "Jakob Laurila is responsible. Contact: {k}.",
-   "We only save what you fill in here, the language you used and when you sent it. We only use it to contact you about helping in the campaign, and to add you to the WhatsApp group if you ticked it.",
+   "We save what you fill in here, the language you used, when you sent it and short notes about what we agree on. We only use it to contact you about helping in the campaign, and to add you to the WhatsApp group if you ticked it.",
    "The legal basis is your consent. You can withdraw it at any time. Get in touch and we will delete your information.",
-   "If you tick the WhatsApp group, we add you to it with your number. Others in the group can then see your name and number, and WhatsApp (Meta) handles your data under its own terms. You can leave the group at any time.",
+   "If you tick the WhatsApp group, we add you to it with your number or send you an invitation. Others in the group can then see your name and number, and WhatsApp (Meta) handles your data under its own terms. You can leave the group at any time.",
    "Otherwise, only Jakob and the campaign team members who need your information can see it. We do not sell it or pass it on.",
    "Answers are stored with Google in a spreadsheet. Google may process data outside the EU under EU rules.",
-   "We delete all answers from the form by 31 May 2027 at the latest.",
+   "We delete everything by 31 May 2027 at the latest.",
    "You have the right to see, correct and delete your information, limit how it is used and get it as a file. You can also complain to the Data Protection Ombudsman, tietosuoja.fi."
   ],
   "send": "Send",
