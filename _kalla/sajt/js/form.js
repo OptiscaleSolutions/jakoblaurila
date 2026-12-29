@@ -80,5 +80,5 @@ async function submit(e) {
   try { // text/plain gör att webbläsaren skickar direkt utan förfrågan i förväg, vilket Apps Script kräver
     const av = new AbortController(); setTimeout(() => av.abort(), 30000);
     const r = await fetch(CONFIG.formUrl, { method: 'POST', signal: av.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }), j = await r.json(); if (!j.ok) throw new Error(j.fel || 'nej'); reset(); last = d; $('form').reset(); show('form', false); show('done', true); fin(); state(); hooks.changed(); $('p-form').scrollIntoView(); $('done').focus({ preventScroll: true }); hooks.sent();
-  } catch (err) { reset(); $('e-send').textContent = t().eSend; }
+  } catch (err) { reset(); $('e-send').textContent = t().eSend.replace('{k}', () => CONFIG.epost); }
 }

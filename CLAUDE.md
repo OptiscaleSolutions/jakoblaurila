@@ -13,10 +13,10 @@ Statisk sida på svenska, finska och engelska. GitHub Pages visar grenen `main`,
 - I provversionen väljer `js/lage.js`: starka enheter får 3D (`stage.js`), alla andra en färdigritad film av samma springtur (`js/film.js`, `sajt/film/`). Hackar 3D byter sidan själv till film. Prova med `?version=film` och `?version=3d`. Knappen `[data-byt]` längst ner byter för hand.
 - Mushjulet: `js/hjul.js`. Ett hack = nästa text på startsidan, långa steg på de andra sidorna. Styrplattor och telefoner lämnas i fred.
 - Sökmotorer: titlar (högst 60 tecken) och beskrivningar (120–155) i `UI` i `texts.js`, strukturerad data och sidkarta i `_kalla/sok.mjs`.
-- Formulärets mottagare är `_kalla/formularets-mottagare.gs` (Google Apps Script). Ändras formulärets fält måste den ändras också, och samtyckestexten har ett datum i `SAMTYCKE`.
+- Formulärets mottagare och CRM:et är ett enda Google Apps Script: källan är `_kalla/crm/kod.gs` (motorn) och `_kalla/crm/crm.html` (sidan). `node _kalla/crm/bygg.mjs` gör `_kalla/crm/kampanj-crm.gs`, som Jakob klistrar in på script.google.com. Testa med `node _kalla/crm/prov/t_kod.cjs` och titta på sidan med `node _kalla/crm/prov/prov.mjs`. Ändras formulärets fält måste `kod.gs` ändras också, och samtyckestexten har ett datum i `SAMTYCKE`. Allt raderas från `RADERA_EFTER`. Inga `//` i mallsträngar i `crm.html`: Google läser dem som kommentarer.
 - Varje liten scroll ska synas, också när man är framme vid en text. Ändra inte det i `film.js` (`kamera`, `glid`) eller `app.js` utan att gå igenom hela sidan i små steg.
 - Ändras 3D-scenerna eller skyltarnas text måste filmen ritas om: se `_kalla/film/LAS-MIG.md`.
 - På datorer ritas 3D via `bild.js` (egen yta + kantutjämning i sista steget), inte direkt på duken: den inbyggda kantutjämningen gav trasiga block i figuren på en del grafikkort. Telefoner ritar direkt på duken.
 - Antalet lampor i 3D-scenen ska vara konstant, annars kompileras alla material om och scrollen hackar.
-- Skapa `CNAME` först när domänen är köpt.
+- Sidan ligger på jakoblaurila.fi sedan 29.12.2026 (domänen köpt hos Zoner, `CNAME` i roten ska vara kvar). Provversionen: jakoblaurila.fi/prov/.
 - Projektet är offentligt: inga lösenord, telefonnummer eller privata uppgifter här.

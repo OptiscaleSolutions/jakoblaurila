@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prov: Kampanj-CRM</title>
+<style>html,body{margin:0;height:100%;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}pre{padding:16px;white-space:pre-wrap;font:14px/1.5 monospace}</style>
+<script src="fejk.js"></script>
+<script src="data.js"></script>
+<script>
+// Kör den riktiga kod.gs med låtsasversioner av Googles tjänster, och visar CRM:et i en ram precis som Google gör.
+// ?tom=1       inga personer                       ?idag=2027-01-10  bestämd dag (annars dagens datum)
+// ?fel=1       alla anrop ger fel från servern     ?langsam=1        2,5–4,5 s per anrop (annars 150–600 ms)
+// ?fel=nat     som när telefonen tappar nätet      ?snabb=1          nästan ingen väntan, för test
+// ?fel=ibland  vart tredje anrop misslyckas        ?byggd=1          den byggda kampanj-crm.gs i stället för kod.gs + crm.html
+// ?framling=1  som någon annan än Jakob            ?direkt=1         utan ram
+// ?vilande=hamta  det här anropet svarar aldrig (för att se sidan medan den laddar)
+// I konsolen och i Playwright: __fejk (hela låtsasvärlden: __fejk.rader('Personer'), __fejk.mejl), __anrop (alla anrop), __lage (ändra fel/langsam medan sidan är öppen)
+(async () => {
+  const q = new URLSearchParams(location.search), hamta = async u => { const s = await fetch(u); return s.ok ? s.text() : ''; };
+  const lage = window.__lage = { fel: q.get('fel') || '', langsam: q.has('langsam'), snabb: q.has('snabb'), vilande: q.get('vilande') || '' }, anrop = window.__anrop = [];
+  try {
+    let kod = await hamta(q.has('byggd') ? 'kampanj-crm.gs' : 'kod.gs');
+    if (!q.has('byggd')) { const html = await hamta('crm.html'); kod = kod.replace("const SIDA = '';", () => 'const SIDA = ' + JSON.stringify(html || '<p>crm.html finns inte än.</p>').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + ';'); }
+    const v = window.__fejk = skapaFejk({ idag: q.get('idag') || '' }).ladda(kod);
+    v.fn.installera();
+    const nu = v.klocka.riktig ? Date.now() : v.klocka.nu;
+    if (!q.has('tom')) fyll(v, nu);
+    if (!q.get('idag')) v.klocka.riktig = true;
+    if (q.has('framling')) v.val.agare = false;
+    v.fel.length = 0;
+    window.__kor = {
+      finns: n => !/_$/.test(n) && v.funktioner.includes(n),
+      anrop(namn, args, klar) {
+        const nr = anrop.push({ namn, args: JSON.parse(args), tid: Date.now() });
+        if (lage.vilande === namn) return;
+        const ms = lage.langsam ? 2500 + Math.random() * 2000 : lage.snabb ? 5 : 150 + Math.random() * 450;
+        setTimeout(() => {
+          if (lage.fel === 'nat') return klar('NetworkError: Connection failure due to HTTP 0');
+          if (lage.fel && (lage.fel !== 'ibland' || nr % 3 === 0)) return klar('Error: Något gick fel hos Google. Försök igen om en stund.');
+          let svar; try { svar = JSON.stringify(v.run(namn, ...JSON.parse(args))); } catch (e) { anrop[nr - 1].fel = e.message; return klar(e.name + ': ' + e.message); } // Google sätter felets typ först i meddelandet
+          klar(null, svar);
+        }, ms);
+      }
+    };
+    // Webbläsardelen: google.script.run
+    const klient = `<script>(function(){
+      var kor = window.__kor || parent.__kor;
+      function ok(x){ return x == null || /^(string|number|boolean)$/.test(typeof x) || (Array.isArray(x) ? x.every(ok) : typeof x === 'object' && !(x instanceof Date) && !(x instanceof Node) && Object.keys(x).every(function(k){ return ok(x[k]); })); }
+      function gor(h){ return new Proxy({}, { get: function(_, n){
+        if (n === 'withSuccessHandler') return function(f){ return gor(Object.assign({}, h, { bra: f })); };
+        if (n === 'withFailureHandler') return function(f){ return gor(Object.assign({}, h, { fel: f })); };
+        if (n === 'withUserObject') return function(o){ return gor(Object.assign({}, h, { obj: o })); };
+        if (typeof n !== 'string' || !kor.finns(n)) return undefined;
+        return function(){ var a = [].slice.call(arguments); if (!a.every(ok)) throw new TypeError('Failed due to illegal value in property: ' + n);
+          kor.anrop(n, JSON.stringify(a), function(fel, svar){
+            if (fel) { var e = new Error(fel); e.name = 'ScriptError'; if (h.fel) h.fel(e, h.obj); else console.error('Uncaught ' + fel); }
+            else if (h.bra) h.bra(JSON.parse(svar), h.obj); }); };
+      } }); }
+      window.google = { script: { run: gor({}), host: { origin: location.origin, close: function(){}, setHeight: function(){}, setWidth: function(){} },
+        history: { push: function(){}, replace: function(){}, setChangeHandler: function(){} }, url: { getLocation: function(f){ setTimeout(function(){ f({ hash: '', parameter: {}, parameters: {} }); }, 50); } } } };
+    })();<\/script>`;
+    const ut = v.fn.doGet({ parameter: {}, parameters: {} });
+    if (ut.typ === 'text') { document.body.innerHTML = '<pre></pre>'; document.querySelector('pre').textContent = ut.getContent(); window.__klar = true; return; }
+    let html = ut.getContent();
+    html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + klient) : /<!doctype[^>]*>/i.test(html) ? html.replace(/<!doctype[^>]*>/i, m => m + klient) : klient + html;
+    if (q.has('direkt')) { document.open(); document.write(html); document.close(); window.__klar = true; return; }
+    const ram = document.createElement('iframe');
+    ram.id = 'ram'; ram.title = ut.titel; document.title = ut.titel;
+    ram.setAttribute('sandbox', 'allow-downloads allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation'); // samma som hos Google
+    ram.setAttribute('allow', 'clipboard-write; clipboard-read');
+    ram.srcdoc = html; document.body.append(ram); window.__klar = true;
+  } catch (e) { document.body.innerHTML = '<pre></pre>'; document.querySelector('pre').textContent = 'Provsidan kraschade:\n' + e.stack; console.error(e); }
+})();
+</script>
+</html>
