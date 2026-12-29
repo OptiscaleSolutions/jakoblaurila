@@ -2,8 +2,8 @@
 import { T, K } from './formtexts.js';
 import { CONFIG } from './config.js';
 const $ = i => document.getElementById(i), on = i => $(i).checked, val = n => document.querySelector(`[name=${n}]:checked`)?.value || '', show = (i, v) => { $(i).hidden = !v; };
-const ROLES = ['red', 'flyer', 'skylt', 'mark', 'event', 'kor', 'bjud', 'ide', 'allt'], LITEN = { bjud: 'bjudS', mark: 'markS', kor: 'korS' };
-const ICON = { mark: '<path d="M3 15 13 6l10 9M6 13v14h14V13M27 15v12M23 7h7v8h-7z"/>', kor: '<path d="M5 24H3v-6l4-8h15l5 8h2v6h-3M20 24h-8M4 18h23"/><circle cx="8.5" cy="24" r="3"/><circle cx="23" cy="24" r="3"/>', flyer: '<path d="M7 4h13l5 5v19H7zM20 4v5h5M11 15h10M11 20h10"/>', skylt: '<path d="M4 5h24v13H4zM16 18v10M9 11.5h14"/>', event: '<path d="M5 11h17v9a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6zM22 13h2a3.5 3.5 0 0 1 0 7h-2M10 3v4M16 3v4"/>', bjud: '<path d="M3 7h26v18H3zM3 8l13 10L29 8"/>', ide: '<path d="M12 24c0-4-5-5-5-11a9 9 0 0 1 18 0c0 6-5 7-5 11zM13 28.5h6"/>', allt: '<path d="M4 14.5h5.5v13H4zM9.5 14.5 14.5 4c2.6 0 4.2 1.9 3.7 4.6l-.8 4.4h8.3a2.8 2.8 0 0 1 2.7 3.5l-2.2 8.7a3 3 0 0 1-2.9 2.3H9.5"/>' };
+const ROLES = ['red', 'flyer', 'skylt', 'event', 'kor', 'bjud', 'ide', 'allt'], LITEN = { bjud: 'bjudS', kor: 'korS' };
+const ICON = { kor: '<path d="M5 24H3v-6l4-8h15l5 8h2v6h-3M20 24h-8M4 18h23"/><circle cx="8.5" cy="24" r="3"/><circle cx="23" cy="24" r="3"/>', flyer: '<path d="M7 4h13l5 5v19H7zM20 4v5h5M11 15h10M11 20h10"/>', skylt: '<path d="M4 5h24v13H4zM16 18v10M9 11.5h14"/>', event: '<path d="M5 11h17v9a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6zM22 13h2a3.5 3.5 0 0 1 0 7h-2M10 3v4M16 3v4"/>', bjud: '<path d="M3 7h26v18H3zM3 8l13 10L29 8"/>', ide: '<path d="M12 24c0-4-5-5-5-11a9 9 0 0 1 18 0c0 6-5 7-5 11zM13 28.5h6"/>', allt: '<path d="M4 14.5h5.5v13H4zM9.5 14.5 14.5 4c2.6 0 4.2 1.9 3.7 4.6l-.8 4.4h8.3a2.8 2.8 0 0 1 2.7 3.5l-2.2 8.7a3 3 0 0 1-2.9 2.3H9.5"/>' };
 const svg = k => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICON[k]}</svg>`;
 let lang = 'sv', clip = false, last = null, hooks = {};
 const t = () => T[lang], k = () => K[lang];
