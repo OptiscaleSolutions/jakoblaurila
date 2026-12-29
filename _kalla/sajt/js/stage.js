@@ -74,7 +74,7 @@ export class Stage {
   async load(progress) {
     const K = [[JAKKE, 262], [PEOPLE, 126], [DRONES, 25], [GLYPHS, 27]], tot = K.reduce((a, b) => a + b[1], 0), got = {};
     const J = ([u]) => hamta(u, n => { got[u] = n / 1024; progress(Math.min(1, Object.values(got).reduce((a, b) => a + b, 0) / tot)); }), img = u => loadImg(BASE + u).catch(() => null);
-    const [data, a, b, foto] = await Promise.all([Promise.all(K.map(J)), img('img/logo-vit.svg'), img('img/sfp-vit.svg'), img(`img/jakob-laurila-pedersore-kommunalhus-${this.low ? 600 : 900}.webp`), document.fonts.load('800 condensed 40px "Open Sans"').catch(() => {}), document.fonts.load('400 40px "Abril Fatface"').catch(() => {})]);
+    const [data, a, b, foto] = await Promise.all([Promise.all(K.map(J)), img('img/logo-vit.svg'), img('img/sfp-vit.svg'), img(`img/jakob-laurila-pedersore-${this.low ? 1000 : 1500}.webp`), document.fonts.load('800 condensed 40px "Open Sans"').catch(() => {}), document.fonts.load('400 40px "Abril Fatface"').catch(() => {})]);
     const [jd, ppl, dr, gl] = data; setGlyphs(gl); this.data = { drones: dr, people: ppl }; Object.assign(SCN.tex, { logo: a, sfp: b, foto }); await paus();
     packaUpp(jd); await paus(); this.j = new Jakke(jd, { shells: this.low ? 7 : 12 }); this.j.root.traverse(o => o.layers.enable(1)); [this.hemi, this.sun, this.rim, this.lamp].forEach(l => l.layers.enable(1)); this.scene.add(this.j.root); this.r.compile(this.j.root, this.cam, this.scene); this.loaded = true;
   }

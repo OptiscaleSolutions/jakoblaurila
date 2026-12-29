@@ -14,7 +14,7 @@
 //
 // Du får gärna skriva i kalkylarket för hand, flytta kolumner och lägga till egna. Ändra bara inte rubrikernas namn.
 
-const VERSION = '2026-12-29';
+const VERSION = '2026-12-29b';
 const RADERA_EFTER = '2027-05-24'; // från och med den dagen tas inga nya svar emot, och allt raderas på natten. En vecka före löftet på hemsidan (31.5.2027), så att du hinner slänga kalkylarket
 // Byt datum och version när samtyckestexten på hemsidan ändras, så att du kan visa vad folk har sagt ja till.
 const SAMTYCKE = 'Ja, text 29.12.2026 (version 3, med WhatsApp-gruppen och anteckningar)';
@@ -1085,7 +1085,7 @@ hamta();
 
 const ZON = 'Europe/Helsinki';
 const ARKNAMN = 'Kampanj-CRM (privat)';
-const MAX = { minut: 60, dag: 1000, mejl: 30 };
+const MAX = { minut: 60, dag: 1000, mejl: 90 };
 
 const STATUS = ['Ny', 'Kontaktad', 'Aktiv', 'Vilande', 'Nej tack'];
 const STEG = ['Ny', 'Kontaktad', 'Vilande', 'Aktiv', 'Nej tack']; // när två rader slås ihop gäller den som står längst till höger
@@ -1278,11 +1278,11 @@ function taEmot_(kropp) {
     PropertiesService.getScriptProperties().setProperty('DAGENS', JSON.stringify(antal));
   });
   if (!mejla) return;
-  try { // mejlet säger bara vad du ska göra, inte vem det gäller
-    mejla_(video ? 'Någon vill klippa eller redigera videor' : whatsapp ? 'Ny person till WhatsApp-gruppen' : 'Någon vill hjälpa till i kampanjen',
-      'Någon har fyllt i formuläret på hemsidan.\n'
-      + (whatsapp ? 'Personen vill vara med i WhatsApp-gruppen.\n' : '')
-      + (video ? 'Personen vill klippa eller redigera videor. Kom överens om en tid att prata.\n' : '')
+  try { // namnet står först i ämnesraden, så att det syns i notisen på telefonen. Nummer och e-post står bara i CRM:et
+    const vill = [whatsapp && 'vara med i WhatsApp-gruppen', video && 'redigera videor'].filter(Boolean);
+    mejla_(namn + ' vill ' + (vill.length ? vill.join(' och ') : 'hjälpa till i kampanjen'),
+      namn + ' har fyllt i formuläret på hemsidan.\n'
+      + (video ? 'Kom överens om en tid att prata om redigeringen.\n' : '')
       + (sista ? 'Det här är dagens sista mejl. Kommer det fler svar i dag ser du dem i CRM:et.\n' : ''), ark);
   } catch (err) { console.error(err); } // svaret är redan sparat
 }
@@ -1472,6 +1472,7 @@ function raderaNarValetArOver() {
   p.setProperty('RADERAT', idag_());
   MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Uppgifterna om kampanjhjälparna är raderade',
     'Valet är över och alla flikar i kalkylarket är tömda. Släng också hela kalkylarket och töm papperskorgen, för gamla versioner kan finnas kvar i det:\n' + ark.getUrl()
+    + '\n\nMejlen om nya anmälningar har namn i sig. Sök på "fyllt i formuläret på hemsidan" i din Gmail, radera dem och töm papperskorgen.'
     + '\n\nHar du sparat kontakter i telefonen som börjar med Kampanj ska de också bort.');
 }
 
@@ -1824,7 +1825,7 @@ function fel_(text) { const e = new Error(text); e.visa = true; return e; }
 
 function mejla_(amne, text, ark) {
   const crm = PropertiesService.getScriptProperties().getProperty('CRM');
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), amne, text + '\n' + (crm ? 'CRM:et: ' + crm + '\n' : '') + 'Kalkylarket: ' + ark.getUrl());
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), amne, text + '\n' + (crm ? 'CRM:et: ' + crm + '\n' : '') + 'Kalkylarket: ' + ark.getUrl(), { name: 'Kampanj-CRM' });
 }
 
 // Säger till när något är fel, högst en gång på sex timmar.

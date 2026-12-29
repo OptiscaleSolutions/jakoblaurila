@@ -104,12 +104,12 @@ function alla() {
   test('inga svar tas emot när uppgifterna ska vara raderade', () => { const v = installerad({ idag: '2027-05-24' }); const s = v.post(hel); assert.equal(s.ok, false); assert.equal(v.rader('Personer').length, 0); const w = installerad({ idag: '2027-05-23' }); assert.equal(w.post(hel).ok, true); });
 
   // ---------- mejl ----------
-  test('mejlen har inga personuppgifter och länkar till CRM:et när det är öppnat', () => {
-    const v = installerad(); v.post({ ...hel, ort: 'Vörå', roller: ['klipp', 'ide'], ide: 'Hemligidé' }); let m = v.mejl[0]; assert.equal(m.till, 'agaren@example.com'); for (const x of ['Test Person', 'Test', '4567', 'test@', 'Vörå', 'Hemligidé']) assert(!(m.amne + m.text).includes(x), x); assert.match(m.text, /ark1\/edit/); assert(!/CRM:et: /.test(m.text)); assert.match(m.amne, /redigera/);
+  test('mejlen har namnet i ämnet, inga andra personuppgifter, och länkar till CRM:et när det är öppnat', () => {
+    const v = installerad(); v.post({ ...hel, ort: 'Vörå', roller: ['klipp', 'ide'], ide: 'Hemligidé' }); let m = v.mejl[0]; assert.equal(m.till, 'agaren@example.com'); assert.equal(m.amne.indexOf('Test Person vill '), 0); for (const x of ['4567', 'test@', 'Vörå', 'Hemligidé']) assert(!(m.amne + m.text).includes(x), x); assert.match(m.text, /ark1\/edit/); assert(!/CRM:et: /.test(m.text)); assert.match(m.amne, /redigera/);
     v.fn.doGet({}); v.post(hel); m = v.mejl[1]; assert.match(m.text, /CRM:et: https:\/\/script\.google\.com\/macros\/s\/PRIVAT\/exec/); assert.match(m.amne, /WhatsApp/); v.post({ ...hel, whatsapp: false }); assert(!/WhatsApp/.test(v.mejl[2].amne + v.mejl[2].text));
   });
   test('en /dev-länk sparas inte', () => { const v = installerad({ url: 'https://script.google.com/macros/s/X/dev' }); v.fn.doGet({}); assert.equal(v.egenskaper.CRM, undefined); });
-  test('högst 30 mejl om dagen, det sista säger det', () => { const v = installerad(); for (let i = 0; i < 40; i++) { v.post({ ...hel, namn: 'P' + i }); v.vanta(10); } assert.equal(v.mejl.length, 30); assert.match(v.mejl[29].text, /dagens sista mejl/); assert(!/sista/.test(v.mejl[28].text)); assert.equal(v.rader('Personer').length, 40); v.stall('2027-01-11'); v.post(hel); assert.equal(v.mejl.length, 31); });
+  test('högst 90 mejl om dagen, det sista säger det', () => { const v = installerad(); for (let i = 0; i < 100; i++) { v.post({ ...hel, namn: 'P' + i }); v.vanta(10); } assert.equal(v.mejl.length, 90); assert.match(v.mejl[89].text, /dagens sista mejl/); assert(!/sista/.test(v.mejl[88].text)); assert.equal(v.rader('Personer').length, 100); v.stall('2027-01-11'); v.post(hel); assert.equal(v.mejl.length, 91); });
   test('mejlfel stoppar inte svaret', () => { const v = installerad(); v.mejlTrasigt = true; lika(v.post(hel), { ok: true }); assert.equal(v.rader('Personer').length, 1); });
   test("'nej' och 'dagligen' ger inga direkta mejl", () => { for (const m of ['nej', 'dagligen']) { const v = installerad(); v.run('sparaInstallningar', { mejl: m }); v.post(hel); assert.equal(v.mejl.length, 0); } });
   test('dagligt mejl: bara om det finns något att göra, en gång per dag, bara antal', () => {
