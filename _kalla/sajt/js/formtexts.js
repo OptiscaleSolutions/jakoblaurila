@@ -114,7 +114,7 @@ export const T = {
   "s2": "Finska",
   "s3": "Engelska",
   "ovr": "Något annat Jakob borde veta?",
-  "fri": "Allt är frivilligt och utan ersättning, utom redigering, som är betald. Vill du hjälpa till genom ditt företag, eller ge varor eller tjänster? Skriv det längst ner, så att vi kan redovisa det rätt."
+  "fri": "Vill du hjälpa till genom ditt företag, eller ge varor eller tjänster? Skriv det längst ner."
  },
  "fi": {
   "waT": "Olla mukana Jakobin tukiryhmässä WhatsAppissa",
@@ -230,7 +230,7 @@ export const T = {
   "s2": "Suomea",
   "s3": "Englantia",
   "ovr": "Onko jotain muuta, mitä Jakobin olisi hyvä tietää?",
-  "fri": "Kaikki on vapaaehtoista ja palkatonta, paitsi editointi, josta maksetaan. Haluatko auttaa yrityksesi kautta tai antaa tavaraa tai palveluja? Kirjoita se loppuun, niin voimme ilmoittaa sen oikein."
+  "fri": "Haluatko auttaa yrityksesi kautta tai antaa tavaraa tai palveluja? Kirjoita se loppuun."
  },
  "en": {
   "waT": "Join Jakob’s supporters’ group on WhatsApp",
@@ -346,7 +346,7 @@ export const T = {
   "s2": "Finnish",
   "s3": "English",
   "ovr": "Anything else Jakob should know?",
-  "fri": "Everything is voluntary and unpaid, except editing, which is paid. Do you want to help through your company, or give goods or services? Write it at the end so that we can report it correctly."
+  "fri": "Do you want to help through your company, or give goods or services? Write it at the end."
  }
 };
 // Extra texter för clipper-länken (#klipp).
