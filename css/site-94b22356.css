@@ -104,7 +104,7 @@ nav .cta{background:var(--amber);color:var(--navy);font-weight:800;margin:0 6px;
 /* formuläret */
 /* luft så att det första valet hamnar under sidhuvudet när man hoppar till formuläret */
 @media(min-width:900px){#p-form{padding-top:calc(88px + 2.6vw)}}@media(max-width:899px){.flat #p-form{padding-top:92px}}
-/* WhatsApp-gruppen: det självklara första valet, i hela spaltens bredd */
+/* WhatsApp-gruppen: det självklara första valet under "Jag vill …", i hela spaltens bredd */
 .wa{display:grid;grid-template-columns:76px minmax(0,1fr) 42px;grid-template-areas:"i b r" "i t r" "i s r";gap:0 22px;align-items:center;padding:20px 24px 22px;background:#25D366;color:var(--navy);border-radius:14px;cursor:pointer;box-shadow:inset 0 0 0 0 var(--navy),0 10px 22px -12px #0F1A3380;transition:transform .16s,box-shadow .16s}
 .wa:hover{transform:translateY(-2px)}
 .wa svg{grid-area:i;width:76px;height:auto;fill:var(--navy)}
@@ -118,7 +118,7 @@ nav .cta{background:var(--amber);color:var(--navy);font-weight:800;margin:0 6px;
 .wa input:checked::before{transform:rotate(42deg)}
 .wa:has(:checked){box-shadow:inset 0 0 0 5px var(--navy),0 10px 22px -12px #0F1A3380}
 .wa:has(:focus-visible){outline:3px solid var(--navy);outline-offset:4px}@supports selector(:has(*)){.wa input:focus-visible{outline:0}}
-.txt>.wa+fieldset{margin-top:2em}.txt>legend+.hint{margin-top:-.35em}
+.txt>.wa{margin:.75em 0 10px}.txt>legend+.hint{margin-top:-.35em}
 input[aria-invalid=true]:not([type=checkbox]){border-color:#A81C16}
 #e-guard,#e-cons{margin:-9px 0 20px 41px!important}
 /* de fyra vanliga fälten, två och två på dator */
@@ -174,3 +174,5 @@ header :focus-visible,footer :focus-visible{outline-color:var(--amber)!important
 /* sidfotens länkar är lättare att träffa med fingret */
 @media(pointer:coarse){.fc p:nth-child(2) a,.sidor a{display:inline-block;padding:8px 0}.fc p:nth-child(2),.sidor{gap:0 24px}}
 @media(max-width:340px) and (max-height:600px){.beats,.s[data-side=right] .beats{bottom:86px}.hero .beats{bottom:104px}}
+/* udda antal rutor: den sista fyller raden */
+@media(min-width:381px){.tiles:not(:has(>[hidden]))>.tile:last-child:nth-child(odd){grid-column:1/-1}}
