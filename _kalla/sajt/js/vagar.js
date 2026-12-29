@@ -1,6 +1,6 @@
 // Sidornas adresser. På jakoblaurila.fi har varje sida en egen adress på varje språk, till exempel /rosta/ och /fi/aanesta/.
 export const PAGES = ['start', 'hjartefragor', 'om-mig', 'rosta', 'hang-med'];
-export const ALIAS = { formular: ['hang-med', 'form'], klipp: ['hang-med', 'form'] }; // kortlänkar rakt till formuläret
+export const ALIAS = { formular: ['hang-med', 'form'], klipp: ['hang-med', null] }; // kortlänkar rakt till formuläret
 export const SLUG = {
   sv: { start: '', hjartefragor: 'hjartefragor', 'om-mig': 'om-mig', rosta: 'rosta', 'hang-med': 'hang-med', formular: 'formular', klipp: 'klipp' },
   fi: { start: '', hjartefragor: 'tavoitteet', 'om-mig': 'minusta', rosta: 'aanesta', 'hang-med': 'mukaan', formular: 'lomake', klipp: 'klipit' },
