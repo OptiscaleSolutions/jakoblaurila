@@ -5,8 +5,8 @@
 // 1. Skapa ett nytt projekt på script.google.com, ta bort det som står där, klistra in hela filen kampanj-crm.gs och spara.
 // 2. Välj funktionen "installera" uppe i listan, tryck på Kör och godkänn. Loggen berättar vad du gör sedan.
 // 3. Implementera två gånger (Implementera > Ny implementering > Webbapp, Kör som: Jag):
-//    - Formuläret: Åtkomst "Alla" (inte "Alla med Google-konto"). Den länken ska in på hemsidan.
-//    - CRM:et: Åtkomst "Endast jag". Den länken öppnar du själv.
+//    - Formuläret: Åtkomst "Alla" (inte "Alla som har ett Google-konto"). Den länken ska in på hemsidan.
+//    - CRM:et: Åtkomst "Bara jag". Den länken öppnar du själv.
 //    Prova formulärets länk i en privat flik, där du inte är inloggad. Där ska det bara stå "Mottagaren fungerar."
 // 4. Ny version av filen? Byt ut all kod, spara och kör "installera" en gång till. Gå sedan till Implementera > Hantera
 //    implementeringar, tryck på pennan, välj Ny version och Implementera. Gör det för båda. Då ändras inte länkarna.
@@ -1188,7 +1188,7 @@ function installera() {
     agare_() ? '' : 'Obs! Google berättar inte för skriptet vem du är, och då går CRM:et inte att öppna. Kör installera en gång till och godkänn allt.', '',
     'Första gången: gör två implementeringar (Implementera > Ny implementering > Webbapp, Kör som: Jag).',
     '1. Formuläret. Åtkomst: Alla. Den länken ska in på hemsidan. Prova den i en privat flik: där ska det bara stå "Mottagaren fungerar."',
-    '2. CRM:et. Åtkomst: Endast jag. Den länken öppnar du själv, till exempel från hemskärmen på telefonen.', '',
+    '2. CRM:et. Åtkomst: Bara jag. Den länken öppnar du själv, till exempel från hemskärmen på telefonen.', '',
     'Har du redan länkarna? Välj Implementera > Hantera implementeringar, pennan, Ny version och Implementera. Gör det för båda.'
   ].filter((r, i, alla) => r || (i && alla[i - 1])).join('\n'));
 }

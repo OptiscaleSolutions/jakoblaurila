@@ -28,7 +28,7 @@ function alla() {
     lika([...p.valid[1][2].lista], ['Ny', 'Kontaktad', 'Aktiv', 'Vilande', 'Nej tack']); lika([...p.valid[998][3].lista], ['Vill vara med', 'Inbjuden', 'Med i gruppen']); assert.equal(p.valid[1][2].tillat, true);
     assert.equal(p.format[500][5], '@'); assert.equal(p.format[500][21], '@'); assert.equal(p.format[500][1], 'd.m.yyyy hh:mm'); assert.equal(p.regler.length, 2); assert.equal(p.regler[0].whenTextEqualTo[0], 'Ny');
     lika(v.klockor.map(t => [t.namn, t.a.atHour[0], t.a.inTimezone[0], t.a.everyDays[0]]).sort(), [['dagligtMejl', 17, 'Europe/Helsinki', 1], ['raderaNarValetArOver', 4, 'Europe/Helsinki', 1]]);
-    const l = v.logg.join('\n'); assert.match(l, /spreadsheets\/d\/ark1\/edit/); assert.match(l, /Åtkomst: Alla/); assert.match(l, /Åtkomst: Endast jag/); assert.match(l, /Ny version/); assert(!/Provet av/.test(l), l); assert.equal(v.fel.length, 0); assert.equal(v.mejl.length, 0);
+    const l = v.logg.join('\n'); assert.match(l, /spreadsheets\/d\/ark1\/edit/); assert.match(l, /Åtkomst: Alla/); assert.match(l, /Åtkomst: Bara jag/); assert.match(l, /Ny version/); assert(!/Provet av/.test(l), l); assert.equal(v.fel.length, 0); assert.equal(v.mejl.length, 0);
   });
   test('installera många gånger ändrar inget', () => {
     const v = installerad(); v.post(hel); const id = personer(v)[0].id; v.run('anteckna', id, 'x'); const fore = kompakt(v), f = JSON.stringify(v.flik('Personer')._.format);
