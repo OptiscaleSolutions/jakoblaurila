@@ -1,10 +1,11 @@
 /* Jakob Laurila, kampanjsida 2027. Färger och typsnitt enligt det grafiska paketet, plus solgult som komplementfärg. */
 @font-face{font-family:"Open Sans";src:url(../fonts/open-sans.woff2) format("woff2");font-weight:300 800;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:"Abril Fatface";src:url(../fonts/abril-fatface.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"OS reserv";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:82%;ascent-override:130%;descent-override:36%}
 :root{--navy:#0F1A33;--blue:#007AC9;--clear:#00ADEF;--light:#94CAED;--pale:#C7DFF4;--amber:#FFB81C;--fg:var(--navy);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}p,li,dd,figcaption,summary{text-wrap:pretty}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--navy);scrollbar-color:var(--blue) var(--navy)}
-body{position:relative;margin:0;color:var(--navy);font:500 clamp(18px,1.15vw + 4px,21px)/1.45 "Open Sans","Arial Narrow",Arial,sans-serif;font-stretch:78%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{position:relative;margin:0;color:var(--navy);font:500 clamp(18px,1.15vw + 4px,21px)/1.45 "Open Sans","OS reserv",Arial,sans-serif;font-stretch:78%;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}ul,ol{list-style:none}img{max-width:100%;height:auto;display:block}
 h1,h2{font:400 clamp(36px,4.7vw,72px)/1.03 "Abril Fatface",Georgia,serif;text-wrap:balance;overflow-wrap:break-word}
 h3{font-weight:800;font-stretch:75%;font-size:clamp(25px,2vw,32px);line-height:1.12}
@@ -44,12 +45,12 @@ nav .cta{background:var(--amber);color:var(--navy);font-weight:800;margin:0 6px;
 
 /* ---- knappar */
 .btns{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin-top:1.3em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border:0;border-radius:8px;background:var(--amber);color:var(--navy);font:800 21px/1.1 "Open Sans","Arial Narrow",sans-serif;font-stretch:75%;text-decoration:none;cursor:pointer;transition:transform .16s,background .16s;text-align:center}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border:0;border-radius:8px;background:var(--amber);color:var(--navy);font:800 21px/1.1 "Open Sans","OS reserv",sans-serif;font-stretch:75%;text-decoration:none;cursor:pointer;transition:transform .16s,background .16s;text-align:center}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
 .btn.navy{background:var(--navy);color:#fff}.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2.5px #fff}.btn.line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2.5px currentColor}
 
 /* ================= startsidans väg ================= */
 .s{height:calc((1 + var(--n) * .92) * 100vh);height:calc((1 + var(--n) * .92) * 100svh)}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
-[data-scene=affisch]{--bg:linear-gradient(#0B84D3 72%,var(--navy) 72.1%)}[data-scene=pedersore]{--bg:var(--pale)}[data-scene=mynt]{--bg:var(--blue)}[data-scene=byra]{--bg:#EEF5FC}[data-scene=forsvar]{--bg:linear-gradient(#0A1226,#1A3B74 74%,#0C1730 74.1%)}[data-scene=ai]{--bg:var(--clear)}[data-scene=folk]{--bg:var(--amber)}[data-scene=rosta]{--bg:var(--light)}[data-scene=riksdag]{--bg:linear-gradient(#8CC8F0,#CFE6F7 62%,#F3E7DD 62.1%)}
+[data-scene=affisch]{--bg:linear-gradient(#0B84D3 38%,var(--navy) 38.1%)}[data-scene=pedersore]{--bg:var(--pale)}[data-scene=mynt]{--bg:var(--blue)}[data-scene=byra]{--bg:#EEF5FC}[data-scene=forsvar]{--bg:linear-gradient(#0A1226,#1A3B74 74%,#0C1730 74.1%)}[data-scene=ai]{--bg:var(--clear)}[data-scene=folk]{--bg:var(--amber)}[data-scene=rosta]{--bg:var(--light)}[data-scene=riksdag]{--bg:linear-gradient(#8CC8F0,#CFE6F7 62%,#F3E7DD 62.1%)}
 .live .s::before{opacity:0}
 .beats{position:absolute;display:grid;align-items:center;top:0;bottom:0;left:max(20px,5.4vw);width:min(39vw,640px)}.s[data-side=right] .beats{left:auto;right:max(20px,5.4vw)}
 .beat{grid-area:1/1;transform-origin:50% 0;transition:opacity .28s,transform .5s cubic-bezier(.2,.9,.25,1.1);opacity:0;transform:perspective(1100px) rotateX(-62deg) translateY(34px);pointer-events:none}.beat.up{transform:perspective(1100px) rotateX(58deg) translateY(-34px);transform-origin:50% 100%}.beat.on{opacity:1;transform:none;pointer-events:auto}
@@ -57,7 +58,7 @@ nav .cta{background:var(--amber);color:var(--navy);font-weight:800;margin:0 6px;
 .film .s{height:calc(var(--h,1.8) * 100vh);height:calc(var(--h,1.8) * 100svh)}.film .pin{position:fixed;left:0;right:0;top:0;pointer-events:none}.film .last .pin,#film{transform:translateY(var(--lyft,0))}
 .film .beat{transition:none;transform:none;opacity:0}.film .beat.on{pointer-events:auto}.film:not(.live) .beat.on{opacity:1}
 .s h2,.s h1{font-size:clamp(30px,min(4.5vw,8.6svh),70px)}.s h1{font-size:clamp(42px,min(6vw,12svh),98px);line-height:.98}.s .beat p{font-size:clamp(17px,min(1.52vw,3.2svh),23px);line-height:1.42;margin-top:.85em;max-width:34em}.s h2.q{font-size:clamp(28px,min(3.5vw,7svh),54px);line-height:1.1}
-.s .kick{font-weight:800;font-stretch:75%;font-size:clamp(18px,min(1.6vw,3.4svh),25px)!important;margin:0 0 .5em!important}.kick{display:block}.s h1 .kick{font-family:"Open Sans","Arial Narrow",Arial,sans-serif;line-height:1.3}.sfp{width:clamp(130px,12vw,190px);margin-top:clamp(20px,3.6svh,40px)}
+.s .kick{font-weight:800;font-stretch:75%;font-size:clamp(18px,min(1.6vw,3.4svh),25px)!important;margin:0 0 .5em!important}.kick{display:block}.s h1 .kick{font-family:"Open Sans","OS reserv",Arial,sans-serif;line-height:1.3}.sfp{width:clamp(130px,12vw,190px);margin-top:clamp(20px,3.6svh,40px)}
 /* "Scrolla, så springer vi": mitt på skärmens nederkant, strax ovanför vägen. Laddningstexten syns på samma ställe */
 .cue{position:absolute;left:50%;translate:-50% 0;bottom:calc(31px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:11px;width:max-content;max-width:94vw;padding:5px 15px 6px;background:var(--navy);color:#fff;border-radius:7px;font-weight:700;font-size:18px;line-height:1.3;white-space:nowrap;pointer-events:none;transition:opacity .3s;animation:cue 2.4s infinite ease-in-out}
 .cue::after{content:"";width:10px;height:10px;margin-top:-5px;border:solid var(--amber);border-width:0 3px 3px 0;transform:rotate(45deg)}
@@ -178,3 +179,23 @@ header :focus-visible,footer :focus-visible{outline-color:var(--amber)!important
 @media(max-width:340px) and (max-height:600px){.beats,.s[data-side=right] .beats{bottom:86px}.hero .beats{bottom:104px}}
 /* udda antal rutor: den sista fyller raden */
 @media(min-width:381px){.tiles:not(:has(>[hidden]))>.tile:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* språken syns i sidhuvudet också på telefon: de två man inte redan läser */
+.mob{display:none}@media(max-width:899px){.mob{display:flex;align-items:center;gap:0;margin-left:auto;height:68px;padding-left:8px;background:var(--navy);margin-top:env(safe-area-inset-top)}.mob a{display:flex;align-items:center;justify-content:center;min-width:42px;min-height:48px;color:#fff;font-weight:700;font-stretch:75%;font-size:18px;text-decoration:none}.mob a[aria-current],.menu .mob a{display:none}}
+/* affischen medan 3D laddas, på samma plats som i 3D */
+.plansch{position:absolute;overflow:hidden;aspect-ratio:235/330;height:63svh;left:73.8%;top:13.6svh;translate:-50% 0;border:6px solid #fff;background:#141F3F;container-type:inline-size;transition:opacity .5s .25s;z-index:-1}.plansch::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,var(--light) 40cqw,transparent calc(40cqw + 1px))}.plansch>img{position:absolute;left:3%;top:10.5%;width:94%;max-width:none}.plansch i{position:absolute;inset:77% 0 0;background:#0B84D3;border-top:3px solid var(--light)}.plansch i img{position:absolute;left:6%;top:14%;width:56%}
+.live .plansch{opacity:0;visibility:hidden;transition:opacity .5s .25s,visibility 0s .8s}.flat .plansch,.film .plansch,html:not(.js) .plansch{display:none}
+@media(max-aspect-ratio:102/100){[data-scene=affisch]{--bg:linear-gradient(#0B84D3 13%,var(--navy) 13.1%)}.plansch{height:36.4svh;left:50.6%;top:6.4svh}}
+/* utan 3D: inga hårda färgkanter genom texten, och samma vänsterkant överallt */
+.flat [data-scene=affisch]{--bg:var(--navy)}.flat [data-scene=forsvar]{--bg:linear-gradient(#0A1226,#16305F)}.flat [data-scene=riksdag]{--bg:#CFE6F7}
+@media(min-width:900px){.flat .row,.flat .row.r,.flat .row.pic{max-width:1180px}}
+/* vit ram syns bättre än gul på blått */
+.sec[style*="--blue"] :focus-visible,.live [data-scene=mynt] :focus-visible{outline-color:#fff}
+#bothrow .bricka{display:inline-block;margin:0 9px 2px 0;font-size:15px;padding:1px 8px 2px}
+/* koden kan man inte skanna med samma telefon: rubriken och knappen först */
+@media(max-width:899px){.pay .qr{order:2}}
+/* höga telefoner: texten lite längre ner, så att scenen får mer plats */
+@media(max-aspect-ratio:102/100) and (min-height:740px){.s:not(.hero):not([data-scene=rosta]) .beats{height:39svh}}
+html:not(.js) .beats,html:not(.js) .s[data-side=right] .beats{height:auto;display:grid;gap:36px}html:not(.js) #vag,html:not(.js) .cue{display:none!important}
+/* på telefon är sidhuvudet en hel rad */
+@media(max-width:899px){header{background:var(--navy)}}

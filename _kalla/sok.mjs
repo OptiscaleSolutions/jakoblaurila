@@ -9,19 +9,19 @@ const NAMN = {
     parti: 'Svenska folkpartiet i Finland',
     roll: 'Riksdagskandidat för SFP i Vasa valkrets',
     med: ['Kommunfullmäktige i Pedersöre', 'Österbottens välfärdsområdes ungdomsfullmäktige'],
-    delning: 'En tecknad Jakob Laurila springer ut ur en valaffisch. Texten lyder: Häng med till riksdagen, riksdagsvalet 18 april 2027, Vasa valkrets, SFP.'
+    delning: 'Jakob Laurila på en valaffisch, med en tecknad Jakob bredvid. Texten lyder: Häng med till riksdagen, riksdagsvalet 18 april 2027, Vasa valkrets, SFP.'
   },
   fi: {
     parti: 'Suomen ruotsalainen kansanpuolue',
     roll: 'RKP:n eduskuntavaaliehdokas Vaasan vaalipiirissä',
     med: ['Pedersören kunnanvaltuusto', 'Pohjanmaan hyvinvointialueen nuorisovaltuusto'],
-    delning: 'Piirretty Jakob Laurila juoksee ulos vaalijulisteesta. Ruotsinkielinen teksti: Lähde mukaan eduskuntaan, eduskuntavaalit 18. huhtikuuta 2027, Vaasan vaalipiiri, RKP.'
+    delning: 'Jakob Laurila vaalijulisteessa, ja piirretty Jakob seisoo vieressä. Teksti: Lähde mukaan eduskuntaan, eduskuntavaalit 18. huhtikuuta 2027, Vaasan vaalipiiri, RKP.'
   },
   en: {
     parti: 'Swedish People’s Party of Finland',
     roll: 'SFP candidate for the Finnish Parliament in the Vaasa electoral district',
     med: ['Pedersöre Municipal Council', 'Youth Council of the Wellbeing Services County of Ostrobothnia'],
-    delning: 'A cartoon Jakob Laurila runs out of an election poster. The Swedish text invites you to join the run to Parliament: election 18 April 2027, Vaasa district, SFP.'
+    delning: 'Jakob Laurila on an election poster, with a cartoon Jakob beside it. Text: parliamentary election 18 April 2027, Vaasa district, SFP.'
   }
 };
 const PROFILER = ['https://val.sfp.fi/kandidater/jakob-laurila/', 'https://www.instagram.com/jakoblaurila', 'https://www.tiktok.com/@jakoblaurila'];
@@ -34,7 +34,7 @@ export const delningsbild = l => NAMN[l].delning;
 
 // p: sidan, l: språket, A: adressen till domänen, S: sidans texter, U: titlar och beskrivningar, datum: när innehållet senast ändrades
 export function graf({ p, l, A, S, U, stig, CONFIG, LANGS, datum }) {
-  const N = NAMN[l], url = A + stig(p, l), om = p === 'om-mig', jakob = { '@id': A + '#jakob' };
+  const N = NAMN[l], dela = `img/dela${l === 'sv' ? '' : '-' + l}.jpg`, url = A + stig(p, l), om = p === 'om-mig', jakob = { '@id': A + '#jakob' };
   const person = {
     '@type': 'Person', ...jakob, name: 'Jakob Laurila', alternateName: 'jakoblaurila', givenName: 'Jakob', familyName: 'Laurila',
     url: A, jobTitle: N.roll, description: om ? U.desc[p] : S['ft.who'],
@@ -50,7 +50,7 @@ export function graf({ p, l, A, S, U, stig, CONFIG, LANGS, datum }) {
     '@type': om ? 'ProfilePage' : 'WebPage', '@id': url + '#sida', url, name: U.title[p], description: U.desc[p], inLanguage: l, ...(om && { dateCreated: SKAPAD }), dateModified: datum,
     isPartOf: { '@id': A + '#webbplats' },
     ...(om ? { mainEntity: person } : { about: jakob }),
-    primaryImageOfPage: om ? { '@id': A + '#foto' } : { '@type': 'ImageObject', url: A + 'img/dela.jpg', contentUrl: A + 'img/dela.jpg', width: 1200, height: 630, caption: N.delning },
+    primaryImageOfPage: om ? { '@id': A + '#foto' } : { '@type': 'ImageObject', url: A + dela, contentUrl: A + dela, width: 1200, height: 630, caption: N.delning },
     ...(p !== 'start' && { breadcrumb: { '@id': url + '#vag' } })
   };
   const ut = [{ '@type': 'WebSite', '@id': A + '#webbplats', url: A, name: 'Jakob Laurila', alternateName: 'jakoblaurila.fi', inLanguage: LANGS, publisher: jakob }, sida];

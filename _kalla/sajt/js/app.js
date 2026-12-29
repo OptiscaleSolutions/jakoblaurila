@@ -22,6 +22,7 @@ function texts(r) {
   $$('[data-ta]', r).forEach(e => { const k = e.dataset.ta, v = k === 'menu' ? UI[lang].menu : tx(k); if (e.tagName === 'IMG') e.alt = v; else e.setAttribute('aria-label', v); });
   $$('[data-vaalit]', r).forEach(a => { a.href = UI[lang].vaalit; }); if (CONFIG.kandidatnummer) $$('[data-num]', r).forEach(e => { e.textContent = UI[lang].num(CONFIG.kandidatnummer); });
   $$('[data-mail]', r).forEach(a => { a.href = 'mailto:' + CONFIG.epost; }); $$('[data-mailtext]', r).forEach(a => { a.textContent = CONFIG.epost; });
+  $$('img.still', r).forEach(i => { for (const k of ['src', 'srcset']) { const v = i.getAttribute(k), n = v.replace(/scen-(rosta|pedersore)(-fi|-en)?/g, `scen-$1${lang === 'sv' ? '' : '-' + lang}`); if (n !== v) i.setAttribute(k, n); } }); // skyltarna i stillbilderna
   if (PATHS) $$('[data-p]', r).forEach(a => { a.href = BASE + stig(a.dataset.p, lang); });
 }
 function setLang(l, keep) {
@@ -30,7 +31,7 @@ function setLang(l, keep) {
   if (stage) { stage.texts = UI[l]; if (stage.loaded) stage.setTexts(UI[l]); } if (film) film.satSprak(l); knapp(); if (keep && PATHS) hist('replaceState', BASE + stig(route().raw, l)); measure();
 }
 function head() { // titel, beskrivning och adress följer med när man byter sida eller språk
-  const p = page || 'start', n = UI[lang].title[p], set = (s, a, v) => { const e = $(s); if (e) e.setAttribute(a, v); }; document.title = n; set('meta[name=description]', 'content', UI[lang].desc[p]);
+  const p = page || 'start', n = route().klipp ? tx('k.t') : UI[lang].title[p], set = (s, a, v) => { const e = $(s); if (e) e.setAttribute(a, v); }; document.title = n; set('meta[name=description]', 'content', UI[lang].desc[p]);
   if (PATHS) $$('[data-lang]').forEach(a => { a.href = BASE + stig(p, a.dataset.lang); });
   if (PATHS) { set('link[rel=canonical]', 'href', CONFIG.adress + stig(p, lang)); ['sv', 'fi', 'en'].forEach(l => set(`link[hreflang=${l}]`, 'href', CONFIG.adress + stig(p, l))); set('link[hreflang=x-default]', 'href', CONFIG.adress + stig(p, 'sv')); }
 }
@@ -90,10 +91,11 @@ function update() {
     const gl = (1 - 2 * Math.min(1, p * n - k)) * vh * (port ? .03 : .05), b = s.beats[k]; if (b.gl !== gl) { b.gl = gl; b.style.translate = `0 ${gl.toFixed(1)}px`; } // varje liten scroll syns, också medan texten står på plats
     if (y >= s.a - vh * .62 && y < s.a + s.h - vh * .55) cur = s; const f = port ? Math.min(1, Math.max(0, 1 - ((y - s.a - s.h + vh) / vh - .05) / .27)) : 1; if (f !== (s.f ?? 1)) { s.f = f; s.beats[0].parentElement.style.opacity = f === 1 ? '' : f; }
   }
-  if (stage && cur) stage.setBeat(cur.beats[cur.on].querySelector('h1,h2')); const l = secs[secs.length - 1], q = Math.min(1, Math.max(0, y / Math.max(1, l.a + l.h - vh))); vid(q);
+  if (stage && cur) stage.setBeat(cur.beats[cur.on].querySelector('h1,h2')); const l = secs[secs.length - 1], tot = Math.max(1, l.a + l.h - vh), q = Math.min(1, Math.max(0, y / tot)), v = secs[secs.length - 2]; vid(q, (v.a + (v.h - vh) * .3) / tot, (l.a - vh * .35) / tot);
 }
-function vid(q) { // hur långt på vägen: kilometerskylten och nyckelpigan
-  const x = Math.round((roadW - 184) * q * 2) / 2, kq = Math.round(470 * (1 - q)); if (x !== lastBug) bug.style.transform = `translate3d(${lastBug = x}px,0,0)`; if (kq + lang !== lastKm) { lastKm = kq + lang; km.textContent = UI[lang].km(kq); }
+function vid(q, qr = 12 / 13, qs = 12.6 / 13) { // hur långt på vägen: kilometerskylten och nyckelpigan
+  const x = Math.round((roadW - 184) * q * 2) / 2, kq = q >= qs ? 0 : Math.max(1, Math.round(470 * (1 - q / qr))); // 1 km vid valskyltarna, framme på trappan
+   if (x !== lastBug) bug.style.transform = `translate3d(${lastBug = x}px,0,0)`; if (kq + lang !== lastKm) { lastKm = kq + lang; km.textContent = UI[lang].km(kq); }
 }
 // vilken text man är vid, och scrolläget för en text: används när versionen byts mitt på vägen och när man tabbar till en gömd knapp
 const alla = () => $$('.beat', article('start')), nuText = () => Math.max(0, lage === 'film' && film ? Math.round(film.g) : alla().findIndex(b => { const s = secs.find(s => s.beats.includes(b)); return s && scrollY < s.a + s.h - innerHeight * .5 && b.classList.contains('on'); }));
@@ -116,8 +118,9 @@ addEventListener('resize', () => { if (plats === null && page === 'start' && !fl
 new ResizeObserver(() => { measure(); if (stage && stage.loaded) stage.measure(); if (hylla && lage === 'film' && page !== 'start') hylla.matt(); }).observe($('main'));
 
 /* ---------- meny, delning och klick */
-const menu = $('#menyknapp'); function closeMenu() { if (!root.classList.contains('menu')) return; menu.setAttribute('aria-expanded', 'false'); root.classList.remove('menu'); }
-menu.addEventListener('click', () => { const o = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', o); root.classList.toggle('menu', o); }); addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu')) { closeMenu(); menu.focus(); } });
+const menu = $('#menyknapp'), bakom = v => { $('main').inert = $('footer').inert = v; }; // det som ligger bakom menyn går inte att nå med tangenterna
+ function closeMenu() { if (!root.classList.contains('menu')) return; menu.setAttribute('aria-expanded', 'false'); root.classList.remove('menu'); bakom(false); }
+menu.addEventListener('click', () => { const o = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', o); root.classList.toggle('menu', o); bakom(o); if (o) setTimeout(() => $('nav a').focus({ preventScroll: true }), 60); }); addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu')) { closeMenu(); menu.focus(); } });
 const toast = s => { const e = $('#toast'); e.textContent = s; e.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => { e.className = ''; }, 2200); };
 async function copy(s) { try { await navigator.clipboard.writeText(s); } catch (e) { const i = document.createElement('textarea'); i.value = s; i.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); } toast(UI[lang].copied); }
 document.addEventListener('click', e => {
@@ -135,7 +138,7 @@ addEventListener('pointermove', e => { if (stage) Object.assign(stage.pointer, {
 if (PATHS) addEventListener('popstate', () => go()); else addEventListener('hashchange', () => go()); addEventListener('pagehide', () => { if (!busy) keepY(); });
 
 /* ---------- start */
-const still = () => { root.classList.add('flat'); root.classList.remove('live'); measure(); };
+const still = () => { root.classList.add('flat'); root.classList.remove('live'); $$('.beat').forEach(b => { b.style.translate = ''; b.parentElement.style.opacity = ''; }); measure(); };
 try { history.scrollRestoration = 'manual'; } catch (e) { /* gammal webbläsare */ }
 if (PATHS) { rebase(document); $$('link[rel*=icon],link[rel=manifest]').forEach(l => { l.href = l.href; }); // adresserna ska hålla också när man har bytt sida
   let gammal = ''; try { gammal = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* trasig länk */ } const q = new URLSearchParams(location.search), w = tolka(location.pathname.slice(new URL(BASE).pathname.length)), l = UI[q.get('lang')] ? q.get('lang') : w.p === 'start' && w.l === 'sv' && !gammal && UI[load('lang')] ? load('lang') : w.l, p = PAGES.includes(gammal) || ALIAS[gammal] ? gammal : w.p;
