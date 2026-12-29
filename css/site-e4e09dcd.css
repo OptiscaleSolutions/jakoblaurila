@@ -106,6 +106,8 @@ nav .cta{background:var(--amber);color:var(--navy);font-weight:800;margin:0 6px;
 @media(min-width:900px){#p-form{padding-top:calc(88px + 2.6vw)}}@media(max-width:899px){.flat #p-form{padding-top:92px}}
 /* WhatsApp-gruppen: det självklara första valet under "Jag vill …", i hela spaltens bredd */
 .wa{display:grid;grid-template-columns:76px minmax(0,1fr) 42px;grid-template-areas:"i b r" "i t r" "i s r";gap:0 22px;align-items:center;padding:20px 24px 22px;background:#25D366;color:var(--navy);border-radius:14px;cursor:pointer;box-shadow:inset 0 0 0 0 var(--navy),0 10px 22px -12px #0F1A3380;transition:transform .16s,box-shadow .16s}
+/* redigering: det andra stora valet, i kampanjens gula färg */
+.wa.red{background:var(--amber)}.wa[hidden]{display:none}
 .wa:hover{transform:translateY(-2px)}
 .wa svg{grid-area:i;width:76px;height:auto;fill:var(--navy)}
 .wa .bub{fill:#fff;stroke:var(--navy);stroke-width:3;stroke-linejoin:round}

@@ -2,7 +2,7 @@
 export const T = {
  "sv": {
   "waT": "Vara med i Jakobs stödgrupp på WhatsApp",
-  "waS": "Jakob behöver så många som möjligt med här. Det är viktigt, för i gruppen berättar han när han har lagt ut en ny video, så att du kan gilla, kommentera och dela den. Andra i gruppen ser ditt namn och nummer.",
+  "waS": "Jakob behöver så många som möjligt med här. Det är viktigt, för i gruppen berättar han när han har lagt ut en ny video, så att du kan gilla, kommentera och dela den.",
   "waB": "Börja här",
   "ja": "ja",
   "nej": "nej",
@@ -50,10 +50,10 @@ export const T = {
   "eCons": "Vi behöver ditt ja för att få spara dina svar.",
   "eMeet": "Välj hur du vill prata med Jakob.",
   "eSend": "Det gick inte att skicka. Dina svar finns kvar här. Försök igen om en stund.",
-  "dela": "Dela inlägg och tipsa vänner",
   "bjud": "Bjuda in Jakob",
   "bjudS": "till skola, jobb, förening eller en kaffestund",
-  "redS": "för Jakobs kanaler, kan vara betalt",
+  "redS": "Du behöver inte vara världens mest tekniska. Jakob lär dig hela systemet, så det går bra att börja från noll.",
+  "redB": "Betalt",
   "ide": "Göra något annat",
   "ideL": "Vad skulle du vilja göra?",
   "allt": "Allt går",
@@ -101,7 +101,6 @@ export const T = {
   "redI": "Jakob kontaktar dig skilt om det här.",
   "mark": "Låna ut plats för en skylt",
   "markS": "vi kollar platsen med dig först",
-  "foto": "Fotografera eller filma",
   "kor": "Köra folk eller material",
   "korS": "du behöver körkort och bil",
   "nar": "När kan du hjälpa till?",
@@ -115,11 +114,11 @@ export const T = {
   "s2": "Finska",
   "s3": "Engelska",
   "ovr": "Något annat Jakob borde veta?",
-  "fri": "Allt är frivilligt och utan ersättning, utom redigering som kan vara betald. Vill du hjälpa till genom ditt företag, eller ge varor eller tjänster? Skriv det längst ner, så att vi kan redovisa det rätt."
+  "fri": "Allt är frivilligt och utan ersättning, utom redigering, som är betald. Vill du hjälpa till genom ditt företag, eller ge varor eller tjänster? Skriv det längst ner, så att vi kan redovisa det rätt."
  },
  "fi": {
   "waT": "Olla mukana Jakobin tukiryhmässä WhatsAppissa",
-  "waS": "Jakob tarvitsee mukaan mahdollisimman monta. Se on tärkeää, koska hän kertoo ryhmässä, kun hän on julkaissut uuden videon. Silloin voit tykätä siitä, kommentoida ja jakaa sitä. Muut ryhmässä näkevät nimesi ja numerosi.",
+  "waS": "Jakob tarvitsee mukaan mahdollisimman monta. Se on tärkeää, koska hän kertoo ryhmässä, kun hän on julkaissut uuden videon. Silloin voit tykätä siitä, kommentoida ja jakaa sitä.",
   "waB": "Aloita tästä",
   "ja": "kyllä",
   "nej": "ei",
@@ -167,10 +166,10 @@ export const T = {
   "eCons": "Tarvitsemme suostumuksesi, jotta voimme tallentaa vastauksesi.",
   "eMeet": "Valitse, miten haluat jutella Jakobin kanssa.",
   "eSend": "Lähetys ei onnistunut. Vastauksesi ovat yhä tässä. Yritä hetken päästä uudelleen.",
-  "dela": "Jakaa julkaisuja ja vinkata ystäville",
   "bjud": "Kutsua Jakobin",
   "bjudS": "kouluun, työpaikalle, yhdistykseen tai kahville",
-  "redS": "Jakobin kanaviin, työstä voidaan maksaa",
+  "redS": "Sinun ei tarvitse olla maailman teknisin. Jakob opettaa sinulle koko systeemin, joten voit hyvin aloittaa nollasta.",
+  "redB": "Saat palkkion",
   "ide": "Tehdä jotain muuta",
   "ideL": "Mitä haluaisit tehdä?",
   "allt": "Auttaa missä vain tarvitaan",
@@ -218,7 +217,6 @@ export const T = {
   "redI": "Jakob ottaa sinuun erikseen yhteyttä tästä.",
   "mark": "Antaa paikan vaalikyltille",
   "markS": "katsomme paikan ensin kanssasi",
-  "foto": "Valokuvata tai kuvata videota",
   "kor": "Kuljettaa ihmisiä tai tavaraa",
   "korS": "tarvitset ajokortin ja auton",
   "nar": "Milloin voit auttaa?",
@@ -232,11 +230,11 @@ export const T = {
   "s2": "Suomea",
   "s3": "Englantia",
   "ovr": "Onko jotain muuta, mitä Jakobin olisi hyvä tietää?",
-  "fri": "Kaikki on vapaaehtoista ja palkatonta, paitsi editointi, josta voidaan maksaa. Haluatko auttaa yrityksesi kautta tai antaa tavaraa tai palveluja? Kirjoita se loppuun, niin voimme ilmoittaa sen oikein."
+  "fri": "Kaikki on vapaaehtoista ja palkatonta, paitsi editointi, josta maksetaan. Haluatko auttaa yrityksesi kautta tai antaa tavaraa tai palveluja? Kirjoita se loppuun, niin voimme ilmoittaa sen oikein."
  },
  "en": {
   "waT": "Join Jakob’s supporters’ group on WhatsApp",
-  "waS": "Jakob needs as many people as possible in it. It matters, because that’s where he tells you when he has posted a new video, so you can like, comment on and share it. Others in the group can see your name and number.",
+  "waS": "Jakob needs as many people as possible in it. It matters, because that’s where he tells you when he has posted a new video, so you can like, comment on and share it.",
   "waB": "Start here",
   "ja": "yes",
   "nej": "no",
@@ -284,10 +282,10 @@ export const T = {
   "eCons": "We need your yes before we can save your answers.",
   "eMeet": "Pick how you want to talk to Jakob.",
   "eSend": "Your answers could not be sent. They are still here. Try again in a moment.",
-  "dela": "Share posts and tell friends",
   "bjud": "Invite Jakob",
   "bjudS": "to a school, workplace or club, or for a coffee",
-  "redS": "for Jakob’s channels, can be paid",
+  "redS": "You don’t have to be the world’s most technical person. Jakob will teach you the whole system, so it’s fine to start from scratch.",
+  "redB": "Paid",
   "ide": "Do something else",
   "ideL": "What would you like to do?",
   "allt": "Help with anything",
@@ -335,7 +333,6 @@ export const T = {
   "redI": "Jakob will contact you separately about this.",
   "mark": "Lend a spot for a sign",
   "markS": "we check the spot with you first",
-  "foto": "Take photos or film",
   "kor": "Drive people or materials",
   "korS": "you need a licence and a car",
   "nar": "When can you help?",
@@ -349,7 +346,7 @@ export const T = {
   "s2": "Finnish",
   "s3": "English",
   "ovr": "Anything else Jakob should know?",
-  "fri": "Everything is voluntary and unpaid, except editing, which can be paid. Do you want to help through your company, or give goods or services? Write it at the end so that we can report it correctly."
+  "fri": "Everything is voluntary and unpaid, except editing, which is paid. Do you want to help through your company, or give goods or services? Write it at the end so that we can report it correctly."
  }
 };
 // Extra texter för clipper-länken (#klipp).
